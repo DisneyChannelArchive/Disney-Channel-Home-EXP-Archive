@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What's Currently Airing in Your Region? | Disney Channel Home EXP Archive</title>
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; width: 100%; min-height: 100%; }
+body { background: #000; font-family: Arial, Helvetica, sans-serif; overflow-x: hidden; }
+.tv-room {
+    position: relative; width: min(1188px, 100vw); margin: 0 auto;
+    aspect-ratio: 1188 / 600; background-image: url("TV.png");
+    background-size: 100% 100%; background-repeat: no-repeat;
+}
+.tv-screen {
+    position: absolute; left: 13.45%; top: 20.45%; width: 74.25%; height: 58.5%;
+    overflow: hidden; background: #101010; color: white;
+}
+.screen-content {
+    position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden;
+    padding: 20px 30px 35px; scrollbar-width: thin; scrollbar-color: #00cfe8 #171717;
+}
+.screen-content::-webkit-scrollbar { width: 8px; }
+.screen-content::-webkit-scrollbar-track { background: #171717; }
+.screen-content::-webkit-scrollbar-thumb { background: #00cfe8; border-radius: 10px; }
+.archive-header {
+    padding-bottom: 14px; margin-bottom: 18px;
+    border-bottom: 1px solid rgba(255,255,255,.18);
+}
+.archive-header h1 {
+    margin: 0; font-size: clamp(22px, 3vw, 36px); letter-spacing: 1px;
+    color: #c9faff; text-transform: uppercase;
+}
+.header-controls {
+    display: grid; grid-template-columns: 1fr 1.4fr 1fr;
+    align-items: stretch; gap: 8px; margin-top: 13px; margin-bottom: 16px;
+}
+.language-button, .nav-button {
+    display: flex; align-items: center; justify-content: center; max-width: 100%;
+    padding: 8px 11px; border: 1px solid rgba(255,255,255,.3);
+    border-left: 3px solid #00cfe8; border-radius: 4px; background: #006f86;
+    color: #c9faff; text-decoration: none; text-align: center;
+    font-family: Arial, Helvetica, sans-serif; font-size: 10px; font-weight: bold;
+    line-height: 1.35; cursor: pointer; transition: background .15s ease, border-color .15s ease;
+}
+.language-button { text-transform: uppercase; }
+.language-button:hover, .nav-button:hover { background: #009bb5; border-color: #63eaff; }
+.search-container { margin: 13px 0 20px; }
+.search-bar {
+    width: 100%; padding: 10px 12px; background: #1b1b1b;
+    border: 1px solid #008fa8; border-left: 3px solid #00cfe8;
+    border-radius: 3px; color: white; font-size: 11px; outline: none;
+}
+.search-bar:focus { border-color: #63eaff; }
+.search-bar::placeholder { color: #86cbd4; }
+.region-section { margin-bottom: 25px; }
+.section-title {
+    margin: 0 0 10px; padding-bottom: 5px; color: #b8f7ff;
+    font-size: 14px; letter-spacing: 1px; text-transform: uppercase;
+    border-bottom: 2px solid #008fa8;
+}
+.subregion-title {
+    margin: 15px 0 8px; color: #59dff2; font-size: 11px;
+    letter-spacing: .7px; text-transform: uppercase;
+}
+.schedule-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.schedule-card {
+    min-height: 65px; padding: 9px 10px; color: white;
+    background: linear-gradient(135deg, #222, #171717);
+    border: 1px solid rgba(255,255,255,.12); border-left: 3px solid #00bcd4;
+}
+.schedule-card:hover { background: #07343b; border-color: #63eaff; }
+.show-title { display: block; margin-bottom: 5px; color: #f1f3ec; font-size: 12px; font-weight: bold; line-height: 1.25; }
+.schedule-detail { display: block; color: #9cebf4; font-size: 10px; line-height: 1.45; }
+.schedule-note { display: block; margin-top: 4px; color: #c4c4c4; font-size: 9px; line-height: 1.4; }
+.no-results { display: none; padding: 14px; color: #9cebf4; text-align: center; font-size: 11px; }
+.broadcast-footer {
+    display: flex; align-items: center; justify-content: flex-end; gap: 12px;
+    margin-top: 25px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.12);
+    color: #68aeb8; font-size: 9px;
+}
+.footer-brand { text-align: right; color: #68aeb8; font-size: 9px; line-height: 1.4; }
+@media (max-width: 700px) {
+    .tv-room { width: 100vw; }
+    .screen-content { padding: 12px 15px 20px; }
+    .archive-header h1 { font-size: 19px; }
+    .schedule-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 450px) {
+    .header-controls { grid-template-columns: 1fr 1.4fr 1fr; gap: 5px; }
+    .language-button, .nav-button { width: 100%; min-width: 0; padding: 7px 4px; font-size: 8px; overflow-wrap: anywhere; }
+    .schedule-list { grid-template-columns: 1fr; }
+    .broadcast-footer { flex-direction: column; align-items: flex-end; }
+}
+</style>
+</head>
+<body>
+<div class="tv-room">
+  <div class="tv-screen">
+    <main class="screen-content">
+      <header class="archive-header">
+        <h1 id="pageTitle">What's Currently Airing in Your Region?</h1>
+        <div class="header-controls">
+          <button class="language-button" id="languageButton" type="button" onclick="toggleLanguage()">ESPAÑOL</button>
+          <a class="nav-button" id="broadcastButton" href="broadcast.html">Back to Broadcast Archive</a>
+          <a class="nav-button" id="homeButton" href="https://disneyrocklover.itch.io/disneychannelhomeexparchive">Back to the Living Room</a>
+        </div>
+        <div class="search-container">
+          <input class="search-bar" id="scheduleSearch" type="search" placeholder="Search regions, shows, days or times..." oninput="searchSchedule()" aria-label="Search the schedule">
+        </div>
+      </header>
+
+      <section class="region-section" data-region="latin america">
+        <h2 class="section-title" data-en="Latin America" data-es="Latinoamérica">Latin America</h2>
+        <h3 class="subregion-title" data-en="Hannah Montana" data-es="Hannah Montana">Hannah Montana</h3>
+        <div class="schedule-list">
+          <article class="schedule-card" data-search="hannah montana monday tuesday wednesday thursday weekdays argentina mexico chile colombia peru 9:30 7:30">
+            <span class="show-title">Hannah Montana</span>
+            <span class="schedule-detail" data-en="Mondays–Thursdays · 9:30 PM (Argentina, Mexico and Chile) · 7:30 PM (Colombia and Peru)" data-es="Lunes a jueves · 21:30 (Argentina, México y Chile) · 19:30 (Colombia y Perú)">Mondays–Thursdays · 9:30 PM (Argentina, Mexico and Chile) · 7:30 PM (Colombia and Peru)</span>
+          </article>
+          <article class="schedule-card" data-search="hannah montana friday 1pm 1:30pm 11am 11:30am argentina mexico chile colombia peru">
+            <span class="show-title">Hannah Montana</span>
+            <span class="schedule-detail" data-en="Fridays · 1:00 PM and 1:30 PM (Argentina, Mexico and Chile) · 11:00 AM and 11:30 AM (Colombia and Peru)" data-es="Viernes · 13:00 y 13:30 (Argentina, México y Chile) · 11:00 y 11:30 (Colombia y Perú)">Fridays · 1:00 PM and 1:30 PM (Argentina, Mexico and Chile) · 11:00 AM and 11:30 AM (Colombia and Peru)</span>
+          </article>
+          <article class="schedule-card" data-search="hannah montana sunday 2pm 12pm argentina mexico chile colombia peru">
+            <span class="show-title">Hannah Montana</span>
+            <span class="schedule-detail" data-en="Sundays · 2:00 PM (Argentina, Mexico and Chile) · 12:00 PM (Colombia and Peru)" data-es="Domingos · 14:00 (Argentina, México y Chile) · 12:00 (Colombia y Perú)">Sundays · 2:00 PM (Argentina, Mexico and Chile) · 12:00 PM (Colombia and Peru)</span>
+          </article>
+        </div>
+
+        <h3 class="subregion-title" data-en="Wizards of Waverly Place" data-es="Los Hechiceros de Waverly Place">Wizards of Waverly Place</h3>
+        <div class="schedule-list">
+          <article class="schedule-card" data-search="wizards of waverly place everyday daily 3am 1am argentina mexico chile colombia peru">
+            <span class="show-title">Wizards of Waverly Place</span>
+            <span class="schedule-detail" data-en="Every day · Around 3:00 AM (Argentina, Mexico and Chile) · Around 1:00 AM (Colombia and Peru)" data-es="Todos los días · Alrededor de las 03:00 (Argentina, México y Chile) · Alrededor de la 01:00 (Colombia y Perú)">Every day · Around 3:00 AM (Argentina, Mexico and Chile) · Around 1:00 AM (Colombia and Peru)</span>
+          </article>
+          <article class="schedule-card" data-search="wizards of waverly place monday 1pm 1:30pm 11am 11:30am argentina mexico chile colombia peru">
+            <span class="show-title">Wizards of Waverly Place</span>
+            <span class="schedule-detail" data-en="Mondays · 1:00 PM and 1:30 PM (Argentina, Mexico and Chile) · 11:00 AM and 11:30 AM (Colombia and Peru)" data-es="Lunes · 13:00 y 13:30 (Argentina, México y Chile) · 11:00 y 11:30 (Colombia y Perú)">Mondays · 1:00 PM and 1:30 PM (Argentina, Mexico and Chile) · 11:00 AM and 11:30 AM (Colombia and Peru)</span>
+          </article>
+        </div>
+
+        <h3 class="subregion-title" data-en="JONAS" data-es="JONAS">JONAS</h3>
+        <div class="schedule-list">
+          <article class="schedule-card" data-search="jonas sunday sundays 2:30pm 12:30pm argentina mexico chile colombia peru">
+            <span class="show-title">JONAS</span>
+            <span class="schedule-detail" data-en="Sundays · 2:30 PM (Argentina, Mexico and Chile) · 12:30 PM (Colombia and Peru)" data-es="Domingos · 14:30 (Argentina, México y Chile) · 12:30 (Colombia y Perú)">Sundays · 2:30 PM (Argentina, Mexico and Chile) · 12:30 PM (Colombia and Peru)</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="region-section" data-region="united states usa disney xd">
+        <h2 class="section-title" data-en="United States" data-es="Estados Unidos">United States</h2>
+        <p class="schedule-note" data-en="All listings below air on Disney XD." data-es="Todos los programas de esta sección se transmiten por Disney XD.">All listings below air on Disney XD.</p>
+        <div class="schedule-list">
+          <article class="schedule-card" data-search="even stevens monday monday 10pm 5am disney xd united states usa">
+            <span class="show-title">Even Stevens</span>
+            <span class="schedule-detail" data-en="Mondays · 10:00 PM–5:00 AM" data-es="Lunes · 22:00–05:00">Mondays · 10:00 PM–5:00 AM</span>
+          </article>
+          <article class="schedule-card" data-search="wizards of waverly place tuesday 7pm 5am disney xd united states usa">
+            <span class="show-title">Wizards of Waverly Place</span>
+            <span class="schedule-detail" data-en="Tuesdays · 7:00 PM–5:00 AM" data-es="Martes · 19:00–05:00">Tuesdays · 7:00 PM–5:00 AM</span>
+          </article>
+          <article class="schedule-card" data-search="that's so raven raven wednesday 7pm 5am disney xd united states usa">
+            <span class="show-title">That's So Raven</span>
+            <span class="schedule-detail" data-en="Wednesdays · 7:00 PM–5:00 AM" data-es="Miércoles · 19:00–05:00">Wednesdays · 7:00 PM–5:00 AM</span>
+          </article>
+          <article class="schedule-card" data-search="lizzie mcguire thursday 7pm 5am disney xd united states usa">
+            <span class="show-title">Lizzie McGuire</span>
+            <span class="schedule-detail" data-en="Thursdays · 7:00 PM–5:00 AM" data-es="Jueves · 19:00–05:00">Thursdays · 7:00 PM–5:00 AM</span>
+          </article>
+          <article class="schedule-card" data-search="hannah montana friday 7pm 6am disney xd united states usa">
+            <span class="show-title">Hannah Montana</span>
+            <span class="schedule-detail" data-en="Fridays · 7:00 PM–6:00 AM" data-es="Viernes · 19:00–06:00">Fridays · 7:00 PM–6:00 AM</span>
+          </article>
+          <article class="schedule-card" data-search="kim possible sunday 7pm 5am disney xd united states usa">
+            <span class="show-title">Kim Possible</span>
+            <span class="schedule-detail" data-en="Sundays · 7:00 PM–5:00 AM" data-es="Domingos · 19:00–05:00">Sundays · 7:00 PM–5:00 AM</span>
+          </article>
+          <article class="schedule-card" data-search="suite life of zack and cody sunday 7pm 5am disney xd united states usa">
+            <span class="show-title">The Suite Life of Zack & Cody</span>
+            <span class="schedule-detail" data-en="Sundays · 7:00 PM–5:00 AM" data-es="Domingos · 19:00–05:00">Sundays · 7:00 PM–5:00 AM</span>
+          </article>
+          <article class="schedule-card" data-search="lilo and stitch the series sporadic occasional disney xd united states usa">
+            <span class="show-title">Lilo & Stitch: The Series</span>
+            <span class="schedule-detail" data-en="Airs sporadically · No fixed schedule" data-es="Se transmite de manera esporádica · Sin horario fijo">Airs sporadically · No fixed schedule</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="region-section" data-region="japan">
+        <h2 class="section-title" data-en="Japan" data-es="Japón">Japan</h2>
+        <div class="schedule-list">
+          <article class="schedule-card" data-search="hannah montana japan weekends saturday sunday 4:30pm december 12 no airing">
+            <span class="show-title">Hannah Montana</span>
+            <span class="schedule-detail" data-en="Weekends · 4:30 PM" data-es="Fines de semana · 16:30">Weekends · 4:30 PM</span>
+            <span class="schedule-note" data-en="No broadcast on the weekend of December 12." data-es="No se emitirá durante el fin de semana del 12 de diciembre.">No broadcast on the weekend of December 12.</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="region-section" data-region="poland">
+        <h2 class="section-title" data-en="Poland" data-es="Polonia">Poland</h2>
+        <div class="schedule-list">
+          <article class="schedule-card" data-search="hannah montana poland everyday daily 17:30 5:30pm">
+            <span class="show-title">Hannah Montana</span>
+            <span class="schedule-detail" data-en="Every day · 5:30 PM (17:30)" data-es="Todos los días · 17:30">Every day · 5:30 PM (17:30)</span>
+          </article>
+          <article class="schedule-card" data-search="wizards of waverly place poland everyday daily 17:00 5pm">
+            <span class="show-title">Wizards of Waverly Place</span>
+            <span class="schedule-detail" data-en="Every day · 5:00 PM (17:00)" data-es="Todos los días · 17:00">Every day · 5:00 PM (17:00)</span>
+          </article>
+          <article class="schedule-card" data-search="lilo and stitch the series poland everyday daily 7:30am 8am 07:30 08:00">
+            <span class="show-title">Lilo & Stitch: The Series</span>
+            <span class="schedule-detail" data-en="Every day · 7:30 AM (07:30) and 8:00 AM (08:00)" data-es="Todos los días · 07:30 y 08:00">Every day · 7:30 AM (07:30) and 8:00 AM (08:00)</span>
+          </article>
+        </div>
+      </section>
+
+      <div class="no-results" id="noResults" data-en="No matching schedule entries found." data-es="No se encontraron horarios coincidentes.">No matching schedule entries found.</div>
+
+      <footer class="broadcast-footer">
+        <span class="footer-brand" id="footerBrand">Disney Channel Home EXP Archive</span>
+      </footer>
+    </main>
+  </div>
+</div>
+<script>
+let english = true;
+
+function toggleLanguage() {
+    english = !english;
+    document.documentElement.lang = english ? "en" : "es";
+    document.getElementById("languageButton").textContent = english ? "ESPAÑOL" : "ENGLISH";
+    document.getElementById("pageTitle").textContent = english
+        ? "What's Currently Airing in Your Region?"
+        : "¿Qué se está transmitiendo actualmente en tu región?";
+    document.getElementById("broadcastButton").textContent = english
+        ? "Back to Broadcast Archive" : "Volver al Archivo de Transmisiones";
+    document.getElementById("homeButton").textContent = english
+        ? "Back to the Living Room" : "Volver al Living";
+    document.getElementById("scheduleSearch").placeholder = english
+        ? "Search regions, shows, days or times..." : "Buscar regiones, programas, días u horarios...";
+    document.getElementById("scheduleSearch").setAttribute("aria-label", english ? "Search the schedule" : "Buscar en los horarios");
+    document.querySelectorAll("[data-en][data-es]").forEach(function(element) {
+        if (element.id !== "noResults") {
+            element.textContent = english ? element.dataset.en : element.dataset.es;
+        }
+    });
+    document.getElementById("footerBrand").textContent = english
+        ? "Disney Channel Home EXP Archive"
+        : "La Casa EXP Disney Channel: El Archivo";
+    document.getElementById("noResults").textContent = english
+        ? "No matching schedule entries found."
+        : "No se encontraron horarios coincidentes.";
+}
+
+function searchSchedule() {
+    const query = document.getElementById("scheduleSearch").value.toLowerCase().trim();
+    let totalVisible = 0;
+    document.querySelectorAll(".region-section").forEach(function(section) {
+        let sectionVisible = 0;
+        section.querySelectorAll(".schedule-card").forEach(function(card) {
+            const regionTitle = section.querySelector(".section-title")?.innerText || "";
+            const searchable = (card.innerText + " " + (card.dataset.search || "") + " " + regionTitle + " " + (section.dataset.region || "")).toLowerCase();
+            const matches = searchable.includes(query);
+            card.style.display = matches ? "block" : "none";
+            if (matches) { sectionVisible++; totalVisible++; }
+        });
+        section.style.display = sectionVisible > 0 ? "block" : "none";
+    });
+    document.getElementById("noResults").style.display = totalVisible === 0 ? "block" : "none";
+}
+</script>
+</body>
+</html>
