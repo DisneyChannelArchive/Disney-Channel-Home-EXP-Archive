@@ -55,7 +55,7 @@ body {
     overflow-x: hidden;
     padding: 20px 30px 35px;
     scrollbar-width: thin;
-    scrollbar-color: #78905f #171717;
+    scrollbar-color: #00cfe8 #171717;
 }
 
 .screen-content::-webkit-scrollbar {
@@ -67,7 +67,7 @@ body {
 }
 
 .screen-content::-webkit-scrollbar-thumb {
-    background: #78905f;
+    background: #00cfe8;
     border-radius: 10px;
 }
 
@@ -84,27 +84,54 @@ body {
     padding-right: 90px;
     font-size: clamp(22px, 3vw, 38px);
     letter-spacing: 1px;
-    color: #e8f0d9;
+    color: #c9faff;
     text-transform: uppercase;
 }
 
-/* LANGUAGE BUTTON */
-.language-button {
-    position: absolute;
-    top: 0;
-    right: 0;
+/* TOP NAVIGATION BUTTONS */
+.header-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 7px;
+    margin-bottom: 16px;
+}
+
+.language-button,
+.regional-button,
+.return-button {
+    display: inline-block;
+    max-width: 100%;
+    padding: 8px 11px;
     border: 1px solid rgba(255,255,255,.3);
-    background: #30452c;
-    color: white;
-    padding: 7px 11px;
+    border-left: 3px solid #00cfe8;
     border-radius: 4px;
-    cursor: pointer;
+    background: #006f86;
+    color: #c9faff;
+    text-decoration: none;
+    text-align: right;
+    font-family: Arial, Helvetica, sans-serif;
     font-size: 10px;
+    font-weight: bold;
+    line-height: 1.35;
+    cursor: pointer;
+    transition: background .15s ease, border-color .15s ease;
+}
+
+.language-button {
     text-transform: uppercase;
 }
 
-.language-button:hover {
-    background: #496541;
+.regional-button {
+    background: #004d60;
+    border-left-color: #63eaff;
+}
+
+.language-button:hover,
+.regional-button:hover,
+.return-button:hover {
+    background: #009bb5;
+    border-color: #63eaff;
 }
 
 /* SEARCH BAR */
@@ -116,8 +143,8 @@ body {
     width: 100%;
     padding: 10px 12px;
     background: #1b1b1b;
-    border: 1px solid #596e49;
-    border-left: 3px solid #78905f;
+    border: 1px solid #008fa8;
+    border-left: 3px solid #00cfe8;
     border-radius: 3px;
     color: white;
     font-size: 11px;
@@ -125,11 +152,11 @@ body {
 }
 
 .search-bar:focus {
-    border-color: #9ab57a;
+    border-color: #63eaff;
 }
 
 .search-bar::placeholder {
-    color: #9ba591;
+    color: #86cbd4;
 }
 
 /* SECTIONS */
@@ -140,11 +167,11 @@ body {
 .section-title {
     margin: 0 0 10px;
     padding-bottom: 5px;
-    color: #dfead0;
+    color: #b8f7ff;
     font-size: 14px;
     letter-spacing: 1px;
     text-transform: uppercase;
-    border-bottom: 2px solid #596e49;
+    border-bottom: 2px solid #008fa8;
 }
 
 /* PROGRAM GRID */
@@ -163,20 +190,20 @@ body {
     color: white;
     background: linear-gradient(135deg, #222, #171717);
     border: 1px solid rgba(255,255,255,.12);
-    border-left: 3px solid #70865a;
+    border-left: 3px solid #00bcd4;
     transition: transform .15s ease, background .15s ease, border-color .15s ease;
 }
 
 .program:hover {
     transform: translateY(-2px);
-    background: #293128;
-    border-color: #9ab57a;
+    background: #07343b;
+    border-color: #63eaff;
 }
 
 .program-type {
     display: block;
     margin-bottom: 4px;
-    color: #8fa57b;
+    color: #59dff2;
     font-size: 8px;
     letter-spacing: 1px;
     text-transform: uppercase;
@@ -199,31 +226,14 @@ body {
     margin-top: 25px;
     padding-top: 12px;
     border-top: 1px solid rgba(255,255,255,.12);
-    color: #77816f;
+    color: #68aeb8;
     font-size: 9px;
 }
 
-.return-button {
-    display: inline-block;
-    padding: 8px 11px;
-    background: #30452c;
-    border: 1px solid rgba(255,255,255,.2);
-    border-left: 3px solid #78905f;
-    border-radius: 3px;
-    color: #e8f0d9;
-    text-decoration: none;
-    font-size: 9px;
-    font-weight: bold;
-    transition: background .15s ease;
-}
-
-.return-button:hover {
-    background: #496541;
-}
 
 .footer-brand {
     text-align: right;
-    color: #77816f;
+    color: #68aeb8;
     font-size: 9px;
     line-height: 1.4;
 }
@@ -252,9 +262,15 @@ body {
         grid-template-columns: 1fr;
     }
 
-    .language-button {
-        position: static;
-        margin-top: 8px;
+    .header-controls {
+        align-items: stretch;
+    }
+
+    .language-button,
+    .regional-button,
+    .return-button {
+        width: 100%;
+        text-align: center;
     }
 
     .broadcast-header h1 {
@@ -282,12 +298,28 @@ body {
             <!-- HEADER -->
             <header class="broadcast-header">
 
-                <button
-                    class="language-button"
-                    id="languageButton"
-                    onclick="toggleLanguage()">
-                    ENGLISH
-                </button>
+                <div class="header-controls">
+                    <button
+                        class="language-button"
+                        id="languageButton"
+                        onclick="toggleLanguage()">
+                        ENGLISH
+                    </button>
+
+                    <a
+                        class="regional-button"
+                        id="regionalButton"
+                        href="whats-on.html">
+                        ¿Qué se está transmitiendo actualmente en tu región?
+                    </a>
+
+                    <a
+                        class="return-button"
+                        id="returnButton"
+                        href="https://disneyrocklover.itch.io/disneychannelhomeexparchive">
+                        Click acá para volver al living
+                    </a>
+                </div>
 
                 <h1 id="pageTitle">
                     Disney Channel Broadcast Archive
@@ -502,14 +534,6 @@ body {
 
             <!-- FOOTER -->
             <div class="broadcast-footer">
-
-                <a
-                    class="return-button"
-                    id="returnButton"
-                    href="https://disneyrocklover.itch.io/disneychannelhomeexparchive">
-                    Click aca para volver al living
-                </a>
-
                 <span class="footer-brand" id="footerBrand">
                     La Casa EXP Disney Channel: El Archivo
                 </span>
@@ -560,11 +584,17 @@ function toggleLanguage() {
     document.getElementById("archiveSearch").placeholder =
         english ? "Search the archive..." : "Buscar en el archivo...";
 
+    /* REGIONAL BROADCAST BUTTON */
+    document.getElementById("regionalButton").textContent =
+        english
+            ? "What's currently airing in your region?"
+            : "¿Qué se está transmitiendo actualmente en tu región?";
+
     /* RETURN BUTTON */
     document.getElementById("returnButton").textContent =
         english
-            ? "Click here to go back to the living room"
-            : "Click aca para volver al living";
+            ? "Back to the Living Room"
+            : "Volver al living";
 
     /* FOOTER BRAND */
     document.getElementById("footerBrand").textContent =
