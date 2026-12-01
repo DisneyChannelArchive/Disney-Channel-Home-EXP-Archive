@@ -263,14 +263,21 @@ body {
     }
 
     .header-controls {
-        align-items: stretch;
+        align-items: flex-end;
     }
 
     .language-button,
-    .regional-button,
     .return-button {
-        width: 100%;
+        max-width: 100%;
         text-align: center;
+    }
+
+    .regional-button {
+        width: 126px;
+        min-height: 82px;
+        text-align: center;
+        justify-content: center;
+        padding: 12px 9px;
     }
 
     .broadcast-header h1 {
@@ -298,6 +305,10 @@ body {
             <!-- HEADER -->
             <header class="broadcast-header">
 
+                <h1 id="pageTitle">
+                    Disney Channel Broadcast Archive
+                </h1>
+
                 <div class="header-controls">
                     <button
                         class="language-button"
@@ -320,10 +331,6 @@ body {
                         Click acá para volver al living
                     </a>
                 </div>
-
-                <h1 id="pageTitle">
-                    Disney Channel Broadcast Archive
-                </h1>
 
                 <!-- SEARCH BAR -->
                 <div class="search-container">
