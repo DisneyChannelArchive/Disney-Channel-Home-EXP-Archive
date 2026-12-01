@@ -61,7 +61,30 @@ h1{margin:0;color:#c9faff;font-size:clamp(22px,3vw,36px);letter-spacing:1px;text
 <option value="America/Santiago">Chile</option>
 <option value="America/Bogota">Colombia</option>
 <option value="America/Lima">Peru</option>
-<option value="America/New_York">United States (Eastern Time)</option>
+<option value="America/La_Paz">Bolivia</option>
+<option value="America/Costa_Rica">Costa Rica</option>
+<option value="America/Santo_Domingo">Dominican Republic</option>
+<option value="America/Guayaquil">Ecuador (mainland)</option>
+<option value="Pacific/Galapagos">Ecuador (Galápagos)</option>
+<option value="America/El_Salvador">El Salvador</option>
+<option value="America/Guatemala">Guatemala</option>
+<option value="America/Tegucigalpa">Honduras</option>
+<option value="America/Managua">Nicaragua</option>
+<option value="America/Panama">Panama</option>
+<option value="America/Asuncion">Paraguay</option>
+<option value="America/Montevideo">Uruguay</option>
+<option value="America/Caracas">Venezuela</option>
+<option value="America/New_York">United States — Eastern</option>
+<option value="America/Chicago">United States — Central</option>
+<option value="America/Denver">United States — Mountain</option>
+<option value="America/Phoenix">United States — Arizona</option>
+<option value="America/Los_Angeles">United States — Pacific</option>
+<option value="America/Anchorage">United States — Alaska</option>
+<option value="America/Adak">United States — Aleutian Islands</option>
+<option value="Pacific/Honolulu">United States — Hawaii</option>
+<option value="America/Puerto_Rico">United States — Puerto Rico</option>
+<option value="Pacific/Guam">United States — Guam</option>
+<option value="Pacific/Pago_Pago">United States — American Samoa</option>
 <option value="Asia/Tokyo">Japan</option>
 <option value="Europe/Warsaw">Poland</option>
 </select>
@@ -77,16 +100,20 @@ h1{margin:0;color:#c9faff;font-size:clamp(22px,3vw,36px);letter-spacing:1px;text
 let english=true;
 const zones={
  Argentina:"America/Argentina/Buenos_Aires",Mexico:"America/Mexico_City",Chile:"America/Santiago",
- Colombia:"America/Bogota",Peru:"America/Lima",USA:"America/New_York",Japan:"Asia/Tokyo",Poland:"Europe/Warsaw"
+ Colombia:"America/Bogota",Peru:"America/Lima",Bolivia:"America/La_Paz",CostaRica:"America/Costa_Rica",
+ DominicanRepublic:"America/Santo_Domingo",Ecuador:"America/Guayaquil",ElSalvador:"America/El_Salvador",
+ Guatemala:"America/Guatemala",Honduras:"America/Tegucigalpa",Nicaragua:"America/Managua",Panama:"America/Panama",
+ Paraguay:"America/Asuncion",Uruguay:"America/Montevideo",Venezuela:"America/Caracas",
+ USA:"America/New_York",Japan:"Asia/Tokyo",Poland:"Europe/Warsaw"
 };
 const days={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
 const schedules=[
-{region:"Latin America",show:"Hannah Montana",day:[1,2,3,4],time:"9:30 PM",countries:["Argentina","Mexico","Chile"],events:[["Argentina",1,21,30,30],["Mexico",1,21,30,30],["Chile",1,21,30,30],["Argentina",2,21,30,30],["Mexico",2,21,30,30],["Chile",2,21,30,30],["Argentina",3,21,30,30],["Mexico",3,21,30,30],["Chile",3,21,30,30],["Argentina",4,21,30,30],["Mexico",4,21,30,30],["Chile",4,21,30,30]],display:"Mon–Thu · 9:30 PM Argentina, Mexico & Chile · 7:30 PM Colombia & Peru",es:"Lun–Jue · 21:30 Argentina, México y Chile · 19:30 Colombia y Perú",allEvents:[["Argentina",[1,2,3,4],21,30,30],["Mexico",[1,2,3,4],21,30,30],["Chile",[1,2,3,4],21,30,30],["Colombia",[1,2,3,4],19,30,30],["Peru",[1,2,3,4],19,30,30]]},
-{region:"Latin America",show:"Hannah Montana",display:"Fridays · 1:00 PM & 1:30 PM Argentina, Mexico & Chile · 11:00 AM & 11:30 AM Colombia & Peru",es:"Viernes · 13:00 y 13:30 Argentina, México y Chile · 11:00 y 11:30 Colombia y Perú",allEvents:[...["Argentina","Mexico","Chile"].flatMap(c=>[[c,[5],13,0,30],[c,[5],13,30,30]]),...["Colombia","Peru"].flatMap(c=>[[c,[5],11,0,30],[c,[5],11,30,30]])]},
-{region:"Latin America",show:"Hannah Montana",display:"Sundays · 2:00 PM Argentina, Mexico & Chile · 12:00 PM Colombia & Peru",es:"Domingos · 14:00 Argentina, México y Chile · 12:00 Colombia y Perú",allEvents:[...["Argentina","Mexico","Chile"].map(c=>[c,[0],14,0,30]),...["Colombia","Peru"].map(c=>[c,[0],12,0,30])]},
-{region:"Latin America",show:"Wizards of Waverly Place",display:"Every day · Around 3:00 AM Argentina, Mexico & Chile · Around 1:00 AM Colombia & Peru",es:"Todos los días · Alrededor de las 03:00 Argentina, México y Chile · Alrededor de la 01:00 Colombia y Perú",approx:true,allEvents:[]},
-{region:"Latin America",show:"Wizards of Waverly Place",display:"Mondays · 1:00 PM & 1:30 PM Argentina, Mexico & Chile · 11:00 AM & 11:30 AM Colombia & Peru",es:"Lunes · 13:00 y 13:30 Argentina, México y Chile · 11:00 y 11:30 Colombia y Perú",allEvents:[...["Argentina","Mexico","Chile"].flatMap(c=>[[c,[1],13,0,30],[c,[1],13,30,30]]),...["Colombia","Peru"].flatMap(c=>[[c,[1],11,0,30],[c,[1],11,30,30]])]},
-{region:"Latin America",show:"JONAS",display:"Sundays · 2:30 PM Argentina, Mexico & Chile · 12:30 PM Colombia & Peru",es:"Domingos · 14:30 Argentina, México y Chile · 12:30 Colombia y Perú",allEvents:[...["Argentina","Mexico","Chile"].map(c=>[c,[0],14,30,30]),...["Colombia","Peru"].map(c=>[c,[0],12,30,30])]},
+{region:"Latin America",show:"Hannah Montana",day:[1,2,3,4],time:"9:30 PM",countries:["Argentina","Mexico","Chile"],events:[["Argentina",1,21,30,30],["Mexico",1,21,30,30],["Chile",1,21,30,30],["Argentina",2,21,30,30],["Mexico",2,21,30,30],["Chile",2,21,30,30],["Argentina",3,21,30,30],["Mexico",3,21,30,30],["Chile",3,21,30,30],["Argentina",4,21,30,30],["Mexico",4,21,30,30],["Chile",4,21,30,30]],display:"Monday–Thursday · 9:30 PM Argentina, Mexico & Chile",es:"Lun–Jue · 21:30 Argentina, México y Chile",allEvents:[["Argentina",[1,2,3,4],21,30,30],["Mexico",[1,2,3,4],21,30,30],["Chile",[1,2,3,4],21,30,30]]},
+{region:"Latin America",show:"Hannah Montana",display:"Fridays · 1:00 PM & 1:30 PM Argentina, Mexico & Chile",es:"Viernes · 13:00 y 13:30 Argentina, México y Chile",allEvents:[...["Argentina","Mexico","Chile"].flatMap(c=>[[c,[5],13,0,30],[c,[5],13,30,30]])]},
+{region:"Latin America",show:"Hannah Montana",display:"Sundays · 2:00 PM Argentina, Mexico & Chile",es:"Domingos · 14:00 Argentina, México y Chile",allEvents:[...["Argentina","Mexico","Chile"].map(c=>[c,[0],14,0,30])]},
+{region:"Latin America",show:"Wizards of Waverly Place",display:"Every day · Around 3:00 AM Argentina, Mexico & Chile",es:"Todos los días · Alrededor de las 03:00 Argentina, México y Chile",approx:true,allEvents:[]},
+{region:"Latin America",show:"Wizards of Waverly Place",display:"Mondays · 1:00 PM & 1:30 PM Argentina, Mexico & Chile",es:"Lunes · 13:00 y 13:30 Argentina, México y Chile",allEvents:[...["Argentina","Mexico","Chile"].flatMap(c=>[[c,[1],13,0,30],[c,[1],13,30,30]])]},
+{region:"Latin America",show:"JONAS",display:"Sundays · 2:30 PM Argentina, Mexico & Chile",es:"Domingos · 14:30 Argentina, México y Chile",allEvents:[...["Argentina","Mexico","Chile"].map(c=>[c,[0],14,30,30])]},
 {region:"United States",show:"Even Stevens",display:"Mondays · 10:00 PM–5:00 AM (ET)",es:"Lunes · 22:00–05:00 (hora del Este)",allEvents:[["USA",[1],22,0,420]]},
 {region:"United States",show:"Wizards of Waverly Place",display:"Tuesdays · 7:00 PM–5:00 AM (ET)",es:"Martes · 19:00–05:00 (hora del Este)",allEvents:[["USA",[2],19,0,600]]},
 {region:"United States",show:"That's So Raven",display:"Wednesdays · 7:00 PM–5:00 AM (ET)",es:"Miércoles · 19:00–05:00 (hora del Este)",allEvents:[["USA",[3],19,0,600]]},
