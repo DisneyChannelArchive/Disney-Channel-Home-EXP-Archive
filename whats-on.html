@@ -108,7 +108,7 @@ const zones={
 };
 const days={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
 const schedules=[
-{region:"Latin America",show:"Hannah Montana",day:[1,2,3,4],time:"9:30 PM",countries:["Argentina","Mexico","Chile"],events:[["Argentina",1,21,30,30],["Mexico",1,21,30,30],["Chile",1,21,30,30],["Argentina",2,21,30,30],["Mexico",2,21,30,30],["Chile",2,21,30,30],["Argentina",3,21,30,30],["Mexico",3,21,30,30],["Chile",3,21,30,30],["Argentina",4,21,30,30],["Mexico",4,21,30,30],["Chile",4,21,30,30]],display:"Monday–Thursday · 9:30 PM Argentina, Mexico & Chile",es:"Lun–Jue · 21:30 Argentina, México y Chile",allEvents:[["Argentina",[1,2,3,4],21,30,30],["Mexico",[1,2,3,4],21,30,30],["Chile",[1,2,3,4],21,30,30]]},
+{region:"Latin America",show:"Hannah Montana",day:[1,2,3,4],time:"9:30 PM",countries:["Argentina","Mexico","Chile"],events:[["Argentina",1,21,30,30],["Mexico",1,21,30,30],["Chile",1,21,30,30],["Argentina",2,21,30,30],["Mexico",2,21,30,30],["Chile",2,21,30,30],["Argentina",3,21,30,30],["Mexico",3,21,30,30],["Chile",3,21,30,30],["Argentina",4,21,30,30],["Mexico",4,21,30,30],["Chile",4,21,30,30]],display:"Mondays–Thursdays · 9:30 PM Argentina, Mexico & Chile",es:"Lunes–Jueves · 21:30 Argentina, México y Chile",allEvents:[["Argentina",[1,2,3,4],21,30,30],["Mexico",[1,2,3,4],21,30,30],["Chile",[1,2,3,4],21,30,30]]},
 {region:"Latin America",show:"Hannah Montana",display:"Fridays · 1:00 PM & 1:30 PM Argentina, Mexico & Chile",es:"Viernes · 13:00 y 13:30 Argentina, México y Chile",allEvents:[...["Argentina","Mexico","Chile"].flatMap(c=>[[c,[5],13,0,30],[c,[5],13,30,30]])]},
 {region:"Latin America",show:"Hannah Montana",display:"Sundays · 2:00 PM Argentina, Mexico & Chile",es:"Domingos · 14:00 Argentina, México y Chile",allEvents:[...["Argentina","Mexico","Chile"].map(c=>[c,[0],14,0,30])]},
 {region:"Latin America",show:"Wizards of Waverly Place",display:"Every day · Around 3:00 AM Argentina, Mexico & Chile",es:"Todos los días · Alrededor de las 03:00 Argentina, México y Chile",approx:true,allEvents:[]},
@@ -119,7 +119,7 @@ const schedules=[
 {region:"United States",show:"That's So Raven",display:"Wednesdays · 7:00 PM–5:00 AM (ET)",es:"Miércoles · 19:00–05:00 (hora del Este)",allEvents:[["USA",[3],19,0,600]]},
 {region:"United States",show:"Lizzie McGuire",display:"Thursdays · 7:00 PM–5:00 AM (ET)",es:"Jueves · 19:00–05:00 (hora del Este)",allEvents:[["USA",[4],19,0,600]]},
 {region:"United States",show:"Hannah Montana",display:"Fridays · 7:00 PM–6:00 AM (ET)",es:"Viernes · 19:00–06:00 (hora del Este)",allEvents:[["USA",[5],19,0,660]]},
-{region:"United States",show:"Kim Possible",display:"Sundays · 7:00 PM–5:00 AM (ET)",es:"Domingos · 19:00–05:00 (hora del Este)",allEvents:[["USA",[0],19,0,600]]},
+{region:"United States",show:"Kim Possible",display:"Saturdays · 7:00 PM–5:00 AM (ET)",es:"Sabados · 19:00–05:00 (hora del Este)",allEvents:[["USA",[0],19,0,600]]},
 {region:"United States",show:"The Suite Life of Zack & Cody",display:"Sundays · 7:00 PM–5:00 AM (ET)",es:"Domingos · 19:00–05:00 (hora del Este)",allEvents:[["USA",[0],19,0,600]]},
 {region:"United States",show:"Lilo & Stitch: The Series",display:"Airs sporadically · No fixed schedule",es:"Emisión esporádica · Sin horario fijo",approx:true,allEvents:[]},
 {region:"Japan",show:"Hannah Montana",display:"Weekends · 4:30 PM (Japan time)",es:"Fines de semana · 16:30 (hora de Japón)",allEvents:[["Japan",[6,0],16,30,30]],excludeDec12:true},
