@@ -4,150 +4,201 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kim Possible | Disney Channel Home EXP Archive</title>
+<title>Kim Possible - Disney Channel Home EXP Archive</title>
 
 <style>
-*{box-sizing:border-box}
-html,body{margin:0;padding:0;width:100%;min-height:100%}
-body{background:#000;font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
-
-.tv-room{
-position:relative;
-width:min(1188px,100vw);
-margin:0 auto;
-aspect-ratio:1188/600;
-background-image:url("../TV.png");
-background-size:100% 100%;
-background-repeat:no-repeat
+* {
+    box-sizing: border-box;
 }
 
-.tv-screen{
-position:absolute;
-left:13.45%;
-top:20.45%;
-width:74.25%;
-height:58.5%;
-overflow:hidden;
-background:#101010;
-color:white
+body {
+    margin: 0;
+    background: #000;
+    color: #fff;
+    font-family: Arial, sans-serif;
 }
 
-.screen-content{
-position:absolute;
-inset:0;
-overflow-y:auto;
-overflow-x:hidden;
-padding:20px 30px 35px;
-scrollbar-width:thin;
-scrollbar-color:#78905f #171717
+.tv-room {
+    position: relative;
+    width: min(1188px, 100vw);
+    aspect-ratio: 1188 / 600;
+    margin: 0 auto;
+    background: url("../TV.png") center / 100% 100% no-repeat;
 }
 
-.screen-content::-webkit-scrollbar{width:8px}
-.screen-content::-webkit-scrollbar-track{background:#171717}
-.screen-content::-webkit-scrollbar-thumb{background:#78905f;border-radius:10px}
-
-.broadcast-header{
-position:relative;
-padding-bottom:14px;
-margin-bottom:18px;
-border-bottom:1px solid rgba(255,255,255,.18)
+.tv-screen {
+    position: absolute;
+    left: 13.45%;
+    top: 20.45%;
+    width: 74.25%;
+    height: 58.5%;
+    overflow-y: auto;
+    padding: 18px 24px;
+    color: #fff;
+    scrollbar-color: #78905f #222;
+    scrollbar-width: thin;
 }
 
-.broadcast-header h1{
-margin:0;
-font-size:clamp(22px,3vw,38px);
-letter-spacing:1px;
-color:#e8f0d9;
-text-transform:uppercase
+.tv-screen::-webkit-scrollbar {
+    width: 8px;
 }
 
-.broadcast-header p{
-margin:5px 0 0;
-color:#aeb9a5;
-font-size:11px;
-line-height:1.4
+.tv-screen::-webkit-scrollbar-track {
+    background: #222;
 }
 
-.language-button{
-position:absolute;
-top:0;
-right:0;
-border:1px solid rgba(255,255,255,.3);
-background:#30452c;
-color:white;
-padding:7px 11px;
-border-radius:4px;
-cursor:pointer;
-font-size:10px;
-text-transform:uppercase
+.tv-screen::-webkit-scrollbar-thumb {
+    background: #78905f;
+    border-radius: 4px;
 }
 
-.language-button:hover{background:#496541}
-
-.back-button{
-position:absolute;
-top:0;
-right:85px;
-border:1px solid rgba(255,255,255,.3);
-background:#30452c;
-color:white;
-padding:7px 11px;
-border-radius:4px;
-cursor:pointer;
-font-size:10px;
-text-transform:uppercase;
-text-decoration:none
+header {
+    position: relative;
+    text-align: center;
+    border-bottom: 1px solid #596e49;
+    padding-bottom: 12px;
+    margin-bottom: 18px;
 }
 
-.back-button:hover{background:#496541}
-
-.archive-section{margin-bottom:25px}
-
-.section-title{
-margin:0 0 10px;
-padding-bottom:5px;
-color:#dfead0;
-font-size:14px;
-letter-spacing:1px;
-text-transform:uppercase;
-border-bottom:2px solid #596e49
+header h1 {
+    color: #e8f0d9;
+    font-size: clamp(20px, 3vw, 30px);
+    margin: 0 0 5px;
 }
 
-.history-block{margin-bottom:17px}
-
-.history-block h3{
-margin:0 0 8px;
-color:#b9cba9;
-font-size:13px;
-letter-spacing:.5px;
-text-transform:uppercase
+header p {
+    color: #b9cba9;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    margin: 0;
 }
 
-.history-block p{
-margin:5px 0;
-color:#dedede;
-font-size:12px;
-line-height:1.6
+.back-button {
+    position: absolute;
+    right: 85px;
+    top: 0;
+    background: #30452c;
+    color: #fff;
+    padding: 7px 12px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 12px;
 }
 
-.history-block strong{color:#e8f0d9}
-
-.broadcast-footer{
-margin-top:25px;
-padding-top:10px;
-border-top:1px solid rgba(255,255,255,.15);
-color:#899582;
-font-size:10px;
-text-align:center
+.back-button:hover {
+    background: #496541;
 }
 
-@media(max-width:600px){
-.screen-content{padding:12px 15px 25px}
-.broadcast-header h1{font-size:21px;padding-right:65px}
-.language-button{padding:6px 8px;font-size:9px}
-.back-button{right:72px;padding:6px 8px;font-size:9px}
-.section-title{font-size:12px}
-.history-block p{font-size:11px}
+.language-button {
+    position: absolute;
+    right: 0;
+    top: 0;
+    background: #30452c;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 7px 10px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.language-button:hover {
+    background: #496541;
+}
+
+h2 {
+    color: #e8f0d9;
+    font-size: 20px;
+    border-bottom: 1px solid #596e49;
+    padding-bottom: 7px;
+    margin-top: 20px;
+}
+
+h3 {
+    color: #b9cba9;
+    font-size: 16px;
+    margin: 0 0 10px;
+}
+
+.history-block {
+    border: 1px solid #596e49;
+    border-radius: 5px;
+    padding: 13px 16px;
+    margin-bottom: 15px;
+    background: rgba(0, 0, 0, 0.35);
+}
+
+.history-block p {
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 6px 0;
+}
+
+.history-block strong {
+    color: #e8f0d9;
+}
+
+.history-block ul {
+    padding-left: 20px;
+    margin: 7px 0;
+}
+
+.history-block li {
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 4px;
+}
+
+footer {
+    border-top: 1px solid #596e49;
+    color: #b9cba9;
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    padding-top: 12px;
+    margin-top: 20px;
+}
+
+@media (max-width: 650px) {
+    .tv-screen {
+        padding: 10px 12px;
+    }
+
+    header h1 {
+        font-size: 18px;
+    }
+
+    header p {
+        font-size: 8px;
+    }
+
+    .back-button {
+        right: 65px;
+        font-size: 9px;
+        padding: 6px 7px;
+    }
+
+    .language-button {
+        font-size: 9px;
+        padding: 6px 7px;
+    }
+
+    h2 {
+        font-size: 16px;
+    }
+
+    h3 {
+        font-size: 13px;
+    }
+
+    .history-block {
+        padding: 9px 11px;
+    }
+
+    .history-block p,
+    .history-block li {
+        font-size: 11px;
+    }
 }
 </style>
 </head>
@@ -155,163 +206,156 @@ text-align:center
 <body>
 
 <div class="tv-room">
-<div class="tv-screen">
-<div class="screen-content">
+    <main class="tv-screen">
 
-<header class="broadcast-header">
-<h1 id="page-title">Kim Possible</h1>
-<p id="archive-subtitle">DISNEY CHANNEL HOME EXP ARCHIVE</p>
+        <header>
+            <h1 id="page-title">Kim Possible</h1>
+            <p id="archive-subtitle">DISNEY CHANNEL HOME EXP ARCHIVE</p>
 
-<a class="back-button"
-href="https://disneychannelarchive.github.io/Disney-Channel-Home-EXP-Archive/broadcast.html"
-id="back-button">BACK</a>
+            <a class="back-button"
+               href="https://disneychannelarchive.github.io/Disney-Channel-Home-EXP-Archive/broadcast.html"
+               id="back-button">← Back</a>
 
-<button class="language-button" onclick="toggleLanguage()" id="language-button">
-ESPAÑOL
-</button>
-</header>
+            <button class="language-button"
+                    onclick="toggleLanguage()"
+                    id="language-button">ES</button>
+        </header>
 
-<section class="archive-section">
-<h2 class="section-title" id="history-title">Broadcast History</h2>
+        <h2 id="broadcast-title">Broadcast History</h2>
 
-<div class="history-block">
-<h3 id="latam-title">Latin America</h3>
+        <!-- LATIN AMERICA -->
+        <section class="history-block">
+            <h3 id="latam-title">Latin America</h3>
 
-<p><strong id="latam-first-label">First airing:</strong> August 11, 2002 (sneak previews throughout August)</p>
-<p><strong id="latam-premiere-label">Official premiere:</strong> January 13, 2003</p>
-<p><strong id="latam-last-label">Last airing:</strong> October 16, 2023</p>
-<p><strong id="latam-scheduled-label">Last scheduled airing:</strong> January 31, 2023</p>
+            <p><strong id="latam-first-label">First airing:</strong> August 11, 2002</p>
+            <p><strong id="latam-premiere-label">Official premiere:</strong> January 13, 2003</p>
+            <p><strong id="latam-last-label">Last airing:</strong> October 16, 2023</p>
+            <p><strong id="latam-scheduled-label">Last scheduled airing:</strong> January 31, 2023</p>
 
-<p><strong id="latam-periods-label">Known broadcast periods:</strong></p>
-<p>August 11–31, 2002 (special sneak previews)</p>
-<p>January 13, 2003 – 2009 (weekly slots)</p>
-<p>January 17–31, 2003 (weekly slots)</p>
-<p>July 2014 (weekly slots)</p>
-<p>November 2014 – 2015 (weekly slots)</p>
-<p>January 7 – September 2019 (weekly slots)</p>
-<p>May 7–28, 2020 (weekly slots)</p>
-<p>December 26, 2020 (special airing)</p>
-<p>February 6, 2021 (special airing)</p>
-<p>October 14–16, 2023 (special airing)</p>
-</div>
+            <p><strong id="latam-periods-label">Known broadcast periods:</strong></p>
+            <ul>
+                <li>August 11–31, 2002 (special sneak previews)</li>
+                <li>January 13, 2003 – 2009 (weekly slots)</li>
+                <li>July 2014 (weekly slots)</li>
+                <li>November 2014 – 2015 (weekly slots)</li>
+                <li>January 7 – September 2019 (weekly slots)</li>
+                <li>May 7–28, 2020 (weekly slots)</li>
+                <li>December 26, 2020 (special airing)</li>
+                <li>February 6, 2021 (special airing)</li>
+                <li>January 17–31, 2023 (weekly slots)</li>
+                <li>October 14–16, 2023 (special airing)</li>
+            </ul>
+        </section>
 
-<div class="history-block">
-<h3 id="usa-title">United States</h3>
-<p><strong id="usa-first-label">First airing:</strong> June 7, 2002</p>
-<p><strong id="usa-scheduled-label">Last scheduled airing:</strong> December 3, 2015</p>
-<p><strong id="usa-last-label">Last airing:</strong> January 1, 2017</p>
-</div>
+        <!-- UNITED STATES -->
+        <section class="history-block">
+            <h3 id="usa-title">United States</h3>
 
-<div class="history-block">
-<h3 id="japan-title">Japan</h3>
-<p><strong id="japan-first-label">First airing:</strong> November 19, 2003</p>
-<p><strong id="japan-last-label">Last airing:</strong> Currently airing</p>
-<p><strong id="japan-schedule-label">Current schedule:</strong> Thursdays, 5:00–6:00 PM</p>
-<p id="japan-note">Kim Possible continues to air on Disney Channel Japan.</p>
-</div>
+            <p><strong id="usa-first-label">First airing:</strong> June 7, 2002</p>
+            <p><strong id="usa-last-label">Last airing on Disney Channel:</strong> January 1, 2017</p>
+            <p><strong id="usa-current-label">Still airing on:</strong> Disney XD</p>
+            <p>Saturdays, 9:00 PM–6:00 AM</p>
+        </section>
 
-</section>
+        <!-- JAPAN -->
+        <section class="history-block">
+            <h3 id="japan-title">Japan</h3>
 
-<footer class="broadcast-footer" id="archive-footer">
-DISNEY CHANNEL HOME EXP ARCHIVE
-</footer>
+            <p><strong id="japan-first-label">First airing:</strong> November 19, 2003</p>
+            <p><strong id="japan-current-label">Still airing on:</strong> Disney Channel</p>
+            <p>Thursdays, 5:00–6:00 PM</p>
+        </section>
 
-</div>
-</div>
+        <footer id="archive-footer">
+            DISNEY CHANNEL HOME EXP ARCHIVE
+        </footer>
+
+    </main>
 </div>
 
 <script>
 let currentLanguage = "en";
 
 const translations = {
-en: {
-title: "Kim Possible",
-subtitle: "DISNEY CHANNEL HOME EXP ARCHIVE",
-back: "BACK",
-toggle: "ESPAÑOL",
-history: "Broadcast History",
+    en: {
+        subtitle: "DISNEY CHANNEL HOME EXP ARCHIVE",
+        back: "← Back",
+        broadcast: "Broadcast History",
 
-latam: "Latin America",
-latamFirst: "First airing:",
-latamPremiere: "Official premiere:",
-latamLast: "Last airing:",
-latamScheduled: "Last scheduled airing:",
-latamPeriods: "Known broadcast periods:",
+        latam: "Latin America",
+        latamFirst: "First airing:",
+        latamPremiere: "Official premiere:",
+        latamLast: "Last airing:",
+        latamScheduled: "Last scheduled airing:",
+        latamPeriods: "Known broadcast periods:",
 
-usa: "United States",
-usaFirst: "First airing:",
-usaLast: "Last airing:",
-usaScheduled: "Last scheduled airing:",
+        usa: "United States",
+        usaFirst: "First airing:",
+        usaLast: "Last airing on Disney Channel:",
+        usaCurrent: "Still airing on:",
 
-japan: "Japan",
-japanFirst: "First airing:",
-japanLast: "Last airing:",
-japanSchedule: "Current schedule:",
-japanNote: "Kim Possible continues to air on Disney Channel Japan.",
+        japan: "Japan",
+        japanFirst: "First airing:",
+        japanCurrent: "Still airing on:",
 
-footer: "DISNEY CHANNEL HOME EXP ARCHIVE"
-},
+        footer: "DISNEY CHANNEL HOME EXP ARCHIVE"
+    },
 
-es: {
-title: "Kim Possible",
-subtitle: "LA CASA EXP DISNEY CHANNEL: EL ARCHIVO",
-back: "VOLVER",
-toggle: "ENGLISH",
-history: "Historial de transmisiones",
+    es: {
+        subtitle: "LA CASA EXP DISNEY CHANNEL: EL ARCHIVO",
+        back: "← Volver",
+        broadcast: "Historial de transmisiones",
 
-latam: "Latinoamérica",
-latamFirst: "Primera transmisión:",
-latamPremiere: "Estreno oficial:",
-latamLast: "Última emisión:",
-latamScheduled: "Última emisión programada:",
-latamPeriods: "Períodos de transmisión conocidos:",
+        latam: "Latinoamérica",
+        latamFirst: "Primera transmisión:",
+        latamPremiere: "Estreno oficial:",
+        latamLast: "Última emisión:",
+        latamScheduled: "Última emisión programada:",
+        latamPeriods: "Períodos de transmisión conocidos:",
 
-usa: "Estados Unidos",
-usaFirst: "Primera transmisión:",
-usaLast: "Última emisión:",
-usaScheduled: "Última emisión programada:",
+        usa: "Estados Unidos",
+        usaFirst: "Primera transmisión:",
+        usaLast: "Última emisión en Disney Channel:",
+        usaCurrent: "Sigue emitiéndose en:",
 
-japan: "Japón",
-japanFirst: "Primera transmisión:",
-japanLast: "Última emisión:",
-japanSchedule: "Horario actual:",
-japanNote: "Kim Possible continúa emitiéndose en Disney Channel Japón.",
+        japan: "Japón",
+        japanFirst: "Primera transmisión:",
+        japanCurrent: "Sigue emitiéndose en:",
 
-footer: "LA CASA EXP DISNEY CHANNEL: EL ARCHIVO"
-}
+        footer: "LA CASA EXP DISNEY CHANNEL: EL ARCHIVO"
+    }
 };
 
 function toggleLanguage() {
-currentLanguage = currentLanguage === "en" ? "es" : "en";
-const t = translations[currentLanguage];
+    currentLanguage = currentLanguage === "en" ? "es" : "en";
 
-document.documentElement.lang = currentLanguage;
+    const t = translations[currentLanguage];
 
-document.getElementById("page-title").textContent = t.title;
-document.getElementById("archive-subtitle").textContent = t.subtitle;
-document.getElementById("back-button").textContent = t.back;
-document.getElementById("language-button").textContent = t.toggle;
-document.getElementById("history-title").textContent = t.history;
+    document.documentElement.lang = currentLanguage;
 
-document.getElementById("latam-title").textContent = t.latam;
-document.getElementById("latam-first-label").textContent = t.latamFirst;
-document.getElementById("latam-premiere-label").textContent = t.latamPremiere;
-document.getElementById("latam-last-label").textContent = t.latamLast;
-document.getElementById("latam-scheduled-label").textContent = t.latamScheduled;
-document.getElementById("latam-periods-label").textContent = t.latamPeriods;
+    document.getElementById("archive-subtitle").textContent = t.subtitle;
+    document.getElementById("back-button").textContent = t.back;
+    document.getElementById("broadcast-title").textContent = t.broadcast;
+    document.getElementById("language-button").textContent =
+        currentLanguage === "en" ? "ES" : "EN";
 
-document.getElementById("usa-title").textContent = t.usa;
-document.getElementById("usa-first-label").textContent = t.usaFirst;
-document.getElementById("usa-last-label").textContent = t.usaLast;
-document.getElementById("usa-scheduled-label").textContent = t.usaScheduled;
+    document.getElementById("latam-title").textContent = t.latam;
+    document.getElementById("latam-first-label").textContent = t.latamFirst;
+    document.getElementById("latam-premiere-label").textContent = t.latamPremiere;
+    document.getElementById("latam-last-label").textContent = t.latamLast;
+    document.getElementById("latam-scheduled-label").textContent = t.latamScheduled;
+    document.getElementById("latam-periods-label").textContent = t.latamPeriods;
 
-document.getElementById("japan-title").textContent = t.japan;
-document.getElementById("japan-first-label").textContent = t.japanFirst;
-document.getElementById("japan-last-label").textContent = t.japanLast;
-document.getElementById("japan-schedule-label").textContent = t.japanSchedule;
-document.getElementById("japan-note").textContent = t.japanNote;
+    document.getElementById("usa-title").textContent = t.usa;
+    document.getElementById("usa-first-label").textContent = t.usaFirst;
+    document.getElementById("usa-last-label").textContent = t.usaLast;
+    document.getElementById("usa-current-label").textContent = t.usaCurrent;
 
-document.getElementById("archive-footer").textContent = t.footer;
+    document.getElementById("japan-title").textContent = t.japan;
+    document.getElementById("japan-first-label").textContent = t.japanFirst;
+    document.getElementById("japan-current-label").textContent = t.japanCurrent;
+
+    document.getElementById("archive-footer").textContent = t.footer;
 }
 </script>
 
