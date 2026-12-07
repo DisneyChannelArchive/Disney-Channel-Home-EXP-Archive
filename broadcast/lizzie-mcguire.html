@@ -5,289 +5,201 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lizzie McGuire — Broadcast Archive</title>
-
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: #000;
-  color: #e8e8e2;
-  font-family: Arial, Helvetica, sans-serif;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-}
-
-/* ACTUAL TELEVISION IMAGE */
-.tv-room {
-  position: relative;
-  width: min(100%, 1100px);
-  aspect-ratio: 1100 / 760;
-  background-image: url("../TV.png");
-  background-size: 100% 100%;
-  background-position: center;
-  background-repeat: no-repeat;
-}
-
-/* CONTENT PLACED INSIDE THE TV SCREEN */
-.tv-screen {
-  position: absolute;
-  left: 15.5%;
-  top: 10%;
-  width: 69%;
-  height: 72%;
-  overflow: hidden;
-}
-
-.screen-content {
-  height: 100%;
-  width: 100%;
-  overflow-y: auto;
-  padding: 22px 28px;
-  background: #080808;
-  scrollbar-color: #77774e #111;
-  scrollbar-width: thin;
-}
-
-.broadcast-header {
-  text-align: center;
-  border-bottom: 1px solid #454535;
-  padding-bottom: 20px;
-  margin-bottom: 25px;
-}
-
-.archive-label {
-  color: #a5a57b;
-  text-transform: uppercase;
-  letter-spacing: 3px;
-  font-size: 10px;
-  margin-bottom: 10px;
-}
-
-h1 {
-  color: #d0d0a1;
-  font-size: clamp(22px, 3vw, 35px);
-  margin: 0 0 8px;
-}
-
-.subtitle {
-  color: #99998c;
-  font-size: 12px;
-  letter-spacing: 1px;
-}
-
-.language-button {
-  margin-top: 16px;
-  padding: 8px 15px;
-  background: transparent;
-  border: 1px solid #85855d;
-  color: #d0d0a1;
-  cursor: pointer;
-  font-size: 11px;
-  letter-spacing: 1px;
-}
-
-.language-button:hover {
-  background: #25251b;
-}
-
-.section-title {
-  color: #c1c18d;
-  font-size: 18px;
-  border-bottom: 1px solid #454535;
-  padding-bottom: 10px;
-  margin-bottom: 18px;
-}
-
-.history-block {
-  background: #11110e;
-  border-left: 3px solid #77774e;
-  padding: 14px 17px;
-  margin-bottom: 14px;
-}
-
-.history-block h3 {
-  color: #d0d0a1;
-  font-size: 14px;
-  margin: 0 0 10px;
-}
-
-.history-block p {
-  color: #c1c1b7;
-  font-size: 12px;
-  line-height: 1.7;
-  margin: 4px 0;
-}
-
-.history-block strong {
-  color: #e2e2d2;
-}
-
-.broadcast-footer {
-  text-align: center;
-  border-top: 1px solid #454535;
-  padding-top: 15px;
-  margin-top: 25px;
-  color: #77776d;
-  font-size: 10px;
-}
-
-[hidden] {
-  display: none !important;
-}
-
-@media (max-width: 650px) {
-  body {
-    padding: 5px;
-  }
-
-  .tv-room {
-    width: 100%;
-    aspect-ratio: 1100 / 760;
-  }
-
-  .tv-screen {
-    left: 15.5%;
-    top: 10%;
-    width: 69%;
-    height: 72%;
-  }
-
-  .screen-content {
-    padding: 10px;
-  }
-
-  .history-block {
-    padding: 10px;
-  }
-
-  .history-block p {
-    font-size: 10px;
-  }
-
-  .archive-label {
-    font-size: 8px;
-  }
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;width:100%;min-height:100%}
+body{background:#000;font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
+.tv-room{position:relative;width:min(1188px,100vw);margin:0 auto;aspect-ratio:1188/600;background-image:url("../TV.png");background-size:100% 100%;background-repeat:no-repeat}
+.tv-screen{position:absolute;left:13.45%;top:20.45%;width:74.25%;height:58.5%;overflow:hidden;background:#101010;color:white}
+.screen-content{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:20px 30px 35px;scrollbar-width:thin;scrollbar-color:#78905f #171717}
+.screen-content::-webkit-scrollbar{width:8px}
+.screen-content::-webkit-scrollbar-track{background:#171717}
+.screen-content::-webkit-scrollbar-thumb{background:#78905f;border-radius:10px}
+.broadcast-header{position:relative;padding-bottom:14px;margin-bottom:18px;border-bottom:1px solid rgba(255,255,255,.18)}
+.broadcast-header h1{margin:0;font-size:clamp(22px,3vw,38px);letter-spacing:1px;color:#e8f0d9;text-transform:uppercase}
+.broadcast-header p{margin:5px 0 0;color:#aeb9a5;font-size:11px;line-height:1.4}
+.language-button{position:absolute;top:0;right:0;border:1px solid rgba(255,255,255,.3);background:#30452c;color:white;padding:7px 11px;border-radius:4px;cursor:pointer;font-size:10px;text-transform:uppercase}
+.language-button:hover{background:#496541}
+.archive-button{position:absolute;top:0;right:85px;border:1px solid rgba(255,255,255,.3);background:#30452c;color:white;padding:7px 11px;border-radius:4px;text-decoration:none;font-size:10px;text-transform:uppercase}
+.archive-button:hover{background:#496541}
+.archive-section{margin-bottom:25px}
+.section-title{margin:0 0 10px;padding-bottom:5px;color:#dfead0;font-size:14px;letter-spacing:1px;text-transform:uppercase;border-bottom:2px solid #596e49}
+.history-block{margin-bottom:17px}
+.history-block h3{margin:0 0 8px;color:#b9cba9;font-size:13px;letter-spacing:.5px;text-transform:uppercase}
+.history-block p{margin:5px 0;color:#dedede;font-size:12px;line-height:1.6}
+.history-block strong{color:#e8f0d9}
+.broadcast-footer{margin-top:25px;padding-top:10px;border-top:1px solid rgba(255,255,255,.15);color:#899582;font-size:10px;text-align:center}
+@media(max-width:600px){
+.screen-content{padding:12px 15px 25px}
+.broadcast-header h1{font-size:21px;padding-right:65px}
+.language-button{padding:6px 8px;font-size:9px}
+.archive-button{right:72px;padding:6px 8px;font-size:9px}
+.section-title{font-size:12px}
+.history-block p{font-size:11px}
 }
 </style>
 </head>
-
 <body>
+<div class="tv-room">
+<div class="tv-screen">
+<div class="screen-content">
 
-<main class="tv-room">
-  <div class="tv-screen">
-    <div class="screen-content">
+<header class="broadcast-header">
+<button class="language-button" onclick="toggleLanguage()">Español</button>
+<a class="archive-button" href="https://disneychannelarchive.github.io/Disney-Channel-Home-EXP-Archive/broadcast.html">Back to Broadcast Archive</a>
+<h1 id="page-title">Lizzie McGuire</h1>
+<p id="page-subtitle">DISNEY CHANNEL HOME EXP ARCHIVE</p>
+</header>
 
-      <header class="broadcast-header">
-        <div class="archive-label">Disney Channel · Broadcast Archive</div>
-        <h1>Lizzie McGuire</h1>
-        <div class="subtitle">Television Broadcast History</div>
-        <button class="language-button" id="languageToggle" onclick="toggleLanguage()">
-          ESPAÑOL
-        </button>
-      </header>
+<section class="archive-section">
+<h2 class="section-title" id="history-title">Broadcast History</h2>
 
-      <section>
-        <h2 class="section-title" id="historyHeading">Broadcast History</h2>
+<div class="history-block">
+<h3 id="latam-title">Latin America</h3>
+<p><strong id="latam-south-label">First airing — South Feed:</strong> <span id="latam-south-date">August 5, 2002</span></p>
+<p><strong id="latam-north-label">First airing — North Feed:</strong> <span id="latam-north-date">Unknown</span></p>
+<p><strong id="latam-last-label">Last airing:</strong> <span id="latam-last-date">2008 (exact date unknown)</span></p>
+<p><strong id="latam-scheduled-label">Last scheduled airing:</strong> <span id="latam-scheduled-date">2007 (exact date unknown)</span></p>
+</div>
 
-        <div id="englishContent">
+<div class="history-block">
+<h3 id="usa-title">United States</h3>
+<p><strong id="usa-first-label">First airing:</strong> <span id="usa-first-date">January 12, 2001</span></p>
+<p><strong id="usa-finale-label">Original series finale:</strong> <span id="usa-finale-date">February 14, 2004</span></p>
+<p><strong id="usa-run-label">End of original Disney Channel run:</strong> <span id="usa-run-date">September 4, 2006</span></p>
+<p><strong id="usa-return-label">Last airing before the 2026 return:</strong> <span id="usa-return-date">January 1, 2017</span></p>
+<p><strong id="usa-verified-label">Latest verified airing:</strong> <span id="usa-verified-date">June 7, 2026</span></p>
+<p><strong id="usa-scheduled-label">Last scheduled airing:</strong> <span id="usa-scheduled-date">June 7, 2026</span></p>
+</div>
 
-          <div class="history-block">
-            <h3>Latin America</h3>
-            <p><strong>First airing — South Feed:</strong> August 5, 2002</p>
-            <p><strong>First airing — North Feed:</strong> Unknown</p>
-            <p><strong>Last airing:</strong> 2008 (exact date unknown)</p>
-            <p><strong>Last scheduled airing:</strong> 2007 (exact date unknown)</p>
-          </div>
+<div class="history-block">
+<h3 id="japan-title">Japan</h3>
+<p><strong id="japan-first-label">First airing:</strong> <span id="japan-first-date">Unknown</span></p>
+<p><strong id="japan-last-label">Last airing:</strong> <span id="japan-last-date">Unknown</span></p>
+<p><strong id="japan-scheduled-label">Last scheduled airing:</strong> <span id="japan-scheduled-date">Unknown</span></p>
+</div>
 
-          <div class="history-block">
-            <h3>United States</h3>
-            <p><strong>First airing:</strong> January 12, 2001</p>
-            <p><strong>Original series finale:</strong> February 14, 2004</p>
-            <p><strong>End of original Disney Channel run:</strong> September 4, 2006</p>
-            <p><strong>Last airing before the 2026 return:</strong> January 1, 2017</p>
-            <p><strong>Latest verified airing:</strong> June 7, 2026</p>
-            <p><strong>Last scheduled airing:</strong> June 7, 2026</p>
-          </div>
+</section>
 
-          <div class="history-block">
-            <h3>Japan</h3>
-            <p><strong>First airing:</strong> Unknown</p>
-            <p><strong>Last airing:</strong> Unknown</p>
-            <p><strong>Last scheduled airing:</strong> Unknown</p>
-          </div>
+<footer class="broadcast-footer" id="footer">DISNEY CHANNEL HOME EXP ARCHIVE</footer>
 
-        </div>
-
-        <div id="spanishContent" hidden>
-
-          <div class="history-block">
-            <h3>Latinoamérica</h3>
-            <p><strong>Primera transmisión — señal Sur:</strong> 5 de agosto de 2002</p>
-            <p><strong>Primera transmisión — señal Norte:</strong> Desconocida</p>
-            <p><strong>Última emisión:</strong> 2008 (fecha exacta desconocida)</p>
-            <p><strong>Última emisión programada:</strong> 2007 (fecha exacta desconocida)</p>
-          </div>
-
-          <div class="history-block">
-            <h3>Estados Unidos</h3>
-            <p><strong>Primera transmisión:</strong> 12 de enero de 2001</p>
-            <p><strong>Final original de la serie:</strong> 14 de febrero de 2004</p>
-            <p><strong>Fin de la emisión original en Disney Channel:</strong> 4 de septiembre de 2006</p>
-            <p><strong>Última emisión antes del regreso de 2026:</strong> 1 de enero de 2017</p>
-            <p><strong>Última emisión verificada:</strong> 7 de junio de 2026</p>
-            <p><strong>Última emisión programada:</strong> 7 de junio de 2026</p>
-          </div>
-
-          <div class="history-block">
-            <h3>Japón</h3>
-            <p><strong>Primera transmisión:</strong> Desconocida</p>
-            <p><strong>Última emisión:</strong> Desconocida</p>
-            <p><strong>Última emisión programada:</strong> Desconocida</p>
-          </div>
-
-        </div>
-      </section>
-
-      <footer class="broadcast-footer">
-        Disney Channel Broadcast Archive
-      </footer>
-
-    </div>
-  </div>
-</main>
+</div>
+</div>
+</div>
 
 <script>
-let currentLanguage = "en";
+let isSpanish=false;
 
-function toggleLanguage() {
-  const english = document.getElementById("englishContent");
-  const spanish = document.getElementById("spanishContent");
-  const button = document.getElementById("languageToggle");
-  const heading = document.getElementById("historyHeading");
+function toggleLanguage(){
+const button=document.querySelector(".language-button");
 
-  if (currentLanguage === "en") {
-    currentLanguage = "es";
-    english.hidden = true;
-    spanish.hidden = false;
-    button.textContent = "ENGLISH";
-    heading.textContent = "Historial de transmisiones";
-    document.documentElement.lang = "es";
-  } else {
-    currentLanguage = "en";
-    english.hidden = false;
-    spanish.hidden = true;
-    button.textContent = "ESPAÑOL";
-    heading.textContent = "Broadcast History";
-    document.documentElement.lang = "en";
-  }
+const labels={
+en:{
+subtitle:"DISNEY CHANNEL HOME EXP ARCHIVE",
+history:"Broadcast History",
+latam:"Latin America",
+south:"First airing — South Feed:",
+north:"First airing — North Feed:",
+last:"Last airing:",
+scheduled:"Last scheduled airing:",
+usa:"United States",
+first:"First airing:",
+finale:"Original series finale:",
+run:"End of original Disney Channel run:",
+return:"Last airing before the 2026 return:",
+verified:"Latest verified airing:",
+japan:"Japan",
+unknown:"Unknown",
+footer:"DISNEY CHANNEL HOME EXP ARCHIVE"
+},
+es:{
+subtitle:"ARCHIVO DISNEY CHANNEL HOME EXP",
+history:"Historial de transmisiones",
+latam:"Latinoamérica",
+south:"Primera transmisión — señal Sur:",
+north:"Primera transmisión — señal Norte:",
+last:"Última emisión:",
+scheduled:"Última emisión programada:",
+usa:"Estados Unidos",
+first:"Primera transmisión:",
+finale:"Final original de la serie:",
+run:"Fin de la emisión original en Disney Channel:",
+return:"Última emisión antes del regreso de 2026:",
+verified:"Última emisión verificada:",
+japan:"Japón",
+unknown:"Desconocida",
+footer:"ARCHIVO DISNEY CHANNEL HOME EXP"
+}
+};
+
+const l=isSpanish?labels.en:labels.es;
+
+document.documentElement.lang=isSpanish?"en":"es";
+
+document.getElementById("page-subtitle").textContent=l.subtitle;
+document.getElementById("history-title").textContent=l.history;
+
+document.getElementById("latam-title").textContent=l.latam;
+document.getElementById("latam-south-label").textContent=l.south;
+document.getElementById("latam-north-label").textContent=l.north;
+document.getElementById("latam-last-label").textContent=l.last;
+document.getElementById("latam-scheduled-label").textContent=l.scheduled;
+
+document.getElementById("usa-title").textContent=l.usa;
+document.getElementById("usa-first-label").textContent=l.first;
+document.getElementById("usa-finale-label").textContent=l.finale;
+document.getElementById("usa-run-label").textContent=l.run;
+document.getElementById("usa-return-label").textContent=l.return;
+document.getElementById("usa-verified-label").textContent=l.verified;
+document.getElementById("usa-scheduled-label").textContent=l.scheduled;
+
+document.getElementById("japan-title").textContent=l.japan;
+document.getElementById("japan-first-label").textContent=l.first;
+document.getElementById("japan-last-label").textContent=l.last;
+document.getElementById("japan-scheduled-label").textContent=l.scheduled;
+
+document.getElementById("footer").textContent=l.footer;
+
+if(!isSpanish){
+document.getElementById("latam-south-date").textContent="5 de agosto de 2002";
+document.getElementById("latam-north-date").textContent="Desconocida";
+document.getElementById("latam-last-date").textContent="2008 (fecha exacta desconocida)";
+document.getElementById("latam-scheduled-date").textContent="2007 (fecha exacta desconocida)";
+
+document.getElementById("usa-first-date").textContent="12 de enero de 2001";
+document.getElementById("usa-finale-date").textContent="14 de febrero de 2004";
+document.getElementById("usa-run-date").textContent="4 de septiembre de 2006";
+document.getElementById("usa-return-date").textContent="1 de enero de 2017";
+document.getElementById("usa-verified-date").textContent="7 de junio de 2026";
+document.getElementById("usa-scheduled-date").textContent="7 de junio de 2026";
+
+document.getElementById("japan-first-date").textContent="Desconocida";
+document.getElementById("japan-last-date").textContent="Desconocida";
+document.getElementById("japan-scheduled-date").textContent="Desconocida";
+
+button.textContent="English";
+}else{
+document.getElementById("latam-south-date").textContent="August 5, 2002";
+document.getElementById("latam-north-date").textContent="Unknown";
+document.getElementById("latam-last-date").textContent="2008 (exact date unknown)";
+document.getElementById("latam-scheduled-date").textContent="2007 (exact date unknown)";
+
+document.getElementById("usa-first-date").textContent="January 12, 2001";
+document.getElementById("usa-finale-date").textContent="February 14, 2004";
+document.getElementById("usa-run-date").textContent="September 4, 2006";
+document.getElementById("usa-return-date").textContent="January 1, 2017";
+document.getElementById("usa-verified-date").textContent="June 7, 2026";
+document.getElementById("usa-scheduled-date").textContent="June 7, 2026";
+
+document.getElementById("japan-first-date").textContent="Unknown";
+document.getElementById("japan-last-date").textContent="Unknown";
+document.getElementById("japan-scheduled-date").textContent="Unknown";
+
+button.textContent="Español";
+}
+
+isSpanish=!isSpanish;
 }
 </script>
-
 </body>
 </html>
