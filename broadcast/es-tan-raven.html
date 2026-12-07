@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -113,6 +114,26 @@ body {
     background: #496541;
 }
 
+/* BACK BUTTON */
+.back-button {
+    position: absolute;
+    top: 0;
+    right: 85px;
+    border: 1px solid rgba(255,255,255,.3);
+    background: #30452c;
+    color: white;
+    padding: 7px 11px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 10px;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+.back-button:hover {
+    background: #496541;
+}
+
 /* SECTIONS */
 .archive-section {
     margin-bottom: 25px;
@@ -192,10 +213,16 @@ body {
 
     .broadcast-header h1 {
         font-size: 21px;
-        padding-right: 65px;
+        padding-right: 150px;
     }
 
     .language-button {
+        padding: 6px 8px;
+        font-size: 9px;
+    }
+
+    .back-button {
+        right: 72px;
         padding: 6px 8px;
         font-size: 9px;
     }
@@ -223,6 +250,10 @@ body {
                 <button class="language-button" onclick="toggleLanguage()">
                     Español
                 </button>
+
+                <a class="back-button"
+                   href="https://disneychannelarchive.github.io/Disney-Channel-Home-EXP-Archive/broadcast.html"
+                   id="back-button">BACK</a>
 
                 <h1 id="page-title">That's So Raven</h1>
 
@@ -345,7 +376,7 @@ function toggleLanguage() {
             "That's So Raven";
 
         document.getElementById("page-subtitle").textContent =
-            "ARCHIVO DISNEY CHANNEL HOME EXP";
+            "LA CASA EXP DISNEY CHANNEL: EL ARCHIVO";
 
         document.getElementById("history-title").textContent =
             "Historial de transmisiones";
@@ -381,7 +412,10 @@ function toggleLanguage() {
             "Videos";
 
         document.getElementById("footer").textContent =
-            "ARCHIVO DISNEY CHANNEL HOME EXP";
+            "LA CASA EXP DISNEY CHANNEL: EL ARCHIVO";
+
+        document.getElementById("back-button").textContent =
+            "VOLVER";
 
         button.textContent = "English";
 
@@ -427,6 +461,9 @@ function toggleLanguage() {
 
         document.getElementById("footer").textContent =
             "DISNEY CHANNEL HOME EXP ARCHIVE";
+
+        document.getElementById("back-button").textContent =
+            "BACK";
 
         button.textContent = "Español";
     }
