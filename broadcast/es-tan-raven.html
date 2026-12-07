@@ -247,13 +247,15 @@ body {
         <div class="screen-content">
 
             <header class="broadcast-header">
+
+                <a class="back-button" id="back-button"
+                   href="https://disneychannelarchive.github.io/Disney-Channel-Home-EXP-Archive/broadcast.html">
+                    BACK
+                </a>
+
                 <button class="language-button" onclick="toggleLanguage()">
                     Español
                 </button>
-
-                <a class="back-button"
-                   href="https://disneychannelarchive.github.io/Disney-Channel-Home-EXP-Archive/broadcast.html"
-                   id="back-button">BACK</a>
 
                 <h1 id="page-title">That's So Raven</h1>
 
@@ -290,7 +292,7 @@ body {
                         Broadcast periods:
                     </p>
 
-                    <p class="history-years">
+                    <p class="history-years" id="latam-periods">
                         2003–2009<br>
                         July 2014–2015<br>
                         2017–January 2018<br>
@@ -367,6 +369,7 @@ let isSpanish = false;
 function toggleLanguage() {
 
     const button = document.querySelector(".language-button");
+    const backButton = document.getElementById("back-button");
 
     if (!isSpanish) {
 
@@ -393,6 +396,13 @@ function toggleLanguage() {
         document.getElementById("latam-period-label").textContent =
             "Períodos de transmisión:";
 
+        document.getElementById("latam-periods").innerHTML =
+            "2003–2009<br>" +
+            "julio 2014–2015<br>" +
+            "2017–enero 2018<br>" +
+            "mayo 2020–mayo 2020<br>" +
+            "8 de octubre de 2020–31 de agosto de 2026";
+
         document.getElementById("usa-title").textContent =
             "Estados Unidos";
 
@@ -414,14 +424,15 @@ function toggleLanguage() {
         document.getElementById("footer").textContent =
             "LA CASA EXP DISNEY CHANNEL: EL ARCHIVO";
 
-        document.getElementById("back-button").textContent =
-            "VOLVER";
-
         button.textContent = "English";
+        backButton.textContent = "VOLVER";
 
     } else {
 
         document.documentElement.lang = "en";
+
+        document.getElementById("page-title").textContent =
+            "That's So Raven";
 
         document.getElementById("page-subtitle").textContent =
             "DISNEY CHANNEL HOME EXP ARCHIVE";
@@ -440,6 +451,13 @@ function toggleLanguage() {
 
         document.getElementById("latam-period-label").textContent =
             "Broadcast periods:";
+
+        document.getElementById("latam-periods").innerHTML =
+            "2003–2009<br>" +
+            "July 2014–2015<br>" +
+            "2017–January 2018<br>" +
+            "May 2020–May 2020<br>" +
+            "October 8th, 2020-August 31st, 2026";
 
         document.getElementById("usa-title").textContent =
             "United States";
@@ -462,10 +480,8 @@ function toggleLanguage() {
         document.getElementById("footer").textContent =
             "DISNEY CHANNEL HOME EXP ARCHIVE";
 
-        document.getElementById("back-button").textContent =
-            "BACK";
-
         button.textContent = "Español";
+        backButton.textContent = "BACK";
     }
 
     isSpanish = !isSpanish;
