@@ -280,12 +280,12 @@ body {
 
                     <p>
                         <strong id="latam-first-label">First airing:</strong>
-                        <span>2003</span>
+                        <span id="latam-first-date">2003</span>
                     </p>
 
                     <p>
                         <strong id="latam-last-label">Last airing:</strong>
-                        <span>August 31, 2026</span>
+                        <span id="latam-last-date">August 31, 2026</span>
                     </p>
 
                     <p id="latam-period-label">
@@ -295,7 +295,7 @@ body {
                     <p class="history-years" id="latam-periods">
                         2003–2009<br>
                         July 2014–2015<br>
-                        2017–January 2018<br>
+                        January–March 2018<br>
                         May 2020–May 2020<br>
                         October 8th, 2020-August 31st, 2026
                     </p>
@@ -311,12 +311,12 @@ body {
 
                     <p>
                         <strong id="usa-first-label">First airing:</strong>
-                        <span>January 17, 2003</span>
+                        <span id="usa-first-date">January 17, 2003</span>
                     </p>
 
                     <p>
                         <strong id="usa-last-label">Last airing on Disney Channel:</strong>
-                        <span>June 3, 2026</span>
+                        <span id="usa-last-date">June 3, 2026</span>
                     </p>
 
                     <p>
@@ -390,17 +390,23 @@ function toggleLanguage() {
         document.getElementById("latam-first-label").textContent =
             "Primera transmisión:";
 
+        document.getElementById("latam-first-date").textContent =
+            "2003";
+
         document.getElementById("latam-last-label").textContent =
             "Última transmisión:";
+
+        document.getElementById("latam-last-date").textContent =
+            "31 de agosto de 2026";
 
         document.getElementById("latam-period-label").textContent =
             "Períodos de transmisión:";
 
         document.getElementById("latam-periods").innerHTML =
             "2003–2009<br>" +
-            "julio 2014–2015<br>" +
-            "2017–enero 2018<br>" +
-            "mayo 2020–mayo 2020<br>" +
+            "julio de 2014–2015<br>" +
+            "enero–marzo de 2018<br>" +
+            "mayo de 2020–mayo de 2020<br>" +
             "8 de octubre de 2020–31 de agosto de 2026";
 
         document.getElementById("usa-title").textContent =
@@ -409,8 +415,14 @@ function toggleLanguage() {
         document.getElementById("usa-first-label").textContent =
             "Primera transmisión:";
 
+        document.getElementById("usa-first-date").textContent =
+            "17 de enero de 2003";
+
         document.getElementById("usa-last-label").textContent =
             "Última transmisión en Disney Channel:";
+
+        document.getElementById("usa-last-date").textContent =
+            "3 de junio de 2026";
 
         document.getElementById("still-airing-label").textContent =
             "Actualmente en:";
@@ -446,8 +458,14 @@ function toggleLanguage() {
         document.getElementById("latam-first-label").textContent =
             "First airing:";
 
+        document.getElementById("latam-first-date").textContent =
+            "2003";
+
         document.getElementById("latam-last-label").textContent =
             "Last airing:";
+
+        document.getElementById("latam-last-date").textContent =
+            "August 31, 2026";
 
         document.getElementById("latam-period-label").textContent =
             "Broadcast periods:";
@@ -455,7 +473,7 @@ function toggleLanguage() {
         document.getElementById("latam-periods").innerHTML =
             "2003–2009<br>" +
             "July 2014–2015<br>" +
-            "2017–January 2018<br>" +
+            "January–March 2018<br>" +
             "May 2020–May 2020<br>" +
             "October 8th, 2020-August 31st, 2026";
 
@@ -465,8 +483,14 @@ function toggleLanguage() {
         document.getElementById("usa-first-label").textContent =
             "First airing:";
 
+        document.getElementById("usa-first-date").textContent =
+            "January 17, 2003";
+
         document.getElementById("usa-last-label").textContent =
             "Last airing on Disney Channel:";
+
+        document.getElementById("usa-last-date").textContent =
+            "June 3, 2026";
 
         document.getElementById("still-airing-label").textContent =
             "Still airing on:";
