@@ -161,6 +161,11 @@ body {
     text-transform: uppercase;
 }
 
+/* BROADCAST PERIODS TITLE */
+#latam-periods-title {
+    text-transform: none;
+}
+
 .history-block p {
     margin: 5px 0;
     color: #dedede;
@@ -292,6 +297,32 @@ Sunday: 2:00 PM
 Argentina, Chile and Mexico time
 </p>
 
+<h3 id="latam-periods-title">Broadcast Periods</h3>
+
+<div id="latam-periods">
+
+<p>November 11, 2006 (sneak peek/pre-premiere)</p>
+
+<p>November 13, 2006–February/March 2013 (weekly slot, marathons and random airings)</p>
+
+<p>July 1–31, 2014 (special weekly slot)</p>
+
+<p>January 6, 2015–October 1, 2016 (weekly slot and special airings)</p>
+
+<p>2017–2018 (special airings on Pacific and South feeds, weekly airings on North feed)</p>
+
+<p>Mid-2019 (weekly slot on Pacific and South feeds, seasons 3 and 4 only)</p>
+
+<p>April 16 and 23, 2020 (special airings)</p>
+
+<p>May 7–28, 2020 (special weekly slot)</p>
+
+<p>June 13, 2020 (special airing)</p>
+
+<p>October 9, 2020–present (weekly slots, marathons and random airings)</p>
+
+</div>
+
 </div>
 
 
@@ -418,6 +449,8 @@ let isSpanish = false;
 
 function toggleLanguage() {
 
+    isSpanish = !isSpanish;
+
     const button = document.querySelector(".language-button");
 
     const fields = [
@@ -496,51 +529,84 @@ function toggleLanguage() {
 
     fields.forEach(([id, en, es]) => {
         document.getElementById(id).textContent =
-            isSpanish ? en : es;
+            isSpanish ? es : en;
     });
 
 
-    /* LATIN AMERICA */
+    /* LATIN AMERICA SCHEDULE AND TIMEZONE */
     document.getElementById("latam-schedule").innerHTML =
         isSpanish
-        ? "Monday–Thursday: 9:30 PM<br>Friday: 1:00 PM<br>Sunday: 2:00 PM"
-        : "Lunes–jueves: 9:30 PM<br>Viernes: 1:00 PM<br>Domingo: 2:00 PM";
+        ? `Lunes–jueves: 9:30 PM<br>
+           Viernes: 1:00 PM<br>
+           Domingo: 2:00 PM`
+        : `Monday–Thursday: 9:30 PM<br>
+           Friday: 1:00 PM<br>
+           Sunday: 2:00 PM`;
 
     document.getElementById("latam-timezone").textContent =
         isSpanish
-        ? "Argentina, Chile and Mexico time"
-        : "Hora de Argentina, Chile y México";
+        ? "Hora de Argentina, Chile y México"
+        : "Argentina, Chile and Mexico time";
+
+
+    /* LATIN AMERICA BROADCAST PERIODS */
+    document.getElementById("latam-periods").innerHTML =
+        isSpanish
+        ? `
+<p>11 de noviembre de 2006 (adelanto/preestreno)</p>
+<p>13 de noviembre de 2006–febrero/marzo de 2013 (espacio semanal, maratones y transmisiones aleatorias)</p>
+<p>1–31 de julio de 2014 (espacio semanal especial)</p>
+<p>6 de enero de 2015–1 de octubre de 2016 (espacio semanal y transmisiones especiales)</p>
+<p>2017–2018 (transmisiones especiales en las señales Pacífico y Sur, transmisiones semanales en la señal Norte)</p>
+<p>Mediados de 2019 (espacio semanal en las señales Pacífico y Sur, solo temporadas 3 y 4)</p>
+<p>16 y 23 de abril de 2020 (transmisiones especiales)</p>
+<p>7–28 de mayo de 2020 (espacio semanal especial)</p>
+<p>13 de junio de 2020 (transmisión especial)</p>
+<p>Desde el 9 de octubre de 2020 hasta la actualidad (espacios semanales, maratones y transmisiones aleatorias)</p>
+`
+        : `
+<p>November 11, 2006 (sneak peek/pre-premiere)</p>
+<p>November 13, 2006–February/March 2013 (weekly slot, marathons and random airings)</p>
+<p>July 1–31, 2014 (special weekly slot)</p>
+<p>January 6, 2015–October 1, 2016 (weekly slot and special airings)</p>
+<p>2017–2018 (special airings on Pacific and South feeds, weekly airings on North feed)</p>
+<p>Mid-2019 (weekly slot on Pacific and South feeds, seasons 3 and 4 only)</p>
+<p>April 16 and 23, 2020 (special airings)</p>
+<p>May 7–28, 2020 (special weekly slot)</p>
+<p>June 13, 2020 (special airing)</p>
+<p>October 9, 2020–present (weekly slots, marathons and random airings)</p>
+`;
 
 
     /* UNITED STATES */
     document.getElementById("usa-schedule").textContent =
         isSpanish
-        ? "Fridays, 7 PM–6 AM"
-        : "Viernes, 7 PM–6 AM";
+        ? "Viernes, 7 PM–6 AM"
+        : "Fridays, 7 PM–6 AM";
 
 
     /* JAPAN */
     document.getElementById("japan-schedule").textContent =
         isSpanish
-        ? "Saturdays and Sundays, 4:30 PM"
-        : "Sábados y domingos, 4:30 PM";
+        ? "Sábados y domingos, 4:30 PM"
+        : "Saturdays and Sundays, 4:30 PM";
 
     document.getElementById("japan-exceptions").textContent =
         isSpanish
-        ? "No airing on December 12 and 13, 2026"
-        : "No se transmite el 12 y 13 de diciembre de 2026";
+        ? "No se transmite el 12 y 13 de diciembre de 2026"
+        : "No airing on December 12 and 13, 2026";
 
 
     /* POLAND */
     document.getElementById("poland-schedule").textContent =
         isSpanish
-        ? "Every day, 5:30 PM"
-        : "Todos los días, 5:30 PM";
+        ? "Todos los días, 5:30 PM"
+        : "Every day, 5:30 PM";
 
     document.getElementById("poland-timezone").textContent =
         isSpanish
-        ? "Poland local time"
-        : "Hora local de Polonia";
+        ? "Hora local de Polonia"
+        : "Poland local time";
 
 
     /* VIDEO PLAYLIST DESCRIPTION */
@@ -552,15 +618,13 @@ function toggleLanguage() {
 
     /* LANGUAGE */
     document.documentElement.lang =
-        isSpanish ? "en" : "es";
+        isSpanish ? "es" : "en";
 
     button.textContent =
-        isSpanish ? "Español" : "English";
+        isSpanish ? "English" : "Español";
 
     document.getElementById("back-button").textContent =
-        isSpanish ? "BACK" : "VOLVER";
-
-    isSpanish = !isSpanish;
+        isSpanish ? "VOLVER" : "BACK";
 }
 </script>
 
