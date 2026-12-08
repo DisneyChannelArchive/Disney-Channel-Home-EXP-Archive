@@ -48,7 +48,7 @@ scrollbar-color:#78905f #171717
 
 .broadcast-header{
 position:relative;
-padding-bottom:14px;
+padding-bottom:44px;
 margin-bottom:18px;
 border-bottom:1px solid rgba(255,255,255,.18)
 }
@@ -70,7 +70,8 @@ line-height:1.4
 
 .language-button{
 position:absolute;
-top:0;
+top:auto;
+bottom:14px;
 right:0;
 border:1px solid rgba(255,255,255,.3);
 background:#30452c;
@@ -86,7 +87,8 @@ text-transform:uppercase
 
 .back-button{
 position:absolute;
-top:0;
+top:auto;
+bottom:14px;
 right:85px;
 border:1px solid rgba(255,255,255,.3);
 background:#30452c;
@@ -201,14 +203,14 @@ ESPAÑOL
 <h3 id="latam-title">Latin America</h3>
 <p><strong id="latam-first-label">First airing:</strong> <span id="latam-first-date">October 10, 2005</span></p>
 <p><strong id="latam-last-label">Last airing:</strong> <span id="latam-last-date">August 25, 2026</span></p>
-<p><strong id="latam-scheduled-label">Last scheduled airing:</strong> <span id="latam-scheduled-date">August 25, 2026</span></p>
 
-<p><strong id="latam-periods-label">Known broadcast periods:</strong></p>
-<p id="latam-period-1">October 10, 2005 – July 2009</p>
-<p id="latam-period-2">2010 – June 30, 2012</p>
-<p id="latam-period-3">July 2014</p>
-<p id="latam-period-4">May 28, 2020</p>
-<p id="latam-period-5">December 7, 2021 – August 25, 2026</p>
+<p><strong id="latam-periods-label">Broadcast periods:</strong></p>
+<p id="latam-period-1">October 10, 2005 – July 2009 (weekly slot, marathons, random airings)</p>
+<p id="latam-period-2">2010 – June 30, 2012 (weekly slots)</p>
+<p id="latam-period-3">July 2014 (special weekly slot)</p>
+<p id="latam-period-4">May 28 and June 13, 2020 (special airings of  Season 2, Episode 20, part of the ''That's so Suite Life of Hannah Montana'' crossover)</p>
+<p id="latam-period-5">October 9th, 2021 (special airing of season 1 episode 19)</p>
+<p id="latam-period-6">December 7, 2021 – August 25, 2026 (weekly slot)</p>
 </div>
 
 <div class="history-block">
@@ -265,16 +267,15 @@ history: "Broadcast History",
 latam: "Latin America",
 latamFirst: "First airing:",
 latamLast: "Last airing:",
-latamScheduled: "Last scheduled airing:",
-latamPeriods: "Known broadcast periods:",
+latamPeriods: "Broadcast periods:",
 latamFirstDate: "October 10, 2005",
 latamLastDate: "August 25, 2026",
-latamScheduledDate: "August 25, 2026",
-latamPeriod1: "October 10, 2005 – July 2009",
-latamPeriod2: "2010 – June 30, 2012",
-latamPeriod3: "July 2014",
-latamPeriod4: "May 28, 2020",
-latamPeriod5: "December 7, 2021 – August 25, 2026",
+latamPeriod1: "October 10, 2005 – July 2009 (weekly slot, marathons, random airings)",
+latamPeriod2: "2010 – June 30, 2012 (weekly slots)",
+latamPeriod3: "July 2014 (special weekly slot)",
+latamPeriod4: "May 28 and June 13, 2020 (special airings of  Season 2, Episode 20, part of the ''That's so Suite Life of Hannah Montana'' crossover)",
+latamPeriod5: "October 9th, 2021 (special airing of season 1 episode 19)",
+latamPeriod6: "December 7, 2021 – August 25, 2026 (weekly slot)",
 usa: "United States",
 usaFirst: "First airing:",
 usaLast: "Last airing:",
@@ -304,16 +305,15 @@ history: "Historial de transmisiones",
 latam: "Latinoamérica",
 latamFirst: "Primera transmisión:",
 latamLast: "Última emisión:",
-latamScheduled: "Última emisión programada:",
-latamPeriods: "Períodos de transmisión conocidos:",
+latamPeriods: "Períodos de transmisión:",
 latamFirstDate: "10 de octubre de 2005",
 latamLastDate: "25 de agosto de 2026",
-latamScheduledDate: "25 de agosto de 2026",
-latamPeriod1: "10 de octubre de 2005 – julio de 2009",
-latamPeriod2: "2010 – 30 de junio de 2012",
-latamPeriod3: "julio de 2014",
-latamPeriod4: "28 de mayo de 2020",
-latamPeriod5: "7 de diciembre de 2021 – 25 de agosto de 2026",
+latamPeriod1: "10 de octubre de 2005 – julio de 2009 (espacio semanal, maratones y transmisiones aleatorias)",
+latamPeriod2: "2010 – 30 de junio de 2012 (espacios semanales)",
+latamPeriod3: "julio de 2014 (espacio semanal especial)",
+latamPeriod4: "28 de mayo y 13 de junio de 2020 (transmisiones especiales de la temporada 2, episodio 20, como parte del crossover ''That's so Suite Life of Hannah Montana'')",
+latamPeriod5: "9 de octubre de 2021 (transmisión especial del episodio 19 de la temporada 1)",
+latamPeriod6: "7 de diciembre de 2021 – 25 de agosto de 2026 (espacio semanal)",
 usa: "Estados Unidos",
 usaFirst: "Primera transmisión:",
 usaLast: "Última emisión:",
@@ -350,17 +350,16 @@ document.getElementById("history-title").textContent = t.history;
 document.getElementById("latam-title").textContent = t.latam;
 document.getElementById("latam-first-label").textContent = t.latamFirst;
 document.getElementById("latam-last-label").textContent = t.latamLast;
-document.getElementById("latam-scheduled-label").textContent = t.latamScheduled;
 document.getElementById("latam-periods-label").textContent = t.latamPeriods;
 
 document.getElementById("latam-first-date").textContent = t.latamFirstDate;
 document.getElementById("latam-last-date").textContent = t.latamLastDate;
-document.getElementById("latam-scheduled-date").textContent = t.latamScheduledDate;
 document.getElementById("latam-period-1").textContent = t.latamPeriod1;
 document.getElementById("latam-period-2").textContent = t.latamPeriod2;
 document.getElementById("latam-period-3").textContent = t.latamPeriod3;
 document.getElementById("latam-period-4").textContent = t.latamPeriod4;
 document.getElementById("latam-period-5").textContent = t.latamPeriod5;
+document.getElementById("latam-period-6").textContent = t.latamPeriod6;
 
 document.getElementById("usa-title").textContent = t.usa;
 document.getElementById("usa-first-label").textContent = t.usaFirst;
