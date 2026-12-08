@@ -16,10 +16,12 @@ body{background:#000;font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
 .screen-content::-webkit-scrollbar-track{background:#171717}
 .screen-content::-webkit-scrollbar-thumb{background:#78905f;border-radius:10px}
 .broadcast-header{position:relative;padding-bottom:14px;margin-bottom:18px;border-bottom:1px solid rgba(255,255,255,.18)}
-.broadcast-header h1{margin:0;font-size:clamp(22px,3vw,38px);letter-spacing:1px;color:#e8f0d9;text-transform:uppercase}
+.broadcast-header h1{margin:0;padding-right:125px;font-size:clamp(22px,3vw,38px);letter-spacing:1px;color:#e8f0d9;text-transform:uppercase}
 .broadcast-header p{margin:5px 0 0;color:#aeb9a5;font-size:11px;line-height:1.4}
-.language-button{position:absolute;top:0;right:0;border:1px solid rgba(255,255,255,.3);background:#30452c;color:white;padding:7px 11px;border-radius:4px;cursor:pointer;font-size:10px;text-transform:uppercase}
-.language-button:hover{background:#496541}
+.language-button,.back-button{position:absolute;top:0;border:1px solid rgba(255,255,255,.3);background:#30452c;color:white;padding:7px 11px;border-radius:4px;cursor:pointer;font-size:10px;text-transform:uppercase}
+.language-button{right:0}
+.back-button{right:85px;text-decoration:none}
+.language-button:hover,.back-button:hover{background:#496541}
 .archive-section{margin-bottom:25px}
 .section-title{margin:0 0 10px;padding-bottom:5px;color:#dfead0;font-size:14px;letter-spacing:1px;text-transform:uppercase;border-bottom:2px solid #596e49}
 .history-block{margin-bottom:17px}
@@ -28,7 +30,7 @@ body{background:#000;font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
 .history-block strong{color:#e8f0d9}
 .video-note{color:#aeb9a5;font-size:12px;line-height:1.6}
 .broadcast-footer{margin-top:25px;padding-top:10px;border-top:1px solid rgba(255,255,255,.15);color:#899582;font-size:10px;text-align:center}
-@media(max-width:600px){.screen-content{padding:12px 15px 25px}.broadcast-header h1{font-size:21px;padding-right:65px}.language-button{padding:6px 8px;font-size:9px}.section-title{font-size:12px}.history-block p{font-size:11px}}
+@media(max-width:600px){.screen-content{padding:12px 15px 25px}.broadcast-header h1{font-size:21px;padding-right:125px}.language-button,.back-button{padding:6px 8px;font-size:9px}.back-button{right:72px}.section-title{font-size:12px}.history-block p{font-size:11px}}
 </style>
 </head>
 <body>
@@ -37,8 +39,9 @@ body{background:#000;font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
 <div class="screen-content">
 
 <header class="broadcast-header">
+<a class="back-button" href="https://disneychannelarchive.github.io/Disney-Channel-Home-EXP-Archive/broadcast.html" id="back-button">BACK</a>
 <button class="language-button" onclick="toggleLanguage()">Español</button>
-<h1>Return to Halloweentown</h1>
+<h1 id="page-title">Return to Halloweentown</h1>
 <p id="subtitle">DISNEY CHANNEL HOME EXP ARCHIVE</p>
 </header>
 
@@ -58,11 +61,6 @@ body{background:#000;font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
 </div>
 </section>
 
-<section class="archive-section">
-<h2 class="section-title" id="videos-title">Videos</h2>
-<p class="video-note" id="video-note">No video available yet.</p>
-</section>
-
 <footer class="broadcast-footer" id="footer">DISNEY CHANNEL HOME EXP ARCHIVE</footer>
 
 </div>
@@ -72,28 +70,40 @@ body{background:#000;font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
 <script>
 let isSpanish=false;
 function toggleLanguage(){
+isSpanish=!isSpanish;
+
 const fields=[
-["subtitle","DISNEY CHANNEL HOME EXP ARCHIVE","ARCHIVO DISNEY CHANNEL HOME EXP"],
+["page-title","Return to Halloweentown","Regreso a Halloweentown"],
+["subtitle","DISNEY CHANNEL HOME EXP ARCHIVE","LA CASA EXP DISNEY CHANNEL: EL ARCHIVO"],
 ["history-title","Broadcast History","Historial de transmisiones"],
 ["latam-title","Latin America","Latinoamérica"],
-["latam-first-label","First airing:","Primera transmisión:"],
-["latam-last-label","Last airing:","Última transmisión:"],
 ["usa-title","United States","Estados Unidos"],
-["usa-first-label","First airing:","Primera transmisión:"],
-["usa-last-label","Last airing:","Última transmisión:"],
-["videos-title","Videos","Videos"],
-["video-note","No video available yet.","Todavía no hay ningún video disponible."],
-["footer","DISNEY CHANNEL HOME EXP ARCHIVE","ARCHIVO DISNEY CHANNEL HOME EXP"]
+["footer","DISNEY CHANNEL HOME EXP ARCHIVE","LA CASA EXP DISNEY CHANNEL: EL ARCHIVO"]
 ];
-fields.forEach(([id,en,es])=>document.getElementById(id).textContent=isSpanish?en:es);
+
+fields.forEach(([id,en,es])=>document.getElementById(id).textContent=isSpanish?es:en);
+
 const blocks=document.querySelectorAll(".history-block");
-blocks[0].querySelectorAll("p")[0].innerHTML=isSpanish?'<strong>First airing:</strong> October 11, 2009':'<strong>Primera transmisión:</strong> 11 de octubre de 2009';
-blocks[0].querySelectorAll("p")[1].innerHTML=isSpanish?'<strong>Last airing:</strong> November 1, 2026':'<strong>Última transmisión:</strong> 1 de noviembre de 2026';
-blocks[1].querySelectorAll("p")[0].innerHTML=isSpanish?'<strong>First airing:</strong> October 20, 2006':'<strong>Primera transmisión:</strong> 20 de octubre de 2006';
-blocks[1].querySelectorAll("p")[1].innerHTML=isSpanish?'<strong>Last airing:</strong> October 31, 2023':'<strong>Última transmisión:</strong> 31 de octubre de 2023';
-document.documentElement.lang=isSpanish?"en":"es";
-document.querySelector(".language-button").textContent=isSpanish?"Español":"English";
-isSpanish=!isSpanish;
+
+blocks[0].querySelectorAll("p")[0].innerHTML=isSpanish
+?'<strong>Primera transmisión:</strong> 11 de octubre de 2009'
+:'<strong>First airing:</strong> October 11, 2009';
+
+blocks[0].querySelectorAll("p")[1].innerHTML=isSpanish
+?'<strong>Última transmisión:</strong> 1 de noviembre de 2026'
+:'<strong>Last airing:</strong> November 1, 2026';
+
+blocks[1].querySelectorAll("p")[0].innerHTML=isSpanish
+?'<strong>Primera transmisión:</strong> 20 de octubre de 2006'
+:'<strong>First airing:</strong> October 20, 2006';
+
+blocks[1].querySelectorAll("p")[1].innerHTML=isSpanish
+?'<strong>Última transmisión:</strong> 31 de octubre de 2023'
+:'<strong>Last airing:</strong> October 31, 2023';
+
+document.documentElement.lang=isSpanish?"es":"en";
+document.querySelector(".language-button").textContent=isSpanish?"English":"Español";
+document.getElementById("back-button").textContent=isSpanish?"VOLVER":"BACK";
 }
 </script>
 </body>
