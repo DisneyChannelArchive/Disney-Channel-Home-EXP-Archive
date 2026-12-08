@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Cheetah Girls 2 — Broadcast Archive</title>
+<title>The Cheetah Girls One World — Broadcast Archive</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;width:100%;min-height:100%}
@@ -40,7 +40,7 @@ body{background:#000;font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
 <header class="broadcast-header">
 <a class="back-button" href="https://disneychannelarchive.github.io/Disney-Channel-Home-EXP-Archive/broadcast.html" id="back-button">BACK</a>
 <button class="language-button" onclick="toggleLanguage()">Español</button>
-<h1 id="page-title">The Cheetah Girls 2</h1>
+<h1 id="page-title">The Cheetah Girls One World</h1>
 <p id="subtitle">DISNEY CHANNEL HOME EXP ARCHIVE</p>
 </header>
 
@@ -49,14 +49,14 @@ body{background:#000;font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
 
 <div class="history-block">
 <h3 id="latam-title">Latin America</h3>
-<p><strong>First airing:</strong> December 3, 2006</p>
+<p><strong>First airing:</strong> November 16, 2008</p>
 <p><strong>Last airing:</strong> April 11, 2026</p>
 </div>
 
 <div class="history-block">
 <h3 id="usa-title">United States</h3>
-<p><strong>First airing:</strong> August 25, 2006</p>
-<p><strong>Last airing:</strong> June 3, 2026</p>
+<p><strong>First airing:</strong> August 22, 2008</p>
+<p><strong>Last airing:</strong> May 29, 2016</p>
 </div>
 </section>
 
@@ -81,23 +81,27 @@ const fields=[
 
 fields.forEach(([id,en,es])=>document.getElementById(id).textContent=isSpanish?es:en);
 
+document.getElementById("page-title").textContent=isSpanish
+?"Cheetah Girls: Un Mundo"
+:"The Cheetah Girls One World";
+
 const blocks=document.querySelectorAll(".history-block");
 
 blocks[0].querySelectorAll("p")[0].innerHTML=isSpanish
-?'<strong>Primera transmisión:</strong> 3 de diciembre de 2006'
-:'<strong>First airing:</strong> December 3, 2006';
+?'<strong>Primera transmisión:</strong> 16 de noviembre de 2008'
+:'<strong>First airing:</strong> November 16, 2008';
 
 blocks[0].querySelectorAll("p")[1].innerHTML=isSpanish
 ?'<strong>Última transmisión:</strong> 11 de abril de 2026'
 :'<strong>Last airing:</strong> April 11, 2026';
 
 blocks[1].querySelectorAll("p")[0].innerHTML=isSpanish
-?'<strong>Primera transmisión:</strong> 25 de agosto de 2006'
-:'<strong>First airing:</strong> August 25, 2006';
+?'<strong>Primera transmisión:</strong> 22 de agosto de 2008'
+:'<strong>First airing:</strong> August 22, 2008';
 
 blocks[1].querySelectorAll("p")[1].innerHTML=isSpanish
-?'<strong>Última transmisión:</strong> 3 de junio de 2026'
-:'<strong>Last airing:</strong> June 3, 2026';
+?'<strong>Última transmisión:</strong> 29 de mayo de 2016'
+:'<strong>Last airing:</strong> May 29, 2016';
 
 document.documentElement.lang=isSpanish?"es":"en";
 document.querySelector(".language-button").textContent=isSpanish?"English":"Español";
