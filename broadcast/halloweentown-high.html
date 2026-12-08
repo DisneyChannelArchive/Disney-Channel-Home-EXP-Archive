@@ -58,6 +58,7 @@ body{background:#000;font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
 
 .broadcast-header h1{
     margin:0;
+    padding-right:125px;
     font-size:clamp(22px,3vw,38px);
     letter-spacing:1px;
     color:#e8f0d9;
@@ -71,10 +72,10 @@ body{background:#000;font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
     line-height:1.4;
 }
 
-.language-button{
+.language-button,
+.back-button{
     position:absolute;
     top:0;
-    right:0;
     border:1px solid rgba(255,255,255,.3);
     background:#30452c;
     color:white;
@@ -85,7 +86,17 @@ body{background:#000;font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
     text-transform:uppercase;
 }
 
-.language-button:hover{background:#496541}
+.language-button{
+    right:0;
+}
+
+.back-button{
+    right:85px;
+    text-decoration:none;
+}
+
+.language-button:hover,
+.back-button:hover{background:#496541}
 
 .archive-section{margin-bottom:25px}
 
@@ -118,22 +129,6 @@ body{background:#000;font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
 
 .history-block strong{color:#e8f0d9}
 
-.video-container{
-    position:relative;
-    width:100%;
-    aspect-ratio:16/9;
-    background:#000;
-    overflow:hidden;
-}
-
-.video-container iframe{
-    position:absolute;
-    inset:0;
-    width:100%;
-    height:100%;
-    border:0;
-}
-
 .broadcast-footer{
     margin-top:25px;
     padding-top:10px;
@@ -147,12 +142,14 @@ body{background:#000;font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
     .screen-content{padding:12px 15px 25px}
     .broadcast-header h1{
         font-size:21px;
-        padding-right:65px;
+        padding-right:125px;
     }
-    .language-button{
+    .language-button,
+    .back-button{
         padding:6px 8px;
         font-size:9px;
     }
+    .back-button{right:72px}
     .section-title{font-size:12px}
     .history-block p{font-size:11px}
 }
@@ -166,6 +163,7 @@ body{background:#000;font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
 <div class="screen-content">
 
 <header class="broadcast-header">
+    <a class="back-button" id="back-button" href="https://disneychannelarchive.github.io/Disney-Channel-Home-EXP-Archive/broadcast.html">BACK</a>
     <button class="language-button" onclick="toggleLanguage()">Español</button>
     <h1 id="page-title">Halloweentown High</h1>
     <p id="page-subtitle">DISNEY CHANNEL HOME EXP ARCHIVE</p>
@@ -176,27 +174,14 @@ body{background:#000;font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
 
     <div class="history-block">
         <h3 id="latam-title">Latin America</h3>
-        <p><strong id="latam-first-label">First airing:</strong> October 12, 2007</p>
-        <p><strong id="latam-last-label">Last airing:</strong> November 1, 2026</p>
+        <p><strong>First airing:</strong> October 12, 2007</p>
+        <p><strong>Last airing:</strong> November 1, 2026</p>
     </div>
 
     <div class="history-block">
         <h3 id="usa-title">United States</h3>
-        <p><strong id="usa-first-label">First airing:</strong> October 8, 2004</p>
-        <p><strong id="usa-last-label">Last airing:</strong> October 25, 2025</p>
-    </div>
-</section>
-
-<section class="archive-section">
-    <h2 class="section-title" id="videos-title">Videos</h2>
-
-    <div class="video-container">
-        <iframe
-            src="https://www.youtube-nocookie.com/embed/HCMpKA-5gTQ"
-            title="Halloweentown High Broadcast Archive"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowfullscreen>
-        </iframe>
+        <p><strong>First airing:</strong> October 8, 2004</p>
+        <p><strong>Last airing:</strong> October 25, 2025</p>
     </div>
 </section>
 
@@ -212,47 +197,42 @@ body{background:#000;font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
 let isSpanish=false;
 
 function toggleLanguage(){
-    const button=document.querySelector(".language-button");
+    isSpanish=!isSpanish;
 
-    const fields=[
-        ["page-subtitle","DISNEY CHANNEL HOME EXP ARCHIVE","ARCHIVO DISNEY CHANNEL HOME EXP"],
-        ["history-title","Broadcast History","Historial de transmisiones"],
-        ["latam-title","Latin America","Latinoamérica"],
-        ["latam-first-label","First airing:","Primera transmisión:"],
-        ["latam-last-label","Last airing:","Última transmisión:"],
-        ["usa-title","United States","Estados Unidos"],
-        ["usa-first-label","First airing:","Primera transmisión:"],
-        ["usa-last-label","Last airing:","Última transmisión:"],
-        ["videos-title","Videos","Videos"],
-        ["footer","DISNEY CHANNEL HOME EXP ARCHIVE","ARCHIVO DISNEY CHANNEL HOME EXP"]
-    ];
+    const translations={
+        "page-title":["Halloweentown High","Preparatoria Halloween"],
+        "page-subtitle":["DISNEY CHANNEL HOME EXP ARCHIVE","LA CASA EXP DISNEY CHANNEL: EL ARCHIVO"],
+        "history-title":["Broadcast History","Historial de transmisiones"],
+        "latam-title":["Latin America","Latinoamérica"],
+        "usa-title":["United States","Estados Unidos"],
+        "footer":["DISNEY CHANNEL HOME EXP ARCHIVE","LA CASA EXP DISNEY CHANNEL: EL ARCHIVO"]
+    };
 
-    fields.forEach(([id,en,es])=>{
-        document.getElementById(id).textContent=isSpanish?en:es;
+    Object.entries(translations).forEach(([id,values])=>{
+        document.getElementById(id).textContent=values[isSpanish?1:0];
     });
 
     const blocks=document.querySelectorAll(".history-block");
 
     blocks[0].querySelectorAll("p")[0].innerHTML=isSpanish
-        ?'<strong>First airing:</strong> October 12, 2007'
-        :'<strong>Primera transmisión:</strong> 12 de octubre de 2007';
+        ?'<strong>Primera transmisión:</strong> 12 de octubre de 2007'
+        :'<strong>First airing:</strong> October 12, 2007';
 
     blocks[0].querySelectorAll("p")[1].innerHTML=isSpanish
-        ?'<strong>Last airing:</strong> November 1, 2026'
-        :'<strong>Última transmisión:</strong> 1 de noviembre de 2026';
+        ?'<strong>Última transmisión:</strong> 1 de noviembre de 2026'
+        :'<strong>Last airing:</strong> November 1, 2026';
 
     blocks[1].querySelectorAll("p")[0].innerHTML=isSpanish
-        ?'<strong>First airing:</strong> October 8, 2004'
-        :'<strong>Primera transmisión:</strong> 8 de octubre de 2004';
+        ?'<strong>Primera transmisión:</strong> 8 de octubre de 2004'
+        :'<strong>First airing:</strong> October 8, 2004';
 
     blocks[1].querySelectorAll("p")[1].innerHTML=isSpanish
-        ?'<strong>Last airing:</strong> October 25, 2025'
-        :'<strong>Última transmisión:</strong> 25 de octubre de 2025';
+        ?'<strong>Última transmisión:</strong> 25 de octubre de 2025'
+        :'<strong>Last airing:</strong> October 25, 2025';
 
-    document.documentElement.lang=isSpanish?"en":"es";
-    button.textContent=isSpanish?"Español":"English";
-
-    isSpanish=!isSpanish;
+    document.documentElement.lang=isSpanish?"es":"en";
+    document.querySelector(".language-button").textContent=isSpanish?"English":"Español";
+    document.getElementById("back-button").textContent=isSpanish?"VOLVER":"BACK";
 }
 </script>
 
