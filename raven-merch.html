@@ -406,7 +406,58 @@ function filterCollection(){
 }
 
 const PAGE_NAME = {"en": "That's So Raven", "es": "Es Tan Raven"};
-const ITEMS = [];
+const ITEMS = [
+ {
+  src: "merch/series/raven/images (3).jpg",
+  title: {en: "That's So Raven — Advanced Gaming Machine", es: "Es Tan Raven — Máquina de videojuegos Advanced Gaming"},
+  description: {en: "That's So Raven-themed advanced gaming machine.", es: "Máquina de videojuegos con temática de Es Tan Raven."}
+ },
+ {
+  src: "merch/series/raven/Screenshot_20260714_200846_Chrome-Photoroom.png",
+  title: {en: "That's So Raven — Doll", es: "Es Tan Raven — Muñeca"},
+  description: {en: "That's So Raven character doll.", es: "Muñeca de un personaje de Es Tan Raven."}
+ },
+ {
+  src: "merch/series/raven/Screenshot_20260714_202125_Chrome-Photoroom.png",
+  title: {en: "That's So Raven — Twin Sheet Set", es: "Es Tan Raven — Juego de sábanas tamaño Twin"},
+  description: {en: "That's So Raven-themed twin sheet set.", es: "Juego de sábanas tamaño Twin con diseños de Es Tan Raven."}
+ },
+ {
+  src: "merch/series/raven/Screenshot_20260714_202413_Chrome-Photoroom.png",
+  title: {en: "That's So Raven — Clothing Fabrics by Simplicity", es: "Es Tan Raven — Telas para confección de Simplicity"},
+  description: {en: "That's So Raven clothing fabrics released by Simplicity.", es: "Telas para confección con licencia de Es Tan Raven, lanzadas por Simplicity."}
+ },
+ {
+  src: "merch/series/raven/91a7365e-1d65-4151-bccb-f80bea530814-Photoroom.png",
+  title: {en: "That's So Raven — MP3 Player", es: "Es Tan Raven — Reproductor MP3"},
+  description: {en: "That's So Raven-branded MP3 player.", es: "Reproductor MP3 con diseño de Es Tan Raven."}
+ },
+ {
+  src: "merch/series/raven/6f17cd0e-5e54-48d2-a15c-fcda68a35c68-Photoroom.png",
+  title: {en: "That's So Raven — MixStick (2006)", es: "Es Tan Raven — MixStick (2006)"},
+  description: {en: "That's So Raven MixStick released in 2006.", es: "MixStick de Es Tan Raven, lanzado en 2006."}
+ },
+ {
+  src: "merch/series/raven/28169e16-f437-4ee7-9e60-fa7a0976ba8c-Photoroom.png",
+  title: {en: "That's So Raven — Lip Gloss Set", es: "Es Tan Raven — Set de brillos labiales"},
+  description: {en: "That's So Raven-themed lip gloss set.", es: "Set de brillos labiales con temática de Es Tan Raven."}
+ },
+ {
+  src: "merch/series/raven/Screenshot_20221005-181500_eBay-Photoroom.png",
+  title: {en: "That's So Raven — Fortune Telling Card Game", es: "Es Tan Raven — Juego de cartas de adivinación"},
+  description: {en: "That's So Raven fortune telling card game.", es: "Juego de cartas de adivinación de Es Tan Raven."}
+ },
+ {
+  src: "merch/series/raven/HNOTNlHWgAAgW-A-Photoroom.png",
+  title: {en: "That's So Raven — Perfume", es: "Es Tan Raven — Perfume"},
+  description: {en: "That's So Raven-themed perfume.", es: "Perfume con temática de Es Tan Raven."}
+ },
+ {
+  src: "merch/series/raven/Vintage🥳HP🥳That’s so Raven Cosmetic Gift Bag-Photoroom.png",
+  title: {en: "That's So Raven — Cosmetic Gift Bag", es: "Es Tan Raven — Bolsa de regalo de cosméticos"},
+  description: {en: "Vintage That's So Raven cosmetic gift bag.", es: "Bolsa de regalo vintage para cosméticos de Es Tan Raven."}
+ }
+];
 document.getElementById("collectionGallery").innerHTML=renderGallery(ITEMS);
 document.getElementById("itemCount").textContent=ITEMS.length+" "+getT().itemCount;
 document.getElementById("homeButton").href="https://disneyrocklover.itch.io/disneychannelhomeexparchive";
