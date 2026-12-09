@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hannah Montana Merchandise Archive</title>
+<style>
+* { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background: #101010;
+    font-family: Arial, Helvetica, sans-serif;
+    color: white;
+}
+
+body { overflow-x: hidden; }
+
+.page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 25px 12px 35px;
+}
+
+.archive-header {
+    width: min(1450px, 100%);
+    margin: 0 auto 22px;
+    position: relative;
+    text-align: center;
+    padding: 0 100px;
+}
+
+.archive-header h1 {
+    margin: 0;
+    color: #e8f0d9;
+    font-size: clamp(22px, 4vw, 38px);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.language-button {
+    position: absolute;
+    top: 0;
+    right: 0;
+    padding: 8px 12px;
+    background: #30452c;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 4px;
+    color: white;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.language-button:hover,
+.back-home:hover,
+.archive-button:hover,
+.show-button:hover,
+.close-button:hover,
+.back-button:hover {
+    background: #496541;
+}
+
+.search-container {
+    width: min(650px, 100%);
+    margin: 17px auto 0;
+}
+
+.search-bar, .collection-search {
+    width: 100%;
+    padding: 12px 15px;
+    background: #1b1b1b;
+    border: 1px solid #596e49;
+    border-left: 3px solid #78905f;
+    border-radius: 3px;
+    color: white;
+    font-size: 12px;
+    outline: none;
+}
+
+.search-bar:focus, .collection-search:focus {
+    border-color: #a3bb89;
+}
+
+.search-bar::placeholder, .collection-search::placeholder {
+    color: #9ba591;
+}
+
+/* CABINET BACKGROUND */
+.cabinet-stage {
+    position: relative;
+    width: min(1600px, 100%);
+    aspect-ratio: 1280 / 270;
+    margin: 0 auto;
+    background-image: url("merchandise%20and%20archives.png");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+}
+
+.shelf-hotspot {
+    position: absolute;
+    top: 2%;
+    height: 96%;
+    border: 2px solid transparent;
+    background: transparent;
+    cursor: pointer;
+    transition: background .2s, border .2s;
+}
+
+.shelf-hotspot:hover,
+.shelf-hotspot:focus-visible {
+    background: rgba(120,144,95,.13);
+    border: 2px solid rgba(180,205,145,.65);
+    outline: none;
+}
+
+.ads-hotspot {
+    left: 12%;
+    width: 22%;
+}
+
+.merch-hotspot {
+    left: 65%;
+    width: 22%;
+}
+
+.main-footer {
+    max-width: 1400px;
+    margin: 28px auto 0;
+    text-align: center;
+}
+
+.back-home {
+    display: inline-block;
+    padding: 10px 15px;
+    background: #30452c;
+    border-left: 3px solid #78905f;
+    border-radius: 3px;
+    color: #e8f0d9;
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+/* MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    padding: 18px;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,.90);
+}
+
+.modal.active { display: flex; }
+
+.modal-window {
+    position: relative;
+    width: min(1000px, 100%);
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 25px;
+    background: #151515;
+    border: 1px solid #596e49;
+    border-top: 4px solid #78905f;
+    box-shadow: 0 0 35px rgba(0,0,0,.8);
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(255,255,255,.15);
+}
+
+.modal-header h2 {
+    margin: 0;
+    color: #e8f0d9;
+    font-size: 20px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.close-button, .back-button {
+    padding: 8px 11px;
+    background: #30452c;
+    border: 1px solid rgba(255,255,255,.2);
+    color: white;
+    border-radius: 3px;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.modal-description {
+    margin: 0 0 18px;
+    color: #b9c3ae;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.archive-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 12px;
+}
+
+.archive-button {
+    display: block;
+    padding: 22px 15px;
+    text-align: left;
+    background: #222;
+    border: 1px solid rgba(255,255,255,.12);
+    border-left: 4px solid #78905f;
+    color: #e8f0d9;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background .2s;
+}
+
+.archive-button small {
+    display: block;
+    margin-top: 8px;
+    color: #a3bb89;
+    font-size: 10px;
+    font-weight: normal;
+    line-height: 1.5;
+}
+
+.category-section { margin-bottom: 25px; }
+
+.category-title {
+    margin: 0 0 12px;
+    padding-bottom: 7px;
+    color: #a3bb89;
+    font-size: 13px;
+    letter-spacing: 2px;
+    border-bottom: 1px solid #596e49;
+}
+
+.show-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    gap: 10px;
+}
+
+.show-button {
+    min-height: 48px;
+    padding: 12px 8px;
+    background: #222;
+    border: 1px solid rgba(255,255,255,.12);
+    border-left: 3px solid #78905f;
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.show-button.hidden { display: none; }
+.show-button[href] { display: block; text-align: center; text-decoration: none; }
+.show-button.hidden[href] { display: none; }
+
+.collection-search { margin: 0 0 18px; }
+
+/* GALLERY */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    gap: 14px;
+}
+
+.gallery-card {
+    overflow: hidden;
+    background: #202020;
+    border: 1px solid rgba(255,255,255,.12);
+}
+
+.gallery-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: contain;
+    background: #111;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.gallery-caption {
+    padding: 10px;
+    color: #e8f0d9;
+    font-size: 11px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.gallery-description {
+    padding: 0 12px 13px;
+    color: #b9c3ae;
+    font-size: 10px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.gallery-card.hidden { display: none; }
+
+.gallery-empty {
+    padding: 30px 15px;
+    color: #b9c3ae;
+    background: #202020;
+    border: 1px dashed #596e49;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.gallery-empty strong {
+    display: block;
+    margin-bottom: 8px;
+    color: #a3bb89;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 22px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255,255,255,.12);
+}
+
+.archive-count {
+    color: #849078;
+    font-size: 9px;
+}
+
+@media (max-width: 650px) {
+    .page { padding: 18px 8px 25px; }
+    .archive-header { padding: 42px 0 0; }
+    .language-button { top: 0; right: 0; }
+    .cabinet-stage { width: 100%; }
+    .modal-window { padding: 15px; }
+    .show-buttons { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .gallery-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+
+@media (max-width: 380px) {
+    .archive-buttons, .gallery-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="page"><header class="archive-header"><button class="language-button" id="languageButton" onclick="toggleLanguage()">ESPAÑOL</button><h1 id="pageTitle">Hannah Montana</h1></header>
+<div class="modal-window" style="width:min(1200px,100%);max-height:none;margin:0 auto;"><div class="modal-header"><h2 id="collectionTitle">Hannah Montana</h2></div>
+<p class="modal-description" id="description">Explore the archived merchandise collection.</p><input type="search" class="collection-search" id="collectionSearch" placeholder="Search this collection..." oninput="filterCollection()"><div id="collectionGallery"></div>
+<div class="modal-footer"><button class="back-button" id="backButton" onclick="window.location.href='merchandise.html'">← BACK</button><span class="archive-count" id="itemCount">84 ARCHIVED ITEMS</span></div></div>
+<footer class="main-footer"><a class="back-home" id="homeButton" href="https://disneyrocklover.itch.io/disneychannelhomeexparchive">BACK TO THE LIVING ROOM</a></footer></div>
+<script>
+const translations = {"en": {"title": "Disney Channel Merchandise Archive", "search": "Search the merchandise archive...", "home": "BACK TO THE LIVING ROOM", "close": "CLOSE ✕", "back": "BACK", "adsTitle": "ADVERTISING ARCHIVE", "adsDescription": "Explore the advertising and promotional materials preserved in the archive.", "physical": "PHYSICAL ADS", "physicalDescription": "Scanned printed advertisements, magazines, catalogs and promotional materials.", "lost": "LOST MEDIA", "lostDescription": "Explore the recovered and archived Disney Channel commercials and promotional recordings.", "physicalTitle": "PHYSICAL ADVERTISEMENTS", "merchTitle": "MERCHANDISE COLLECTIONS", "merchDescription": "Explore the archived merchandise collections.", "series": "TELEVISION SERIES", "movies": "MOVIES", "collectionSearch": "Search this collection...", "emptyTitle": "COLLECTION UNDER CONSTRUCTION", "emptyText": "No merchandise has been added to this collection yet.", "emptyAds": "No scanned advertisements have been added yet.", "noResults": "No matching items were found.", "itemCount": "ARCHIVED ITEMS"}, "es": {"title": "Archivo de Merchandising de Disney Channel", "search": "Buscar en el archivo de merchandising...", "home": "VOLVER AL LIVING", "close": "CERRAR ✕", "back": "VOLVER", "adsTitle": "ARCHIVO DE PUBLICIDAD", "adsDescription": "Explora los materiales publicitarios y promocionales preservados en el archivo.", "physical": "ANUNCIOS FÍSICOS", "physicalDescription": "Anuncios impresos digitalizados, revistas, catálogos y materiales promocionales.", "lost": "LOST MEDIA", "lostDescription": "Explora los comerciales y las grabaciones promocionales recuperadas y archivadas de Disney Channel.", "physicalTitle": "ANUNCIOS FÍSICOS", "merchTitle": "COLECCIONES DE MERCHANDISING", "merchDescription": "Explora las colecciones de productos archivados.", "series": "SERIES DE TELEVISIÓN", "movies": "PELÍCULAS", "collectionSearch": "Buscar en esta colección...", "emptyTitle": "COLECCIÓN EN CONSTRUCCIÓN", "emptyText": "Todavía no se han agregado productos a esta colección.", "emptyAds": "Todavía no se han agregado anuncios digitalizados.", "noResults": "No se encontraron artículos.", "itemCount": "ARTÍCULOS ARCHIVADOS"}};
+let english = true;
+function getT(){ return english ? translations.en : translations.es; }
+function toggleLanguage(){
+ english = !english;
+ const t=getT(); document.documentElement.lang=english?'en':'es';
+ document.getElementById('languageButton').textContent=english?'ESPAÑOL':'ENGLISH';
+ document.getElementById('pageTitle').textContent=PAGE_NAME[english?'en':'es'];
+ document.getElementById('collectionTitle').textContent=PAGE_NAME[english?'en':'es'];
+ document.title=PAGE_NAME[english?'en':'es']+' Merchandise Archive';
+ const desc=document.getElementById('description'); if(desc) desc.textContent=t.merchDescription;
+ document.getElementById('homeButton').textContent=t.home;
+ document.getElementById('homeButton').href=english?'https://disneyrocklover.itch.io/disneychannelhomeexparchive':'https://disneyrocklover.itch.io/lacasaexpdisneychannelarchivo';
+ const back=document.getElementById('backButton'); if(back) back.textContent='← '+t.back;
+ const search=document.getElementById('collectionSearch'); if(search) search.placeholder=t.collectionSearch;
+ const emptyTitle=document.getElementById('emptyTitle'); if(emptyTitle) emptyTitle.textContent=t.emptyTitle;
+ const emptyText=document.getElementById('emptyText'); if(emptyText) emptyText.textContent=t.emptyText;
+ const count=document.getElementById('itemCount'); if(count) count.textContent=ITEMS.length+' '+t.itemCount;
+ document.querySelectorAll('.gallery-card').forEach((card,i)=>{
+  const item=ITEMS[i]; const title=typeof item.title==='object'?item.title[english?'en':'es']:item.title||'';
+  const desc=typeof item.description==='object'?item.description[english?'en':'es']:item.description||'';
+  card.querySelector('.gallery-caption').textContent=title;
+  const d=card.querySelector('.gallery-description'); if(d) d.textContent=desc;
+  card.dataset.search=(title+' '+desc).toLowerCase();
+  card.querySelector('img').alt=title||'Archived item';
+ });
+ filterCollection();
+}
+function escapeHTML(value){return String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));}
+function renderGallery(items){
+ const t=getT();
+ if(!items.length) return `<div class="gallery-empty"><strong id="emptyTitle">${t.emptyTitle}</strong><span id="emptyText">${t.emptyText}</span></div>`;
+ return `<div class="gallery-grid" id="galleryGrid">${items.map(item=>{const title=item.title?(typeof item.title==='object'?item.title.en:item.title):'';const desc=item.description?(typeof item.description==='object'?item.description.en:item.description):'';return `<div class="gallery-card" data-search="${escapeHTML((title+' '+desc).toLowerCase())}"><img src="${escapeHTML(item.src)}" alt="${escapeHTML(title||'Archived item')}" loading="lazy" draggable="false" oncontextmenu="return false"><div class="gallery-caption">${escapeHTML(title)}</div>${desc?`<div class="gallery-description">${escapeHTML(desc)}</div>`:''}</div>`;}).join('')}</div>`;
+}
+function filterCollection(){
+ const searchInput=document.getElementById('collectionSearch'); if(!searchInput) return;
+ const q=searchInput.value.toLowerCase().trim(); const cards=[...document.querySelectorAll('.gallery-card')]; let visible=0;
+ cards.forEach(c=>{const match=c.dataset.search.includes(q);c.classList.toggle('hidden',!match);if(match)visible++;});
+ let no=document.getElementById('noResults'); if(!no&&cards.length){no=document.createElement('div');no.id='noResults';no.className='gallery-empty';document.getElementById('galleryGrid').after(no);} if(no){no.textContent=getT().noResults;no.style.display=visible===0?'block':'none';}
+}
+
+const PAGE_NAME = {"en": "Hannah Montana", "es": "Hannah Montana"};
+const ITEMS = [{"src": "merch/series/hannah-rhein-notebooks-2009.jpg", "title": {"en": "Hannah Montana Season 3 — Rhein Notebook Collection", "es": "Hannah Montana Temporada 3 — Cuadernos Rhein"}, "description": {"en": "Notebook line released by Rhein in Chile in late 2009. Original market value: CLP $1,190. Estimated current market value: CLP $2,000–$2,500.", "es": "Línea de cuadernos lanzada por Rhein en Chile a fines de 2009. Valor original de mercado: $1.190 CLP. Valor estimado actual: $2.000–$2.500 CLP."}}, {"src": "merch/series/Screenshot_20260714_181909_Chrome-Photoroom.png", "title": {"en": "Hannah Montana Forever — Window Panel (2010)", "es": "Hannah Montana Forever — Panel para ventana (2010)"}, "description": {"en": "Hannah Montana Forever window panel released in 2010.", "es": "Panel para ventana de Hannah Montana Forever lanzado en 2010."}}, {"src": "merch/series/Screenshot_20221112-223034_eBay-removebg-preview.png", "title": {"en": "Hannah Montana Forever — Flip Flops (2010)", "es": "Hannah Montana Forever — Sandalias (2010)"}, "description": {"en": "Released in the United States in 2010. This model was distributed internationally, reaching Europe, Asia and Latin America between 2010 and 2011.", "es": "Lanzadas en Estados Unidos en 2010. Este modelo se distribuyó internacionalmente y llegó a Europa, Asia y Latinoamérica entre 2010 y 2011."}}, {"src": "merch/series/Screenshot_20221014-190721_eBay-removebg-preview.png", "title": {"en": "Hannah Montana — Season 1 Ponytail Holders (2007)", "es": "Hannah Montana — Coleteros de la primera temporada (2007)"}, "description": {"en": "Ponytail holders featuring a Season 1 Hannah Montana design, released in 2007.", "es": "Coleteros con diseño de la primera temporada de Hannah Montana, lanzados en 2007."}}, {"src": "merch/series/1784089173505-Photoroom.png", "title": {"en": "Hannah Montana — Season 2 Backpack (2008)", "es": "Hannah Montana — Mochila de la segunda temporada (2008)"}, "description": {"en": "Released in 2008 and distributed in Latin America in late 2008. The backpack came with a tag featuring a Season 1 image.", "es": "Lanzada en 2008 y distribuida en Latinoamérica a fines de ese año. La mochila incluía una etiqueta con una imagen de la primera temporada."}}, {"src": "merch/series/91Xz4VWX5jL._AC_SL1500_-Photoroom.png", "title": {"en": "Hannah Montana Stationery Set (2009)", "es": "Set de artículos de escritorio Hannah Montana (2009)"}, "description": {"en": "Stationery set released in Spain in 2009, including markers, a sharpener and tape.", "es": "Set de artículos de escritorio lanzado en España en 2009, que incluye marcadores, un sacapuntas y cinta adhesiva."}}, {"src": "merch/series/20230922_143704-Photoroom.png", "title": {"en": "Hannah Montana Season 2 — Popcorn Maker (2008)", "es": "Hannah Montana Temporada 2 — Máquina para hacer cabritas (2008)"}, "description": {"en": "Hannah Montana popcorn maker featuring a Season 2 design, released in 2008.", "es": "Máquina para hacer cabritas con diseño de la segunda temporada de Hannah Montana, lanzada en 2008."}}, {"src": "merch/series/20230922_143707-Photoroom.png", "title": {"en": "Hannah Montana Season 3 — Sandwich Maker (2009)", "es": "Hannah Montana Temporada 3 — Sandwichera (2009)"}, "description": {"en": "Hannah Montana sandwich maker featuring a Season 3 design, released in 2009.", "es": "Sandwichera de Hannah Montana con diseño de la tercera temporada, lanzada en 2009."}}, {"src": "merch/series/20231122_210615-Photoroom.png", "title": {"en": "Hannah Montana — Travel Hair Dryer, 1200 W (2007)", "es": "Hannah Montana — Secador de pelo de viaje, 1200 W (2007)"}, "description": {"en": "Hannah Montana travel hair dryer with a power rating of 1200 W, released in 2007.", "es": "Secador de pelo de viaje de Hannah Montana con una potencia de 1200 W, lanzado en 2007."}}, {"src": "merch/series/Screenshot_20260417_232838_TikTok Lite-Photoroom.png", "title": {"en": "Hannah Montana — Season 2 Snowball (Late 2007)", "es": "Hannah Montana — Bola de nieve, diseño de la temporada 2 (Finales de 2007)"}, "description": {"en": "Hannah Montana snowball featuring the Season 2 design, released in late 2007.", "es": "Bola de nieve de Hannah Montana con el diseño de la temporada 2, lanzada a finales de 2007."}}, {"src": "merch/series/Screenshot_20260417_232827_TikTok Lite-Photoroom.png", "title": {"en": "Hannah Montana — Season 2 Christmas Ornament", "es": "Hannah Montana — Adorno navideño de la temporada 2"}, "description": {"en": "Christmas ornament featuring Hannah Montana's Season 2 design.", "es": "Adorno navideño con el diseño de Hannah Montana de la temporada 2."}}, {"src": "merch/series/Screenshot_20260330_202703_Instagram-Photoroom.png", "title": {"en": "Hannah Montana — Season 1 Mug (2007)", "es": "Hannah Montana — Taza con diseño de la temporada 1 (2007)"}, "description": {"en": "Season 1 design mug, among the first Hannah Montana products to reach international markets, including Latin America, in early 2007.", "es": "Taza con diseño de la temporada 1, uno de los primeros productos de Hannah Montana en llegar a mercados internacionales, incluyendo Latinoamérica, a comienzos de 2007."}}, {"src": "merch/series/Screenshot_20240613_210143_eBay-Photoroom.png", "title": {"en": "Hannah Montana — Season 2 Clip Pens with Rope (Set of 4)", "es": "Hannah Montana — Set de 4 lápices con clip y cuerda, temporada 2"}, "description": {"en": "Set of four Hannah Montana clip pens with rope, featuring the Season 2 design.", "es": "Set de cuatro lápices con clip y cuerda de Hannah Montana, con el diseño de la temporada 2."}}, {"src": "merch/series/Screenshot_20240612_221922_eBay-Photoroom.png", "title": {"en": "Hannah Montana — Season 3 Boxed Secrets Set (2009–2010)", "es": "Hannah Montana — Set de secretos en caja, temporada 3 (2009–2010)"}, "description": {"en": "Hannah Montana Season 3 Boxed Secrets Set, released around 2009–2010. Includes a Secrets Book, Keychain, Gel Pen, and Secret Storage Box.", "es": "Set Boxed Secrets de Hannah Montana con diseño de la temporada 3, lanzado alrededor de 2009–2010. Incluye un libro de secretos, llavero, lápiz de gel y caja para guardar secretos."}}, {"src": "merch/series/Screenshot_20240612_221929_eBay-Photoroom.png", "title": {"en": "Hannah Montana — Season 3 Boxed Secrets Set (2009–2010)", "es": "Hannah Montana — Set de secretos en caja, temporada 3 (2009–2010)"}, "description": {"en": "Another view of the Hannah Montana Season 3 Boxed Secrets Set, including its Secrets Book, Keychain, Gel Pen, and Secret Storage Box.", "es": "Otra fotografía del set Boxed Secrets de Hannah Montana de la temporada 3, que incluye el libro de secretos, llavero, lápiz de gel y caja para guardar secretos."}}, {"src": "merch/series/Screenshot_20240612_221940_eBay-Photoroom.png", "title": {"en": "Hannah Montana — Season 3 Boxed Secrets Set (2009–2010)", "es": "Hannah Montana — Set de secretos en caja, temporada 3 (2009–2010)"}, "description": {"en": "Additional view of the Hannah Montana Season 3 Boxed Secrets Set, released around 2009–2010.", "es": "Fotografía adicional del set Boxed Secrets de Hannah Montana de la temporada 3, lanzado alrededor de 2009–2010."}}, {"src": "merch/series/Screenshot_20241008_231309_eBay-Photoroom.png", "title": {"en": "Hannah Montana — Guitar Plush (2007)", "es": "Hannah Montana — Peluche de guitarra (2007)"}, "description": {"en": "Hannah Montana guitar-shaped plush released in 2007. It includes a Season 1 tag.", "es": "Peluche de Hannah Montana con forma de guitarra, lanzado en 2007. Incluye una etiqueta de la temporada 1."}}, {"src": "merch/series/Screenshot_20240105_231732_eBay-Photoroom.png", "title": {"en": "Hannah Montana — Season 1 Fishing Rod", "es": "Hannah Montana — Caña de pescar de la temporada 1"}, "description": {"en": "One of the most obscure Hannah Montana merchandise items worldwide: a Season 1 fishing rod.", "es": "Uno de los artículos de merchandising de Hannah Montana más desconocidos a nivel mundial: una caña de pescar de la temporada 1."}}, {"src": "merch/series/Screenshot_20231224_233146_eBay-Photoroom.png", "title": {"en": "Hannah Montana — Season 1 Glam Set (2007)", "es": "Hannah Montana — Set Glam de la temporada 1 (2007)"}, "description": {"en": "One of the first Hannah Montana makeup products released in 2007. The set contains a variety of makeup and glam accessories.", "es": "Uno de los primeros productos de maquillaje de Hannah Montana, lanzado en 2007. El set contiene distintos artículos de maquillaje y accesorios glam."}}, {"src": "merch/series/HIdZpqoWkAAt3el-Photoroom.png", "title": {"en": "Hannah Montana — Season 3 Bag (2026)", "es": "Hannah Montana — Bolso de la temporada 3 (2026)"}, "description": {"en": "Hannah Montana bag featuring a Season 3 design, released in 2026.", "es": "Bolso de Hannah Montana con diseño de la temporada 3, lanzado en 2026."}}, {"src": "merch/series/HCb-YhhXIAI1O8W-Photoroom.png", "title": {"en": "Hannah Montana Forever — Natural Spray (2011)", "es": "Hannah Montana Forever — Natural Spray (2011)"}, "description": {"en": "Hannah Montana Forever Natural Spray released in 2011.", "es": "Natural Spray de Hannah Montana Forever, lanzado en 2011."}}, {"src": "merch/series/cartoonfansclub_2270_1313196722-Photoroom.png", "title": {"en": "Hannah Montana — Season 2 Stationery Set (2007)", "es": "Hannah Montana — Set de artículos de escritorio de la temporada 2 (2007)"}, "description": {"en": "Season 2 stationery set released in 2007. It contains a pencil pouch, a Season 1 sharpener, a ruler, and an eraser.", "es": "Set de artículos de escritorio de la temporada 2, lanzado en 2007. Incluye un estuche para lápices, un sacapuntas de la temporada 1, una regla y una goma de borrar."}}, {"src": "merch/series/20260722_165158-Photoroom.png", "title": {"en": "Hannah Montana — Season 2 Secret Star Pink Hand Towel (2008)", "es": "Hannah Montana — Toalla de mano rosa Secret Star de la temporada 2 (2008)"}, "description": {"en": "Pink Secret Star hand towel released in 2008 alongside the cyan Part Time Pop Star hand towel.", "es": "Toalla de mano rosa Secret Star, lanzada en 2008 junto a la toalla celeste Part Time Pop Star."}}, {"src": "merch/series/20260722_165259-Photoroom.png", "title": {"en": "Hannah Montana — Season 2 Part Time Pop Star Cyan Hand Towel (2008)", "es": "Hannah Montana — Toalla de mano celeste Part Time Pop Star de la temporada 2 (2008)"}, "description": {"en": "Cyan Part Time Pop Star hand towel released in 2008 alongside the pink Secret Star hand towel.", "es": "Toalla de mano celeste Part Time Pop Star, lanzada en 2008 junto a la toalla rosa Secret Star."}}, {"src": "merch/series/20260328_155221-Photoroom.png", "title": {"en": "Hannah Montana — Season 2 Pink Glass and Plastic Water Bottle (Late 2007)", "es": "Hannah Montana — Botella de agua rosa de vidrio y plástico de la temporada 2 (Finales de 2007)"}, "description": {"en": "Pink Hannah Montana Season 2 water bottle made of glass and plastic, released in late 2007.", "es": "Botella de agua rosa de Hannah Montana de la temporada 2, fabricada en vidrio y plástico y lanzada a finales de 2007."}}, {"src": "merch/series/20260423_173347-Photoroom.png", "title": {"en": "Hannah Montana — Season 1 Decorative Lamp (2007)", "es": "Hannah Montana — Lámpara decorativa de la temporada 1 (2007)"}, "description": {"en": "Hannah Montana decorative lamp featuring a Season 1 design, released in 2007.", "es": "Lámpara decorativa de Hannah Montana con diseño de la temporada 1, lanzada en 2007."}}, {"src": "merch/series/1772825325348-Photoroom.png", "title": {"en": "Hannah Montana — Season 2 Bersha Bag (2026)", "es": "Hannah Montana — Bolso Bersha de la temporada 2 (2026)"}, "description": {"en": "Hannah Montana Season 2 Bersha bag released in 2026.", "es": "Bolso Bersha de Hannah Montana con diseño de la temporada 2, lanzado en 2026."}}, {"src": "merch/series/images (6)-Photoroom.png", "title": {"en": "Hannah Montana — Season 2 7-Piece Calculator Set (2008)", "es": "Hannah Montana — Set de calculadora de 7 piezas de la temporada 2 (2008)"}, "description": {"en": "Seven-piece Hannah Montana Season 2 calculator set released in 2008.", "es": "Set de calculadora de siete piezas de Hannah Montana con diseño de la temporada 2, lanzado en 2008."}}, {"src": "merch/series/Screenshot_20240203_154556_Facebook-Photoroom.png", "title": {"en": "Hannah Montana — Season 2 Ornament", "es": "Hannah Montana — Adorno de la temporada 2"}, "description": {"en": "Season 2 Hannah Montana ornament that also features Miley Stewart's signature brown hair.", "es": "Adorno de Hannah Montana de la temporada 2 que también presenta el característico cabello castaño de Miley Stewart."}}, {"src": "merch/series/HNNBrpyWoAAG9y7-Photoroom.png", "title": {"en": "Hannah Montana — Cologne Spray (Late 2000s)", "es": "Hannah Montana — Spray de colonia (Finales de los 2000)"}, "description": {"en": "Hannah Montana Cologne Spray, widely distributed around the world in the late 2000s.", "es": "Cologne Spray de Hannah Montana, ampliamente distribuido en distintas partes del mundo a finales de los años 2000."}}, {"src": "merch/series/20260722_165426-Photoroom.png", "title": {"en": "Hannah Montana Forever — Small Pencil Case (Latin America, 2011)", "es": "Hannah Montana Forever — Estuche pequeño (Latinoamérica, 2011)"}, "description": {"en": "Small pencil case released in Latin America in 2011 as part of the latest Hannah Montana back-to-school collection distributed in the region.", "es": "Estuche pequeño lanzado en Latinoamérica en 2011 como parte de la última colección de artículos escolares de Hannah Montana distribuida en la región."}}, {"src": "merch/series/Screenshot_20250819_155039_TikTok-Photoroom.png", "title": {"en": "Hannah Montana — Season 1 Life Vest", "es": "Hannah Montana — Chaleco salvavidas de la temporada 1"}, "description": {"en": "One of the most obscure Hannah Montana merchandise items: a Season 1 life vest.", "es": "Uno de los artículos de merchandising de Hannah Montana más desconocidos: un chaleco salvavidas de la temporada 1."}}, {"src": "merch/series/D_NQ_NP_2X_1512-MLC4758681876_082013-F-Photoroom.png", "title": {"en": "Hannah Montana — Season 2 SMS Text Message Machine (Late 2007)", "es": "Hannah Montana — Máquina de mensajes SMS de la temporada 2 (Finales de 2007)"}, "description": {"en": "Hannah Montana Season 2 SMS text message machine released in late 2007. It became one of the most widely distributed Hannah Montana merchandise items across Latin America in the late 2000s.", "es": "Máquina de mensajes SMS de Hannah Montana con diseño de la temporada 2, lanzada a finales de 2007. Se convirtió en uno de los artículos de merchandising de Hannah Montana más distribuidos en Latinoamérica a finales de los años 2000."}}, {"src": "merch/series/1784089173606-Photoroom.png", "title": {"en": "Hannah Montana Forever — Silly Bandz (2010)", "es": "Hannah Montana Forever — Silly Bandz (2010)"}, "description": {"en": "Hannah Montana Forever Silly Bandz released in 2010.", "es": "Silly Bandz de Hannah Montana Forever, lanzados en 2010."}}, {"src": "merch/series/20260308_192315-Photoroom.png", "title": {"en": "Hannah Montana — Season 1 Pink Metallic Bag", "es": "Hannah Montana — Bolso metálico rosa de la temporada 1"}, "description": {"en": "Pink metallic Hannah Montana bag featuring Season 1 artwork.", "es": "Bolso metálico rosa de Hannah Montana con ilustraciones de la temporada 1."}}, {"src": "merch/series/m52166690375_1-Photoroom.png", "title": {"en": "Hannah Montana — Girl Talk Board Game (2007)", "es": "Hannah Montana — Juego de mesa Girl Talk (2007)"}, "description": {"en": "Hannah Montana Girl Talk board game released in 2007.", "es": "Juego de mesa Girl Talk de Hannah Montana, lanzado en 2007."}}, {"src": "merch/series/5fd0cf5e-9650-434f-a864-9a8a5f83fd2e-Photoroom.png", "title": {"en": "Hannah Montana — DVD Player", "es": "Hannah Montana — Reproductor de DVD"}, "description": {"en": "Hannah Montana-branded DVD player.", "es": "Reproductor de DVD con diseño de Hannah Montana."}}, {"src": "merch/series/86a79296-28ac-487d-9468-543c2b83291a-Photoroom.png", "title": {"en": "Hannah Montana — Season 2 Beauty Set (Europe and Canada)", "es": "Hannah Montana — Set de belleza de la temporada 2 (Europa y Canadá)"}, "description": {"en": "Season 2 beauty set distributed in Europe and Canada.", "es": "Set de belleza de la temporada 2, distribuido en Europa y Canadá."}}, {"src": "merch/series/20220815_155512.jpg", "title": {"en": "Hannah Montana — Season 3 Makeup Set (2009)", "es": "Hannah Montana — Set de maquillaje de la temporada 3 (2009)"}, "description": {"en": "Season 3 makeup set released in 2009; it expired in 2011.", "es": "Set de maquillaje de la temporada 3, lanzado en 2009 y vencido en 2011."}}, {"src": "merch/series/20220815_151926.jpg", "title": {"en": "Hannah Montana — Season 2 Four Pop-Up Pencils (2008)", "es": "Hannah Montana — Cuatro lápices pop-up de la temporada 2 (2008)"}, "description": {"en": "Four pop-up pencils released in 2008 and widely distributed across Latin America until the early 2010s.", "es": "Cuatro lápices pop-up lanzados en 2008 y ampliamente distribuidos en Latinoamérica hasta principios de la década de 2010."}}, {"src": "merch/series/1065_Cojin_Hanna_Montana.jpg", "title": {"en": "Hannah Montana: The Movie — Pillow (2009)", "es": "Hannah Montana: La película — Cojín (2009)"}, "description": {"en": "Hannah Montana: The Movie pillow released in 2009. It comes with a Season 3 tag and was widely distributed worldwide in 2009 and the early 2010s.", "es": "Cojín de Hannah Montana: La película, lanzado en 2009. Incluye una etiqueta de la temporada 3 y fue ampliamente distribuido en todo el mundo durante 2009 y principios de la década de 2010."}}, {"src": "merch/series/20220815_172544.jpg", "title": {"en": "Hannah Montana — Season 3 Body Mist (2008)", "es": "Hannah Montana — Body mist de la temporada 3 (2008)"}, "description": {"en": "Season 3 Hannah Montana Body Mist released in 2008.", "es": "Body mist de Hannah Montana con diseño de la temporada 3, lanzado en 2008."}}, {"src": "merch/series/Screenshot_20210911_134544_com.facebook.lite.jpg", "title": {"en": "Hannah Montana — Set of Ornaments", "es": "Hannah Montana — Set de adornos"}, "description": {"en": "A set of Hannah Montana-themed ornaments.", "es": "Set de adornos temáticos de Hannah Montana."}}, {"src": "merch/series/hannah-montana-juego-libreta-con-acesorios.jpg", "title": {"en": "Hannah Montana — Season 1 Five-Piece Stationery Set", "es": "Hannah Montana — Set de artículos de papelería de cinco piezas de la temporada 1"}, "description": {"en": "Season 1 five-piece set including two pencils, a notepad, a sharpener, and an eraser.", "es": "Set de cinco piezas de la temporada 1 que incluye dos lápices, una libreta, un sacapuntas y una goma de borrar."}}, {"src": "merch/series/20221012_162223.jpg", "title": {"en": "Hannah Montana — Season 2 Large Photo Album (2008)", "es": "Hannah Montana — Álbum de fotos grande de la temporada 2 (2008)"}, "description": {"en": "Large Hannah Montana Season 2 photo album released in 2008.", "es": "Álbum de fotos grande de Hannah Montana con diseño de la temporada 2, lanzado en 2008."}}, {"src": "merch/series/0c4f50565c9cf253f435dd966d175b71.jpg", "title": {"en": "Hannah Montana — Season 1 Secret Star Lip Balms Set", "es": "Hannah Montana — Set de bálsamos labiales Secret Star de la temporada 1"}, "description": {"en": "Season 1 Secret Star set of Hannah Montana lip balms.", "es": "Set Secret Star de bálsamos labiales de Hannah Montana con diseño de la temporada 1."}}, {"src": "merch/series/1ba16720d2e70a5ac9f9c8cd8b3d782a.jpg", "title": {"en": "Hannah Montana — Season 2 Three Gel Pencils Set", "es": "Hannah Montana — Set de tres lápices de gel de la temporada 2"}, "description": {"en": "Set of three Hannah Montana Season 2 gel pencils.", "es": "Set de tres lápices de gel de Hannah Montana con diseño de la temporada 2."}}, {"src": "merch/series/8fbc1259266e976b7f937764d5294c5b.jpg", "title": {"en": "Hannah Montana — Season 3 Eight-Pencil Set", "es": "Hannah Montana — Set de ocho lápices de la temporada 3"}, "description": {"en": "Set of eight Hannah Montana Season 3 pencils.", "es": "Set de ocho lápices de Hannah Montana con diseño de la temporada 3."}}, {"src": "merch/series/1795555714836.jpg", "title": {"en": "Hannah Montana Forever — Season 2 Pink Pencil Case (Taiwan, 2011)", "es": "Hannah Montana Forever — Estuche rosa de la temporada 2 (Taiwán, 2011)"}, "description": {"en": "Pink Season 2 pencil case with one zipper, part of a Hannah Montana Forever stationery collection released in Taiwan in 2011. This is the final international Hannah Montana stationery collection known so far.", "es": "Estuche rosa de la temporada 2 con un cierre, parte de una colección de papelería Hannah Montana Forever lanzada en Taiwán en 2011. Esta es la última colección internacional de papelería de Hannah Montana conocida hasta ahora."}}, {"src": "merch/series/1795555714849.jpg", "title": {"en": "Hannah Montana Forever — Season 3 Red Pencil Case (Taiwan, 2011)", "es": "Hannah Montana Forever — Estuche rojo de la temporada 3 (Taiwán, 2011)"}, "description": {"en": "Red Season 3 pencil case with one zipper, part of a Hannah Montana Forever stationery collection released in Taiwan in 2011. This is the final international Hannah Montana stationery collection known so far.", "es": "Estuche rojo de la temporada 3 con un cierre, parte de una colección de papelería Hannah Montana Forever lanzada en Taiwán en 2011. Esta es la última colección internacional de papelería de Hannah Montana conocida hasta ahora."}}, {"src": "merch/series/20220815_151443.jpg", "title": {"en": "Hannah Montana — Season 2 CD Case (2008)", "es": "Hannah Montana — Estuche para CD de la temporada 2 (2008)"}, "description": {"en": "Hannah Montana Season 2 CD case released in 2008.", "es": "Estuche para CD de Hannah Montana con diseño de la temporada 2, lanzado en 2008."}}, {"src": "merch/series/Screenshot_20230711_163125_eBay.jpg", "title": {"en": "Hannah Montana — Season 1 Microphone (2007)", "es": "Hannah Montana — Micrófono de la temporada 1 (2007)"}, "description": {"en": "Hannah Montana Season 1 microphone released in 2007.", "es": "Micrófono de Hannah Montana de la temporada 1, lanzado en 2007."}}, {"src": "merch/series/1e405c0089b5e65e0dc7982e5d9fb36e.jpg", "title": {"en": "Hannah Montana — Season 2 Microphone", "es": "Hannah Montana — Micrófono de la temporada 2"}, "description": {"en": "Hannah Montana microphone featuring Season 2 design.", "es": "Micrófono de Hannah Montana con diseño de la temporada 2."}}, {"src": "merch/series/Screenshot_20230709_191316_eBay.jpg", "title": {"en": "Hannah Montana Forever — Microphone", "es": "Hannah Montana Forever — Micrófono"}, "description": {"en": "Hannah Montana Forever microphone featuring a Season 3 design and an additional holographic card.", "es": "Micrófono de Hannah Montana Forever con diseño de la temporada 3 y una tarjeta holográfica adicional."}}, {"src": "merch/series/Screenshot_20220912-201334_eBay.jpg", "title": {"en": "Hannah Montana — Season 3 Star-Shaped Charm Necklace", "es": "Hannah Montana — Collar con dije de estrella de la temporada 3"}, "description": {"en": "Hannah Montana Season 3 star-shaped charm necklace.", "es": "Collar de Hannah Montana de la temporada 3 con un dije en forma de estrella."}}, {"src": "merch/series/1795555714937.jpg", "title": {"en": "Hannah Montana — Season 2 Stationery Set", "es": "Hannah Montana — Set de papelería de la temporada 2"}, "description": {"en": "Season 2 stationery set including a pencil case, a sharpener, a pen, a pencil, and an eraser.", "es": "Set de papelería de la temporada 2 que incluye un estuche, un sacapuntas, un bolígrafo, un lápiz y una goma de borrar."}}, {"src": "merch/series/20260310_125607-Photoroom.png", "title": {"en": "Hannah Montana — Season 2 Kleenex Tissues", "es": "Hannah Montana — Pañuelos Kleenex de la temporada 2"}, "description": {"en": "Hannah Montana Season 2 Kleenex tissues.", "es": "Pañuelos Kleenex de Hannah Montana con diseño de la temporada 2."}}, {"src": "merch/series/1784089173764-Photoroom.png", "title": {"en": "Hannah Montana — Season 3 Stickers", "es": "Hannah Montana — Pegatinas de la temporada 3"}, "description": {"en": "Hannah Montana Season 3 stickers.", "es": "Pegatinas de Hannah Montana con diseños de la temporada 3."}}, {"src": "merch/series/1795555714993.jpg", "title": {"en": "Hannah Montana — Season 1 Sparkly Stickers by Sandylion", "es": "Hannah Montana — Pegatinas brillantes de la temporada 1 de Sandylion"}, "description": {"en": "Sparkly Hannah Montana Season 1 stickers released by Sandylion.", "es": "Pegatinas brillantes de Hannah Montana de la temporada 1, lanzadas por Sandylion."}}, {"src": "merch/series/e6ab0e18-2113-4e10-bfd6-a5681eb703a4_1.8c3303dcb2eccec3c5168ecaebeafe9c.jpeg", "title": {"en": "Hannah Montana — Season 1 Two-Slice Stickers by Sandylion", "es": "Hannah Montana — Pegatinas de dos láminas de la temporada 1 de Sandylion"}, "description": {"en": "Hannah Montana Season 1 stickers released by Sandylion, featuring two sticker slices.", "es": "Pegatinas de Hannah Montana de la temporada 1 lanzadas por Sandylion, con dos láminas de pegatinas."}}, {"src": "merch/series/Screenshot_20260714_172953_Instagram-Photoroom.png", "title": {"en": "Hannah Montana — Season 1 Rock Star Dance Nap", "es": "Hannah Montana — Rock Star Dance Nap de la temporada 1"}, "description": {"en": "Hannah Montana Season 1 Rock Star Dance Nap.", "es": "Rock Star Dance Nap de Hannah Montana con diseño de la temporada 1."}}, {"src": "merch/series/5691add02156e659c7764b6940e95aec.jpg", "title": {"en": "Hannah Montana — Season 2 Pop Star Concert Kit", "es": "Hannah Montana — Kit Pop Star Concert de la temporada 2"}, "description": {"en": "Hannah Montana Season 2 Pop Star Concert Kit, including a real camera, backstage accessories and sunglasses.", "es": "Kit Pop Star Concert de Hannah Montana de la temporada 2, que incluye una cámara real, accesorios de backstage y gafas de sol."}}, {"src": "merch/series/1795555714895.jpg", "title": {"en": "Hannah Montana — Season 1 Pop Star Card Game (US, 2007)", "es": "Hannah Montana — Juego de cartas Pop Star de la temporada 1 (EE. UU., 2007)"}, "description": {"en": "Hannah Montana Season 1 Pop Star Card Game released in the United States in 2007.", "es": "Juego de cartas Pop Star de Hannah Montana de la temporada 1, lanzado en Estados Unidos en 2007."}}, {"src": "merch/series/FB_IMG_16144038187404936.jpg", "title": {"en": "Hannah Montana — Season 2 Seven-Piece Fun Calculator Set", "es": "Hannah Montana — Set Fun Calculator de siete piezas de la temporada 2"}, "description": {"en": "Seven-piece Hannah Montana Season 2 Fun Calculator set.", "es": "Set Fun Calculator de siete piezas de Hannah Montana con diseño de la temporada 2."}}, {"src": "merch/series/Screenshot_20230118-000547_Facebook.jpg", "title": {"en": "Hannah Montana — Season 3 Secret Star Stationery Set", "es": "Hannah Montana — Set de papelería Secret Star de la temporada 3"}, "description": {"en": "Hannah Montana Season 3 Secret Star stationery set.", "es": "Set de papelería Secret Star de Hannah Montana con diseño de la temporada 3."}}, {"src": "merch/series/Screenshot_20221012-174927_eBay.jpg", "title": {"en": "Hannah Montana — Season 3 Six-Piece School Set (Europe)", "es": "Hannah Montana — Set escolar de seis piezas de la temporada 3 (Europa)"}, "description": {"en": "Six-piece Hannah Montana Season 3 school set released in Europe.", "es": "Set escolar de seis piezas de Hannah Montana con diseño de la temporada 3, lanzado en Europa."}}, {"src": "merch/series/Screenshot_20220916-143955_eBay.jpg", "title": {"en": "Hannah Montana — Season 1 Cellphone Charm", "es": "Hannah Montana — Colgante para celular de la temporada 1"}, "description": {"en": "Hannah Montana Season 1 cellphone charm.", "es": "Colgante para celular de Hannah Montana con diseño de la temporada 1."}}, {"src": "merch/series/20220815_150953.jpg", "title": {"en": "Hannah Montana World Tour 2010 — Season 3 Gift Wrapping Paper", "es": "Hannah Montana World Tour 2010 — Papel de regalo de la temporada 3"}, "description": {"en": "Hannah Montana World Tour 2010 gift wrapping paper released across Latin America in 2010 alongside the multicolor version.", "es": "Papel de regalo de Hannah Montana World Tour 2010, lanzado en Latinoamérica en 2010 junto a la versión multicolor."}}, {"src": "merch/series/20220815_161548.jpg", "title": {"en": "Hannah Montana Forever Purple Mini Backpack", "es": "Mochila pequeña morada de Hannah Montana Forever"}, "description": {"en": "A purple Hannah Montana Forever mini backpack released in 2011 across Latin America, alongside the matching pencil case and lunch box.", "es": "Una mochila pequeña morada de Hannah Montana Forever lanzada en 2011 en Latinoamérica, junto con el estuche y la lonchera a juego."}}, {"src": "merch/series/IMG-20220307-WA0131.jpg", "title": {"en": "Hannah Montana Forever Purple Pencil Case", "es": "Estuche morado de Hannah Montana Forever"}, "description": {"en": "A purple Hannah Montana Forever pencil case released in 2011 across Latin America, alongside the matching mini backpack and lunch box.", "es": "Un estuche morado de Hannah Montana Forever lanzado en 2011 en Latinoamérica, junto con la mochila pequeña y la lonchera a juego."}}, {"src": "merch/series/20220815_161639.jpg", "title": {"en": "Hannah Montana Forever Purple Lunch Box", "es": "Lonchera morada de Hannah Montana Forever"}, "description": {"en": "A purple Hannah Montana Forever lunch box released in 2011 across Latin America, alongside the matching mini backpack and pencil case.", "es": "Una lonchera morada de Hannah Montana Forever lanzada en 2011 en Latinoamérica, junto con la mochila pequeña y el estuche a juego."}}, {"src": "merch/series/1_5debbed31bd361abfd3cc8876a536266-Photoroom.png", "title": {"en": "Hannah Montana Season 1 Concert Tour Bus Toy", "es": "Juguete del autobús de la gira de conciertos de Hannah Montana - Temporada 1"}, "description": {"en": "A toy concert tour bus featuring Hannah Montana Season 1 branding.", "es": "Un juguete de autobús de gira de conciertos con diseños de la primera temporada de Hannah Montana."}}, {"src": "merch/series/5607146c-a888-4218-8fd4-59e31b05b57e-Photoroom.png", "title": {"en": "Hannah Montana Secret Star Hair Color Sticks", "es": "Barras de color para el cabello Hannah Montana Secret Star"}, "description": {"en": "Hannah Montana Secret Star hair color sticks, part of the Secret Star product collection.", "es": "Barras de color para el cabello de Hannah Montana Secret Star, parte de la colección de productos Secret Star."}}, {"src": "merch/series/Hannah Montana Secret Star Eau de Toilette season 1 and 2.jpg", "title": {"en": "Hannah Montana Secret Star Eau de Toilette - Seasons 1 & 2", "es": "Eau de Toilette Hannah Montana Secret Star - Temporadas 1 y 2"}, "description": {"en": "Hannah Montana Secret Star Eau de Toilette fragrances from Seasons 1 and 2.", "es": "Fragancias Eau de Toilette Hannah Montana Secret Star de las temporadas 1 y 2."}}, {"src": "merch/series/Hannah Monatan Season 2 Eau de Toilette plus Make Up Kit plus Light Gloss.jpg", "title": {"en": "Hannah Montana Season 2 Eau de Toilette, Makeup Kit & Light Gloss", "es": "Eau de Toilette, set de maquillaje y brillo labial Hannah Montana - Temporada 2"}, "description": {"en": "A Season 2 Hannah Montana beauty set featuring Eau de Toilette, a makeup kit and light gloss.", "es": "Un set de belleza de la segunda temporada de Hannah Montana que incluye Eau de Toilette, un set de maquillaje y brillo labial."}}, {"src": "merch/series/Hannah Montana season 3 Cologne Spray.jpg", "title": {"en": "Hannah Montana Season 3 Cologne Spray", "es": "Colonia en spray Hannah Montana - Temporada 3"}, "description": {"en": "Hannah Montana Cologne Spray from Season 3.", "es": "Colonia en spray de Hannah Montana de la tercera temporada."}}, {"src": "merch/series/Hannah Montana Eau de Toilette by ZARA.jpg", "title": {"en": "Hannah Montana Eau de Toilette by ZARA", "es": "Eau de Toilette Hannah Montana de ZARA"}, "description": {"en": "Hannah Montana Eau de Toilette by ZARA, released worldwide in 2026.", "es": "Eau de Toilette de Hannah Montana de ZARA, lanzado mundialmente en 2026."}}, {"src": "merch/series/Hannah Montana Season 2 Starnerry Twist Perfume.jpg", "title": {"en": "Hannah Montana Season 2 Starberry Twist Perfume", "es": "Perfume Mezcla de Frutillas de Hannah Montana - Temporada 2"}, "description": {"en": "Starberry Twist perfume from the Hannah Montana Season 2 collection.", "es": "Perfume Mezcla de Frutillas de la colección de la segunda temporada de Hannah Montana."}}, {"src": "merch/series/Hannah Montana season3 Secret Superstar Beauty Set.jpg", "title": {"en": "Hannah Montana Season 3 Secret Superstar Beauty Set", "es": "Set de belleza Secret Superstar de Hannah Montana - Temporada 3"}, "description": {"en": "A Secret Superstar beauty set from the Hannah Montana Season 3 collection.", "es": "Un set de belleza Secret Superstar de la colección de la tercera temporada de Hannah Montana."}}, {"src": "merch/series/Hannah Montana season 1 Create your own perfumes set by Jumbo GER.jpg", "title": {"en": "Hannah Montana Season 1 Create Your Own Perfumes Set by Jumbo", "es": "Set Crea tus propios perfumes de Hannah Montana de Jumbo - Temporada 1"}, "description": {"en": "A Create Your Own Perfumes set from Hannah Montana Season 1, released by Jumbo in Germany.", "es": "Un set Crea tus propios perfumes de la primera temporada de Hannah Montana, lanzado por Jumbo en Alemania."}}, {"src": "merch/series/Hannah Montana season 1 Jumbo pen.jpg", "title": {"en": "Hannah Montana Season 1 Jumbo Pen", "es": "Lápiz Jumbo de Hannah Montana - Temporada 1"}, "description": {"en": "A Jumbo pen featuring Hannah Montana Season 1 branding.", "es": "Un lápiz Jumbo con diseños de la primera temporada de Hannah Montana."}}, {"src": "merch/series/Hannah Montana Season 3 Comfy 3 in 1 wrap.jpg", "title": {"en": "Hannah Montana Season 3 Comfy 3-in-1 Wrap", "es": "Manta Comfy 3 en 1 de Hannah Montana - Temporada 3"}, "description": {"en": "A Comfy 3-in-1 wrap from the Hannah Montana Season 3 collection.", "es": "Una manta Comfy 3 en 1 de la colección de la tercera temporada de Hannah Montana."}}, {"src": "merch/series/1795555715107.jpg", "title": {"en": "Hannah Montana — Season 3 Multicolor Gift Wrapping Paper (2010)", "es": "Hannah Montana — Papel de regalo multicolor de la temporada 3 (2010)"}, "description": {"en": "Multicolor Hannah Montana Season 3 gift wrapping paper released across Latin America in 2010 alongside the World Tour 2010 version.", "es": "Papel de regalo multicolor de Hannah Montana de la temporada 3, lanzado en Latinoamérica en 2010 junto a la versión World Tour 2010."}}, {"src": "merch/series/Screenshot_20230725_220541_eBay.jpg", "title": {"en": "Hannah Montana — Season 1 Orange Diary with Marabou Pen", "es": "Hannah Montana — Diario naranja de la temporada 1 con bolígrafo de marabú"}, "description": {"en": "Orange Hannah Montana Season 1 diary accompanied by a marabou pen.", "es": "Diario naranja de Hannah Montana de la temporada 1, acompañado de un bolígrafo de marabú."}}];
+document.getElementById("collectionGallery").innerHTML=renderGallery(ITEMS);
+document.getElementById("itemCount").textContent=ITEMS.length+" "+getT().itemCount;
+document.getElementById("homeButton").href="https://disneyrocklover.itch.io/disneychannelhomeexparchive";
+</script>
+</body>
+</html>
