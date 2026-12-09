@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Disney Channel Merchandise Archive</title>
+<style>
+* { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background: #101010;
+    font-family: Arial, Helvetica, sans-serif;
+    color: white;
+}
+
+body { overflow-x: hidden; }
+
+.page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 25px 12px 35px;
+}
+
+.archive-header {
+    width: min(1450px, 100%);
+    margin: 0 auto 22px;
+    position: relative;
+    text-align: center;
+    padding: 0 100px;
+}
+
+.archive-header h1 {
+    margin: 0;
+    color: #e8f0d9;
+    font-size: clamp(22px, 4vw, 38px);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.language-button {
+    position: absolute;
+    top: 0;
+    right: 0;
+    padding: 8px 12px;
+    background: #30452c;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 4px;
+    color: white;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.language-button:hover,
+.back-home:hover,
+.archive-button:hover,
+.show-button:hover,
+.close-button:hover,
+.back-button:hover {
+    background: #496541;
+}
+
+.search-container {
+    width: min(650px, 100%);
+    margin: 17px auto 0;
+}
+
+.search-bar, .collection-search {
+    width: 100%;
+    padding: 12px 15px;
+    background: #1b1b1b;
+    border: 1px solid #596e49;
+    border-left: 3px solid #78905f;
+    border-radius: 3px;
+    color: white;
+    font-size: 12px;
+    outline: none;
+}
+
+.search-bar:focus, .collection-search:focus {
+    border-color: #a3bb89;
+}
+
+.search-bar::placeholder, .collection-search::placeholder {
+    color: #9ba591;
+}
+
+/* CABINET BACKGROUND */
+.cabinet-stage {
+    position: relative;
+    width: min(1600px, 100%);
+    aspect-ratio: 1280 / 270;
+    margin: 0 auto;
+    background-image: url("merchandise%20and%20archives.png");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+}
+
+.shelf-hotspot {
+    position: absolute;
+    top: 2%;
+    height: 96%;
+    border: 2px solid transparent;
+    background: transparent;
+    cursor: pointer;
+    transition: background .2s, border .2s;
+}
+
+.shelf-hotspot:hover,
+.shelf-hotspot:focus-visible {
+    background: rgba(120,144,95,.13);
+    border: 2px solid rgba(180,205,145,.65);
+    outline: none;
+}
+
+.ads-hotspot {
+    left: 12%;
+    width: 22%;
+}
+
+.merch-hotspot {
+    left: 65%;
+    width: 22%;
+}
+
+.main-footer {
+    max-width: 1400px;
+    margin: 28px auto 0;
+    text-align: center;
+}
+
+.back-home {
+    display: inline-block;
+    padding: 10px 15px;
+    background: #30452c;
+    border-left: 3px solid #78905f;
+    border-radius: 3px;
+    color: #e8f0d9;
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+/* MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    padding: 18px;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,.90);
+}
+
+.modal.active { display: flex; }
+
+.modal-window {
+    position: relative;
+    width: min(1000px, 100%);
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 25px;
+    background: #151515;
+    border: 1px solid #596e49;
+    border-top: 4px solid #78905f;
+    box-shadow: 0 0 35px rgba(0,0,0,.8);
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(255,255,255,.15);
+}
+
+.modal-header h2 {
+    margin: 0;
+    color: #e8f0d9;
+    font-size: 20px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.close-button, .back-button {
+    padding: 8px 11px;
+    background: #30452c;
+    border: 1px solid rgba(255,255,255,.2);
+    color: white;
+    border-radius: 3px;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.modal-description {
+    margin: 0 0 18px;
+    color: #b9c3ae;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.archive-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 12px;
+}
+
+.archive-button {
+    display: block;
+    padding: 22px 15px;
+    text-align: left;
+    background: #222;
+    border: 1px solid rgba(255,255,255,.12);
+    border-left: 4px solid #78905f;
+    color: #e8f0d9;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background .2s;
+}
+
+.archive-button small {
+    display: block;
+    margin-top: 8px;
+    color: #a3bb89;
+    font-size: 10px;
+    font-weight: normal;
+    line-height: 1.5;
+}
+
+.category-section { margin-bottom: 25px; }
+
+.category-title {
+    margin: 0 0 12px;
+    padding-bottom: 7px;
+    color: #a3bb89;
+    font-size: 13px;
+    letter-spacing: 2px;
+    border-bottom: 1px solid #596e49;
+}
+
+.show-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    gap: 10px;
+}
+
+.show-button {
+    min-height: 48px;
+    padding: 12px 8px;
+    background: #222;
+    border: 1px solid rgba(255,255,255,.12);
+    border-left: 3px solid #78905f;
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.show-button.hidden { display: none; }
+.show-button[href] { display: block; text-align: center; text-decoration: none; }
+.show-button.hidden[href] { display: none; }
+
+.collection-search { margin: 0 0 18px; }
+
+/* GALLERY */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    gap: 14px;
+}
+
+.gallery-card {
+    overflow: hidden;
+    background: #202020;
+    border: 1px solid rgba(255,255,255,.12);
+}
+
+.gallery-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: contain;
+    background: #111;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.gallery-caption {
+    padding: 10px;
+    color: #e8f0d9;
+    font-size: 11px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.gallery-description {
+    padding: 0 12px 13px;
+    color: #b9c3ae;
+    font-size: 10px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.gallery-card.hidden { display: none; }
+
+.gallery-empty {
+    padding: 30px 15px;
+    color: #b9c3ae;
+    background: #202020;
+    border: 1px dashed #596e49;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.gallery-empty strong {
+    display: block;
+    margin-bottom: 8px;
+    color: #a3bb89;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 22px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255,255,255,.12);
+}
+
+.archive-count {
+    color: #849078;
+    font-size: 9px;
+}
+
+@media (max-width: 650px) {
+    .page { padding: 18px 8px 25px; }
+    .archive-header { padding: 42px 0 0; }
+    .language-button { top: 0; right: 0; }
+    .cabinet-stage { width: 100%; }
+    .modal-window { padding: 15px; }
+    .show-buttons { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .gallery-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+
+@media (max-width: 380px) {
+    .archive-buttons, .gallery-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="page"><header class="archive-header"><button class="language-button" id="languageButton" onclick="toggleLanguage()">ESPAÑOL</button><h1 id="pageTitle">Disney Channel Merchandise Archive</h1><div class="search-container"><input type="search" class="search-bar" id="archiveSearch" placeholder="Search the merchandise archive..." oninput="globalSearch()"></div></header>
+<main><div class="cabinet-stage"><button class="shelf-hotspot ads-hotspot" onclick="openAdsMenu()" aria-label="Open advertising archive"></button><button class="shelf-hotspot merch-hotspot" onclick="openMerchMenu()" aria-label="Open merchandise collections"></button></div></main>
+<footer class="main-footer"><a class="back-home" id="homeButton" href="https://disneyrocklover.itch.io/disneychannelhomeexparchive">BACK TO THE LIVING ROOM</a></footer></div>
+<div class="modal" id="archiveModal"><div class="modal-window"><div class="modal-header"><h2 id="modalTitle">ARCHIVE</h2><button class="close-button" id="closeButton" onclick="closeModal()">CLOSE ✕</button></div><div id="modalContent"></div></div></div>
+<script>
+const T={"en": {"title": "Disney Channel Merchandise Archive", "search": "Search the merchandise archive...", "home": "BACK TO THE LIVING ROOM", "close": "CLOSE ✕", "back": "BACK", "adsTitle": "ADVERTISING ARCHIVE", "adsDescription": "Explore the advertising and promotional materials preserved in the archive.", "physical": "PHYSICAL ADS", "physicalDescription": "Scanned printed advertisements, magazines, catalogs and promotional materials.", "lost": "LOST MEDIA", "lostDescription": "Explore the recovered and archived Disney Channel commercials and promotional recordings.", "physicalTitle": "PHYSICAL ADVERTISEMENTS", "merchTitle": "MERCHANDISE COLLECTIONS", "merchDescription": "Explore the archived merchandise collections.", "series": "TELEVISION SERIES", "movies": "MOVIES", "collectionSearch": "Search this collection...", "emptyTitle": "COLLECTION UNDER CONSTRUCTION", "emptyText": "No merchandise has been added to this collection yet.", "emptyAds": "No scanned advertisements have been added yet.", "noResults": "No matching items were found.", "itemCount": "ARCHIVED ITEMS"}, "es": {"title": "Archivo de Merchandising de Disney Channel", "search": "Buscar en el archivo de merchandising...", "home": "VOLVER AL LIVING", "close": "CERRAR ✕", "back": "VOLVER", "adsTitle": "ARCHIVO DE PUBLICIDAD", "adsDescription": "Explora los materiales publicitarios y promocionales preservados en el archivo.", "physical": "ANUNCIOS FÍSICOS", "physicalDescription": "Anuncios impresos digitalizados, revistas, catálogos y materiales promocionales.", "lost": "LOST MEDIA", "lostDescription": "Explora los comerciales y las grabaciones promocionales recuperadas y archivadas de Disney Channel.", "physicalTitle": "ANUNCIOS FÍSICOS", "merchTitle": "COLECCIONES DE MERCHANDISING", "merchDescription": "Explora las colecciones de productos archivados.", "series": "SERIES DE TELEVISIÓN", "movies": "PELÍCULAS", "collectionSearch": "Buscar en esta colección...", "emptyTitle": "COLECCIÓN EN CONSTRUCCIÓN", "emptyText": "Todavía no se han agregado productos a esta colección.", "emptyAds": "Todavía no se han agregado anuncios digitalizados.", "noResults": "No se encontraron artículos.", "itemCount": "ARTÍCULOS ARCHIVADOS"}}; const N={"Hannah Montana": {"en": "Hannah Montana", "es": "Hannah Montana"}, "That's So Raven": {"en": "That's So Raven", "es": "Es Tan Raven"}, "Kim Possible": {"en": "Kim Possible", "es": "Kim Possible"}, "Wizards of Waverly Place": {"en": "Wizards of Waverly Place", "es": "Los Hechiceros de Waverly Place"}, "The Proud Family": {"en": "The Proud Family", "es": "La Familia Proud"}, "Camp Rock": {"en": "Camp Rock", "es": "Camp Rock"}, "High School Musical": {"en": "High School Musical", "es": "High School Musical"}, "The Cheetah Girls": {"en": "The Cheetah Girls", "es": "Las Cheetah Girls"}}; const URLS={"series": {"Hannah Montana": "hannah-merch.html", "That's So Raven": "raven-merch.html", "Kim Possible": "kim-possible-merch.html", "Wizards of Waverly Place": "wizards-of-waverly-place-merch.html", "The Proud Family": "the-proud-family-merch.html"}, "movies": {"Camp Rock": "camp-rock-merch.html", "High School Musical": "high-school-musical-merch.html", "The Cheetah Girls": "the-cheetah-girls-merch.html"}}; const lostMediaPlaylist="https://www.youtube.com/playlist?list=PLWpcZxU5Jq5s";
+let english=true, view='home'; function tr(){return english?T.en:T.es;}
+function toggleLanguage(){english=!english;const t=tr();document.documentElement.lang=english?'en':'es';document.getElementById('languageButton').textContent=english?'ESPAÑOL':'ENGLISH';document.getElementById('pageTitle').textContent=t.title;document.getElementById('archiveSearch').placeholder=t.search;document.getElementById('homeButton').textContent=t.home;document.getElementById('homeButton').href=english?'https://disneyrocklover.itch.io/disneychannelhomeexparchive':'https://disneyrocklover.itch.io/lacasaexpdisneychannelarchivo';if(view!=='home')render();}
+function openModal(){document.getElementById('archiveModal').classList.add('active');}
+function closeModal(){document.getElementById('archiveModal').classList.remove('active');view='home';}
+function openAdsMenu(){view='ads';openModal();render();} function openMerchMenu(){view='merch';openModal();render();}
+function render(){const t=tr(),title=document.getElementById('modalTitle'),content=document.getElementById('modalContent');if(view==='ads'){title.textContent=t.adsTitle;content.innerHTML=`<p class="modal-description">${t.adsDescription}</p><div class="archive-buttons"><a class="archive-button" href="advertising.html">${t.physical}<small>${t.physicalDescription}</small></a><a class="archive-button" href="${lostMediaPlaylist}" target="_blank" rel="noopener">${t.lost}<small>${t.lostDescription}</small></a></div>`;}else if(view==='merch'){title.textContent=t.merchTitle;const q=document.getElementById('archiveSearch').value.toLowerCase().trim();content.innerHTML=`<p class="modal-description">${t.merchDescription}</p>${[['series',t.series],['movies',t.movies]].map(([section,label])=>`<section class="category-section"><h3 class="category-title">${label}</h3><div class="show-buttons">${Object.keys(URLS[section]).map(show=>{const name=N[english?'en':'es'][show];const match=(show+' '+name).toLowerCase().includes(q);return `<a class="show-button ${match?'':'hidden'}" href="${URLS[section][show]}">${name}</a>`;}).join('')}</div></section>`).join('')}`;}}
+function globalSearch(){const q=document.getElementById('archiveSearch').value.trim().toLowerCase();if(!q){if(view==='merch')render();return;}view='merch';openModal();render();}
+document.getElementById('archiveModal').addEventListener('click',e=>{if(e.target===document.getElementById('archiveModal'))closeModal();});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+</script>
+</body>
+</html>
