@@ -29,6 +29,9 @@ body{background:#000;font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
 .history-block p{margin:5px 0;color:#dedede;font-size:12px;line-height:1.6}
 .history-block strong{color:#e8f0d9}
 .broadcast-footer{margin-top:25px;padding-top:10px;border-top:1px solid rgba(255,255,255,.15);color:#899582;font-size:10px;text-align:center}
+.videos-description{margin:0 0 12px;color:#dedede;font-size:12px;line-height:1.6}
+.video-container{position:relative;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden}
+.video-container iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 @media(max-width:600px){.screen-content{padding:12px 15px 25px}.broadcast-header h1{font-size:21px;padding-right:125px}.language-button,.back-button{padding:6px 8px;font-size:9px}.back-button{right:72px}.section-title{font-size:12px}.history-block p{font-size:11px}}
 </style>
 </head>
@@ -58,6 +61,20 @@ body{background:#000;font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
 <p><strong>First airing:</strong> August 15, 2003</p>
 <p><strong>Last airing:</strong> June 3, 2026</p>
 </div>
+
+<div class="history-block">
+<h3 id="japan-title">Japan</h3>
+<p><strong>First airing:</strong> Unknown</p>
+<p><strong>Last airing:</strong> December 1, 2026</p>
+</div>
+</section>
+
+<section class="archive-section">
+<h2 class="section-title" id="videos-title">Videos</h2>
+<p class="videos-description" id="videos-description">This playlist features recordings of The Cheetah Girls 1 broadcasts from around the world, including television airings, end credits, and channel bumpers. It documents how the series was presented and broadcast across different countries and Disney Channel feeds</p>
+<div class="video-container">
+<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLep1FOlzGZSs" title="The Cheetah Girls Broadcast Archive" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
 </section>
 
 <footer class="broadcast-footer" id="footer">DISNEY CHANNEL HOME EXP ARCHIVE</footer>
@@ -76,6 +93,8 @@ const fields=[
 ["history-title","Broadcast History","Historial de transmisiones"],
 ["latam-title","Latin America","Latinoamérica"],
 ["usa-title","United States","Estados Unidos"],
+["japan-title","Japan","Japón"],
+["videos-title","Videos","Videos"],
 ["footer","DISNEY CHANNEL HOME EXP ARCHIVE","LA CASA EXP DISNEY CHANNEL: EL ARCHIVO"]
 ];
 
@@ -98,6 +117,18 @@ blocks[1].querySelectorAll("p")[0].innerHTML=isSpanish
 blocks[1].querySelectorAll("p")[1].innerHTML=isSpanish
 ?'<strong>Última transmisión:</strong> 3 de junio de 2026'
 :'<strong>Last airing:</strong> June 3, 2026';
+
+blocks[2].querySelectorAll("p")[0].innerHTML=isSpanish
+?'<strong>Primera transmisión:</strong> Desconocida'
+:'<strong>First airing:</strong> Unknown';
+
+blocks[2].querySelectorAll("p")[1].innerHTML=isSpanish
+?'<strong>Última transmisión:</strong> 1 de diciembre de 2026'
+:'<strong>Last airing:</strong> December 1, 2026';
+
+document.getElementById("videos-description").textContent=isSpanish
+? "Esta lista de reproducción reúne grabaciones de las transmisiones de The Cheetah Girls 1 de todo el mundo, incluyendo emisiones televisivas, créditos finales e identificadores de canal. Documenta cómo se presentó y transmitió la serie en diferentes países y señales de Disney Channel."
+: "This playlist features recordings of The Cheetah Girls 1 broadcasts from around the world, including television airings, end credits, and channel bumpers. It documents how the series was presented and broadcast across different countries and Disney Channel feeds";
 
 document.documentElement.lang=isSpanish?"es":"en";
 document.querySelector(".language-button").textContent=isSpanish?"English":"Español";
