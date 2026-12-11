@@ -141,6 +141,10 @@ font-size:10px;
 text-align:center
 }
 
+.videos-description{margin:0 0 12px;color:#dedede;font-size:12px;line-height:1.6}
+.video-container{position:relative;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden}
+.video-container iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
 @media(max-width:600px){
 .screen-content{padding:12px 15px 25px}
 .broadcast-header h1{font-size:21px;padding-right:65px}
@@ -215,6 +219,14 @@ ESPAÑOL
 
 </section>
 
+<section class="archive-section">
+<h2 class="section-title" id="videos-title">Videos</h2>
+<p class="videos-description" id="videos-description">This playlist features recordings of Kim Possible broadcasts from around the world, including television airings, end credits, and channel bumpers. It documents how the series was presented and broadcast across different countries and Disney Channel feeds</p>
+<div class="video-container">
+<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLC7w2gXaaZl8" title="Kim Possible Broadcast Archive" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+</section>
+
 <footer class="broadcast-footer" id="archive-footer">
 DISNEY CHANNEL HOME EXP ARCHIVE
 </footer>
@@ -251,6 +263,9 @@ japan: "Japan",
 japanFirst: "First airing:",
 japanCurrent: "Still airing on:",
 
+videos: "Videos",
+videosDescription: "This playlist features recordings of Kim Possible broadcasts from around the world, including television airings, end credits, and channel bumpers. It documents how the series was presented and broadcast across different countries and Disney Channel feeds",
+
 footer: "DISNEY CHANNEL HOME EXP ARCHIVE"
 },
 
@@ -277,6 +292,9 @@ usaCurrent: "Actualmente en emisión en:",
 japan: "Japón",
 japanFirst: "Primera transmisión:",
 japanCurrent: "Actualmente en emisión en:",
+
+videos: "Videos",
+videosDescription: "Esta lista de reproducción reúne grabaciones de las transmisiones de Kim Possible de todo el mundo, incluyendo emisiones televisivas, créditos finales e identificadores de canal. Documenta cómo se presentó y transmitió la serie en diferentes países y señales de Disney Channel.",
 
 footer: "LA CASA EXP DISNEY CHANNEL: EL ARCHIVO"
 }
@@ -310,6 +328,9 @@ document.getElementById("usa-current-label").textContent = t.usaCurrent;
 document.getElementById("japan-title").textContent = t.japan;
 document.getElementById("japan-first-label").textContent = t.japanFirst;
 document.getElementById("japan-current-label").textContent = t.japanCurrent;
+
+document.getElementById("videos-title").textContent = t.videos;
+document.getElementById("videos-description").textContent = t.videosDescription;
 
 document.getElementById("archive-footer").textContent = t.footer;
 }
