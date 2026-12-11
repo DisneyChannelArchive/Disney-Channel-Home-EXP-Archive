@@ -29,6 +29,9 @@ body{background:#000;font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
 .history-block p{margin:5px 0;color:#dedede;font-size:12px;line-height:1.6}
 .history-block strong{color:#e8f0d9}
 .broadcast-footer{margin-top:25px;padding-top:10px;border-top:1px solid rgba(255,255,255,.15);color:#899582;font-size:10px;text-align:center}
+.videos-description{margin:0 0 12px;color:#dedede;font-size:12px;line-height:1.6}
+.video-container{position:relative;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden}
+.video-container iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 @media(max-width:600px){
 .screen-content{padding:12px 15px 25px}
 .broadcast-header h1{font-size:21px;padding-right:65px}
@@ -65,18 +68,24 @@ body{background:#000;font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
 <div class="history-block">
 <h3 id="usa-title">United States</h3>
 <p><strong id="usa-first-label">First airing:</strong> <span id="usa-first-date">January 12, 2001</span></p>
-<p><strong id="usa-run-label">End of original Disney Channel run:</strong> <span id="usa-run-date">September 4, 2006</span></p>
-<p><strong id="usa-return-label">Last airing before the 2026 return:</strong> <span id="usa-return-date">January 1, 2017</span></p>
-<p><strong id="usa-scheduled-label">Last scheduled airing:</strong> <span id="usa-scheduled-date">June 7, 2026</span></p>
+<p><strong id="usa-scheduled-label">Last scheduled airing:</strong> <span id="usa-scheduled-date">April 28, 2016</span></p>
+<p><strong id="usa-last-label">Last airing:</strong> <span id="usa-last-date">June 7, 2026</span></p>
 </div>
 
 <div class="history-block">
 <h3 id="japan-title">Japan</h3>
-<p><strong id="japan-first-label">First airing:</strong> <span id="japan-first-date">Unknown</span></p>
-<p><strong id="japan-last-label">Last airing:</strong> <span id="japan-last-date">Unknown</span></p>
-<p><strong id="japan-scheduled-label">Last scheduled airing:</strong> <span id="japan-scheduled-date">Unknown</span></p>
+<p><strong id="japan-first-label">First airing:</strong> <span id="japan-first-date">November 19, 2003</span></p>
+<p><strong id="japan-last-label">Last airing:</strong> <span id="japan-last-date">October 3, 2008 (known)</span></p>
 </div>
 
+</section>
+
+<section class="archive-section">
+<h2 class="section-title" id="videos-title">Videos</h2>
+<p class="videos-description" id="videos-description">This playlist features recordings of Lizzie McGuire broadcasts from around the world, including television airings, end credits, and channel bumpers. It documents how the series was presented and broadcast across different countries and Disney Channel feeds</p>
+<div class="video-container">
+<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLfvV5GaZn4xA" title="Lizzie McGuire Broadcast Archive" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
 </section>
 
 <footer class="broadcast-footer" id="footer">DISNEY CHANNEL HOME EXP ARCHIVE</footer>
@@ -102,10 +111,10 @@ last:"Last airing:",
 scheduled:"Last scheduled airing:",
 usa:"United States",
 first:"First airing:",
-run:"End of original Disney Channel run:",
-return:"Last airing before the 2026 return:",
 japan:"Japan",
-footer:"DISNEY CHANNEL HOME EXP ARCHIVE"
+footer:"DISNEY CHANNEL HOME EXP ARCHIVE",
+videos:"Videos",
+videosDescription:"This playlist features recordings of Lizzie McGuire broadcasts from around the world, including television airings, end credits, and channel bumpers. It documents how the series was presented and broadcast across different countries and Disney Channel feeds"
 },
 es:{
 subtitle:"LA CASA EXP DISNEY CHANNEL: EL ARCHIVO",
@@ -117,10 +126,10 @@ last:"Última emisión:",
 scheduled:"Última emisión programada:",
 usa:"Estados Unidos",
 first:"Primera transmisión:",
-run:"Fin de la emisión original en Disney Channel:",
-return:"Última emisión antes del regreso de 2026:",
 japan:"Japón",
-footer:"LA CASA EXP DISNEY CHANNEL: EL ARCHIVO"
+footer:"LA CASA EXP DISNEY CHANNEL: EL ARCHIVO",
+videos:"Videos",
+videosDescription:"Esta lista de reproducción reúne grabaciones de las transmisiones de Lizzie McGuire de todo el mundo, incluyendo emisiones televisivas, créditos finales e identificadores de canal. Documenta cómo se presentó y transmitió la serie en diferentes países y señales de Disney Channel."
 }
 };
 
@@ -139,14 +148,15 @@ document.getElementById("latam-scheduled-label").textContent=l.scheduled;
 
 document.getElementById("usa-title").textContent=l.usa;
 document.getElementById("usa-first-label").textContent=l.first;
-document.getElementById("usa-run-label").textContent=l.run;
-document.getElementById("usa-return-label").textContent=l.return;
 document.getElementById("usa-scheduled-label").textContent=l.scheduled;
+document.getElementById("usa-last-label").textContent=l.last;
 
 document.getElementById("japan-title").textContent=l.japan;
 document.getElementById("japan-first-label").textContent=l.first;
 document.getElementById("japan-last-label").textContent=l.last;
-document.getElementById("japan-scheduled-label").textContent=l.scheduled;
+
+document.getElementById("videos-title").textContent=l.videos;
+document.getElementById("videos-description").textContent=l.videosDescription;
 
 document.getElementById("footer").textContent=l.footer;
 
@@ -157,13 +167,11 @@ document.getElementById("latam-last-date").textContent="2008 (fecha exacta desco
 document.getElementById("latam-scheduled-date").textContent="2007 (fecha exacta desconocida)";
 
 document.getElementById("usa-first-date").textContent="12 de enero de 2001";
-document.getElementById("usa-run-date").textContent="4 de septiembre de 2006";
-document.getElementById("usa-return-date").textContent="1 de enero de 2017";
-document.getElementById("usa-scheduled-date").textContent="7 de junio de 2026";
+document.getElementById("usa-scheduled-date").textContent="28 de abril de 2016";
+document.getElementById("usa-last-date").textContent="7 de junio de 2026";
 
-document.getElementById("japan-first-date").textContent="Desconocida";
-document.getElementById("japan-last-date").textContent="Desconocida";
-document.getElementById("japan-scheduled-date").textContent="Desconocida";
+document.getElementById("japan-first-date").textContent="19 de noviembre de 2003";
+document.getElementById("japan-last-date").textContent="3 de octubre de 2008 (fecha conocida)";
 
 button.textContent="English";
 }else{
@@ -173,13 +181,11 @@ document.getElementById("latam-last-date").textContent="2008 (exact date unknown
 document.getElementById("latam-scheduled-date").textContent="2007 (exact date unknown)";
 
 document.getElementById("usa-first-date").textContent="January 12, 2001";
-document.getElementById("usa-run-date").textContent="September 4, 2006";
-document.getElementById("usa-return-date").textContent="January 1, 2017";
-document.getElementById("usa-scheduled-date").textContent="June 7, 2026";
+document.getElementById("usa-scheduled-date").textContent="April 28, 2016";
+document.getElementById("usa-last-date").textContent="June 7, 2026";
 
-document.getElementById("japan-first-date").textContent="Unknown";
-document.getElementById("japan-last-date").textContent="Unknown";
-document.getElementById("japan-scheduled-date").textContent="Unknown";
+document.getElementById("japan-first-date").textContent="November 19, 2003";
+document.getElementById("japan-last-date").textContent="October 3, 2008 (known)";
 
 button.textContent="Español";
 }
