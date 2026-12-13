@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -55,19 +56,12 @@ body { overflow-x: hidden; }
 
 .language-button:hover,
 .back-home:hover,
-.archive-button:hover,
-.show-button:hover,
 .close-button:hover,
 .back-button:hover {
     background: #496541;
 }
 
-.search-container {
-    width: min(650px, 100%);
-    margin: 17px auto 0;
-}
-
-.search-bar, .collection-search {
+.collection-search {
     width: 100%;
     padding: 12px 15px;
     background: #1b1b1b;
@@ -77,53 +71,11 @@ body { overflow-x: hidden; }
     color: white;
     font-size: 12px;
     outline: none;
+    margin: 0 0 18px;
 }
 
-.search-bar:focus, .collection-search:focus {
-    border-color: #a3bb89;
-}
-
-.search-bar::placeholder, .collection-search::placeholder {
-    color: #9ba591;
-}
-
-/* CABINET BACKGROUND */
-.cabinet-stage {
-    position: relative;
-    width: min(1600px, 100%);
-    aspect-ratio: 1280 / 270;
-    margin: 0 auto;
-    background-image: url("merchandise%20and%20archives.png");
-    background-size: 100% 100%;
-    background-repeat: no-repeat;
-}
-
-.shelf-hotspot {
-    position: absolute;
-    top: 2%;
-    height: 96%;
-    border: 2px solid transparent;
-    background: transparent;
-    cursor: pointer;
-    transition: background .2s, border .2s;
-}
-
-.shelf-hotspot:hover,
-.shelf-hotspot:focus-visible {
-    background: rgba(120,144,95,.13);
-    border: 2px solid rgba(180,205,145,.65);
-    outline: none;
-}
-
-.ads-hotspot {
-    left: 12%;
-    width: 22%;
-}
-
-.merch-hotspot {
-    left: 65%;
-    width: 22%;
-}
+.collection-search:focus { border-color: #a3bb89; }
+.collection-search::placeholder { color: #9ba591; }
 
 .main-footer {
     max-width: 1400px;
@@ -143,25 +95,11 @@ body { overflow-x: hidden; }
     font-weight: bold;
 }
 
-/* MODAL */
-.modal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 1000;
-    padding: 18px;
-    align-items: center;
-    justify-content: center;
-    background: rgba(0,0,0,.90);
-}
-
-.modal.active { display: flex; }
-
 .modal-window {
     position: relative;
-    width: min(1000px, 100%);
-    max-height: 90vh;
-    overflow-y: auto;
+    width: min(1200px, 100%);
+    max-height: none;
+    margin: 0 auto;
     padding: 25px;
     background: #151515;
     border: 1px solid #596e49;
@@ -187,7 +125,7 @@ body { overflow-x: hidden; }
     text-transform: uppercase;
 }
 
-.close-button, .back-button {
+.back-button {
     padding: 8px 11px;
     background: #30452c;
     border: 1px solid rgba(255,255,255,.2);
@@ -204,73 +142,6 @@ body { overflow-x: hidden; }
     line-height: 1.7;
 }
 
-.archive-buttons {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0,1fr));
-    gap: 12px;
-}
-
-.archive-button {
-    display: block;
-    padding: 22px 15px;
-    text-align: left;
-    background: #222;
-    border: 1px solid rgba(255,255,255,.12);
-    border-left: 4px solid #78905f;
-    color: #e8f0d9;
-    cursor: pointer;
-    font-size: 13px;
-    font-weight: bold;
-    text-decoration: none;
-    transition: background .2s;
-}
-
-.archive-button small {
-    display: block;
-    margin-top: 8px;
-    color: #a3bb89;
-    font-size: 10px;
-    font-weight: normal;
-    line-height: 1.5;
-}
-
-.category-section { margin-bottom: 25px; }
-
-.category-title {
-    margin: 0 0 12px;
-    padding-bottom: 7px;
-    color: #a3bb89;
-    font-size: 13px;
-    letter-spacing: 2px;
-    border-bottom: 1px solid #596e49;
-}
-
-.show-buttons {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0,1fr));
-    gap: 10px;
-}
-
-.show-button {
-    min-height: 48px;
-    padding: 12px 8px;
-    background: #222;
-    border: 1px solid rgba(255,255,255,.12);
-    border-left: 3px solid #78905f;
-    color: white;
-    font-size: 11px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: background .2s;
-}
-
-.show-button.hidden { display: none; }
-.show-button[href] { display: block; text-align: center; text-decoration: none; }
-.show-button.hidden[href] { display: none; }
-
-.collection-search { margin: 0 0 18px; }
-
-/* GALLERY */
 .gallery-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0,1fr));
@@ -346,366 +217,326 @@ body { overflow-x: hidden; }
     .page { padding: 18px 8px 25px; }
     .archive-header { padding: 42px 0 0; }
     .language-button { top: 0; right: 0; }
-    .cabinet-stage { width: 100%; }
     .modal-window { padding: 15px; }
-    .show-buttons { grid-template-columns: repeat(2, minmax(0,1fr)); }
     .gallery-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
 }
 
 @media (max-width: 380px) {
-    .archive-buttons, .gallery-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr; }
 }
 </style>
 </head>
+
 <body>
-<div class="page"><header class="archive-header"><button class="language-button" id="languageButton" onclick="toggleLanguage()">ESPAÑOL</button><h1 id="pageTitle">The Cheetah Girls</h1></header>
-<div class="modal-window" style="width:min(1200px,100%);max-height:none;margin:0 auto;"><div class="modal-header"><h2 id="collectionTitle">The Cheetah Girls</h2></div>
-<p class="modal-description" id="description">Explore the archived merchandise collection.</p><input type="search" class="collection-search" id="collectionSearch" placeholder="Search this collection..." oninput="filterCollection()"><div id="collectionGallery"></div>
-<div class="modal-footer"><button class="back-button" id="backButton" onclick="window.location.href='merchandise.html'">← BACK</button><span class="archive-count" id="itemCount">0 ARCHIVED ITEMS</span></div></div>
-<footer class="main-footer"><a class="back-home" id="homeButton" href="https://disneyrocklover.itch.io/disneychannelhomeexparchive">BACK TO THE LIVING ROOM</a></footer></div>
+<div class="page">
+
+<header class="archive-header">
+    <button class="language-button" id="languageButton" onclick="toggleLanguage()">ESPAÑOL</button>
+    <h1 id="pageTitle">The Cheetah Girls</h1>
+</header>
+
+<div class="modal-window">
+
+    <div class="modal-header">
+        <h2 id="collectionTitle">The Cheetah Girls</h2>
+    </div>
+
+    <p class="modal-description" id="description">
+        Explore the archived merchandise collection.
+    </p>
+
+    <input
+        type="search"
+        class="collection-search"
+        id="collectionSearch"
+        placeholder="Search this collection..."
+        oninput="filterCollection()"
+    >
+
+    <div id="collectionGallery"></div>
+
+    <div class="modal-footer">
+        <button class="back-button" id="backButton" onclick="window.location.href='merchandise.html'">← BACK</button>
+        <span class="archive-count" id="itemCount">15 ARCHIVED ITEMS</span>
+    </div>
+
+</div>
+
+<footer class="main-footer">
+    <a class="back-home" id="homeButton" href="https://disneyrocklover.itch.io/disneychannelhomeexparchive">
+        BACK TO THE LIVING ROOM
+    </a>
+</footer>
+
+</div>
+
 <script>
+const PAGE_NAME = {
+    en: "The Cheetah Girls",
+    es: "Las Cheetah Girls"
+};
+
 const translations = {
- "en": {
-  "title": "Disney Channel Merchandise Archive",
-  "search": "Search the merchandise archive...",
-  "home": "BACK TO THE LIVING ROOM",
-  "close": "CLOSE ✕",
-  "back": "BACK",
-  "adsTitle": "ADVERTISING ARCHIVE",
-  "adsDescription": "Explore the advertising and promotional materials preserved in the archive.",
-  "physical": "PHYSICAL ADS",
-  "physicalDescription": "Scanned printed advertisements, magazines, catalogs and promotional materials.",
-  "lost": "LOST MEDIA",
-  "lostDescription": "Explore the recovered and archived Disney Channel commercials and promotional recordings.",
-  "physicalTitle": "PHYSICAL ADVERTISEMENTS",
-  "merchTitle": "MERCHANDISE COLLECTIONS",
-  "merchDescription": "Explore the archived merchandise collection.",
-  "series": "TELEVISION SERIES",
-  "movies": "MOVIES",
-  "collectionSearch": "Search this collection...",
-  "emptyTitle": "COLLECTION UNDER CONSTRUCTION",
-  "emptyText": "No merchandise has been added to this collection yet.",
-  "emptyAds": "No scanned advertisements have been added yet.",
-  "noResults": "No matching items were found.",
-  "itemCount": "ARCHIVED ITEMS"
- },
- "es": {
-  "title": "Archivo de Merchandising de Disney Channel",
-  "search": "Buscar en el archivo de merchandising...",
-  "home": "VOLVER AL LIVING",
-  "close": "CERRAR ✕",
-  "back": "VOLVER",
-  "adsTitle": "ARCHIVO DE PUBLICIDAD",
-  "adsDescription": "Explora los materiales publicitarios y promocionales preservados en el archivo.",
-  "physical": "ANUNCIOS FÍSICOS",
-  "physicalDescription": "Anuncios impresos digitalizados, revistas, catálogos y materiales promocionales.",
-  "lost": "LOST MEDIA",
-  "lostDescription": "Explora los comerciales y las grabaciones promocionales recuperadas y archivadas de Disney Channel.",
-  "physicalTitle": "ANUNCIOS FÍSICOS",
-  "merchTitle": "COLECCIONES DE MERCHANDISING",
-  "merchDescription": "Explora la colección de merchandising archivada.",
-  "series": "SERIES DE TELEVISIÓN",
-  "movies": "PELÍCULAS",
-  "collectionSearch": "Buscar en esta colección...",
-  "emptyTitle": "COLECCIÓN EN CONSTRUCCIÓN",
-  "emptyText": "Todavía no se han agregado productos a esta colección.",
-  "emptyAds": "Todavía no se han agregado anuncios digitalizados.",
-  "noResults": "No se encontraron artículos.",
-  "itemCount": "ARTÍCULOS ARCHIVADOS"
- }
+    en: {
+        description: "Explore the archived merchandise collection.",
+        search: "Search this collection...",
+        home: "BACK TO THE LIVING ROOM",
+        back: "BACK",
+        itemCount: "ARCHIVED ITEMS",
+        noResults: "No matching items were found."
+    },
+    es: {
+        description: "Explora la colección de merchandising preservada en el archivo.",
+        search: "Buscar en esta colección...",
+        home: "VOLVER AL LIVING",
+        back: "VOLVER",
+        itemCount: "ARTÍCULOS ARCHIVADOS",
+        noResults: "No se encontraron artículos."
+    }
 };
 
 let english = true;
 
-function getT(){ return english ? translations.en : translations.es; }
-
-function toggleLanguage(){
- english = !english;
- const t=getT();
- document.documentElement.lang=english?'en':'es';
- document.getElementById('languageButton').textContent=english?'ESPAÑOL':'ENGLISH';
- document.getElementById('pageTitle').textContent=PAGE_NAME[english?'en':'es'];
- document.getElementById('collectionTitle').textContent=PAGE_NAME[english?'en':'es'];
- document.title=PAGE_NAME[english?'en':'es']+' Merchandise Archive';
-
- const desc=document.getElementById('description');
- if(desc) desc.textContent=t.merchDescription;
-
- document.getElementById('homeButton').textContent=t.home;
- document.getElementById('homeButton').href=english
-  ? 'https://disneyrocklover.itch.io/disneychannelhomeexparchive'
-  : 'https://disneyrocklover.itch.io/lacasaexpdisneychannelarchivo';
-
- const back=document.getElementById('backButton');
- if(back) back.textContent='← '+t.back;
-
- const search=document.getElementById('collectionSearch');
- if(search) search.placeholder=t.collectionSearch;
-
- const emptyTitle=document.getElementById('emptyTitle');
- if(emptyTitle) emptyTitle.textContent=t.emptyTitle;
-
- const emptyText=document.getElementById('emptyText');
- if(emptyText) emptyText.textContent=t.emptyText;
-
- const count=document.getElementById('itemCount');
- if(count) count.textContent=ITEMS.length+' '+t.itemCount;
-
- document.querySelectorAll('.gallery-card').forEach((card,i)=>{
-  const item=ITEMS[i];
-  const title=typeof item.title==='object'
-   ? item.title[english?'en':'es']
-   : item.title||'';
-
-  const desc=typeof item.description==='object'
-   ? item.description[english?'en':'es']
-   : item.description||'';
-
-  card.querySelector('.gallery-caption').textContent=title;
-
-  const d=card.querySelector('.gallery-description');
-  if(d) d.textContent=desc;
-
-  card.dataset.search=(title+' '+desc).toLowerCase();
-  card.querySelector('img').alt=title||'Archived item';
- });
-
- filterCollection();
+function getT() {
+    return english ? translations.en : translations.es;
 }
 
-function escapeHTML(value){
- return String(value).replace(/[&<>"']/g,char=>({
-  '&':'&amp;',
-  '<':'&lt;',
-  '>':'&gt;',
-  '"':'&quot;',
-  "'":'&#39;'
- }[char]));
-}
-
-function renderGallery(items){
- const t=getT();
-
- if(!items.length) return `<div class="gallery-empty"><strong id="emptyTitle">${t.emptyTitle}</strong><span id="emptyText">${t.emptyText}</span></div>`;
-
- return `<div class="gallery-grid" id="galleryGrid">${items.map(item=>{
-  const title=item.title
-   ? (typeof item.title==='object'?item.title.en:item.title)
-   : '';
-
-  const desc=item.description
-   ? (typeof item.description==='object'?item.description.en:item.description)
-   : '';
-
-  return `<div class="gallery-card" data-search="${escapeHTML((title+' '+desc).toLowerCase())}">
-   <img src="${escapeHTML(item.src)}" alt="${escapeHTML(title||'Archived item')}" loading="lazy" draggable="false" oncontextmenu="return false">
-   <div class="gallery-caption">${escapeHTML(title)}</div>
-   ${desc?`<div class="gallery-description">${escapeHTML(desc)}</div>`:''}
-  </div>`;
- }).join('')}</div>`;
-}
-
-function filterCollection(){
- const searchInput=document.getElementById('collectionSearch');
- if(!searchInput) return;
-
- const q=searchInput.value.toLowerCase().trim();
- const cards=[...document.querySelectorAll('.gallery-card')];
- let visible=0;
-
- cards.forEach(c=>{
-  const match=c.dataset.search.includes(q);
-  c.classList.toggle('hidden',!match);
-  if(match) visible++;
- });
-
- let no=document.getElementById('noResults');
-
- if(!no&&cards.length){
-  no=document.createElement('div');
-  no.id='noResults';
-  no.className='gallery-empty';
-  document.getElementById('galleryGrid').after(no);
- }
-
- if(no){
-  no.textContent=getT().noResults;
-  no.style.display=visible===0?'block':'none';
- }
-}
-
-const PAGE_NAME = {
- "en": "The Cheetah Girls",
- "es": "Las Cheetah Girls"
-};
+const IMAGE_PATH = "merch/Movies/Cheetah%20Girls/";
 
 const ITEMS = [
- {
-  src: "Movies/Cheetah%20Girls/2000s%20Nostalgic%20Cheetah%20Girls%20Glam%20Trunk%20Merch-Photoroom.png",
-  title: {
-   en: "Cheetah Girls 2 Girls Glam Trunk",
-   es: "Baúl Girls Glam de Cheetah Girls 2"
-  }
- },
- {
-  src: "Movies/Cheetah%20Girls/20260715_171411-Photoroom.png",
-  title: {
-   en: "Cheetah Girls 1 Stationery Set",
-   es: "Set de Papelería de Cheetah Girls"
-  },
-  description: {
-   en: "Includes 2 pencils, 1 pencil pouch, 1 sharpener and 1 eraser.",
-   es: "Incluye 2 lápices, 1 estuche, 1 sacapuntas y 1 goma de borrar."
-  }
- },
- {
-  src: "Movies/Cheetah%20Girls/Screenshot_20221012-165326_eBay-Photoroom.png",
-  title: {
-   en: "Cheetah Girls 2 Stationery Set",
-   es: "Set de Papelería de Cheetah Girls 2"
-  }
- },
- {
-  src: "Movies/Cheetah%20Girls/321b062475a0adb0cd72680bd66e8423.jpg",
-  title: {
-   en: "Cheetah Girls 2 Cheetah-licious Fashion Kit (14 Pieces)",
-   es: "Kit de Moda Cheetah-licious de Cheetah Girls 2 (14 piezas)"
-  }
- },
- {
-  src: "Movies/Cheetah%20Girls/4adae0ac93996a5a89ad8c13557c8342-Photoroom.png",
-  title: {
-   en: "Cheetah Girls 2 Black and Purple Bag",
-   es: "Bolso Negro y Morado de Cheetah Girls 2"
-  }
- },
- {
-  src: "Movies/Cheetah%20Girls/Screenshot_20220918-230337_eBay-Photoroom.png",
-  title: {
-   en: "Cheetah Girls 2 Valentine's Cards and Tattoos (32 Pieces)",
-   es: "Tarjetas de San Valentín y Tatuajes de Cheetah Girls 2 (32 piezas)"
-  }
- },
- {
-  src: "Movies/Cheetah%20Girls/Screenshot_20260714_180830_Chrome-Photoroom.png",
-  title: {
-   en: "Cheetah Girls 2 Full Sheet Set",
-   es: "Juego de Sábanas Completo de Cheetah Girls 2"
-  }
- },
- {
-  src: "Movies/Cheetah%20Girls/Screenshot_20260714_181613_Chrome-Photoroom.png",
-  title: {
-   en: "Cheetah Girls 2 Toothbrush Tooth Toons",
-   es: "Cepillo de Dientes Tooth Toons de Cheetah Girls 2"
-  },
-  description: {
-   en: "Plays 2 minutes of “The Party's Just Begun.”",
-   es: "Reproduce 2 minutos de “The Party's Just Begun”."
-  }
- },
- {
-  src: "Movies/Cheetah%20Girls/Screenshot_20260714_182224_Chrome-Photoroom.png",
-  title: {
-   en: "Cheetah Girls 2 Toy Guitar",
-   es: "Guitarra de Juguete de Cheetah Girls 2"
-  }
- },
- {
-  src: "Movies/Cheetah%20Girls/Screenshot_20260714_182425_Chrome-Photoroom.png",
-  title: {
-   en: "Cheetah Girls 2 Electronic Toy Game",
-   es: "Juego Electrónico de Cheetah Girls 2"
-  }
- },
- {
-  src: "Movies/Cheetah%20Girls/Screenshot_20260714_182828_Chrome-Photoroom.png",
-  title: {
-   en: "Cheetah Girls Passport To Game Plug In Game",
-   es: "Videojuego Plug-In Passport To de Cheetah Girls"
-  }
- },
- {
-  src: "Movies/Cheetah%20Girls/f611d736a774ef8540ca29d9c97ab09b.jpg",
-  title: {
-   en: "Cheetah Girls 2 Window Panels",
-   es: "Cortinas de Ventana de Cheetah Girls 2"
-  }
- },
- {
-  src: "Movies/Cheetah%20Girls/da912ff2-b2e7-42d6-bc0a-5732940e2eec-Photoroom.png",
-  title: {
-   en: "Cheetah Girls 1 Lip Gloss",
-   es: "Brillo Labial de Cheetah Girls"
-  }
- },
- {
-  src: "Movies/Cheetah%20Girls/images%20(22)-Photoroom.png",
-  title: {
-   en: "Cheetah Girls 2 Cheetah-licious Card Game",
-   es: "Juego de Cartas Cheetah-licious de Cheetah Girls 2"
-  }
- },
- {
-  src: "Movies/Cheetah%20Girls/images%20(29)-Photoroom.png",
-  title: {
-   en: "Cheetah Girls 2 Rocking Tour Bus",
-   es: "Autobús Musical de Gira de Cheetah Girls 2"
-  }
- }
+    {
+        src: IMAGE_PATH + "2000s%20Nostalgic%20Cheetah%20Girls%20Glam%20Trunk%20Merch-Photoroom.png",
+        title: {
+            en: "Cheetah Girls 2 Girls Glam Trunk",
+            es: "Baúl Glam de The Cheetah Girls 2"
+        }
+    },
+    {
+        src: IMAGE_PATH + "20260715_171411-Photoroom.png",
+        title: {
+            en: "Cheetah Girls 1 Stationery Set",
+            es: "Set de Papelería de The Cheetah Girls 1"
+        },
+        description: {
+            en: "Includes 2 pencils, 1 pencil pouch, 1 sharpener and 1 eraser.",
+            es: "Incluye 2 lápices, 1 estuche, 1 sacapuntas y 1 goma de borrar."
+        }
+    },
+    {
+        src: IMAGE_PATH + "Screenshot_20221012-165326_eBay-Photoroom.png",
+        title: {
+            en: "Cheetah Girls 2 Stationery Set",
+            es: "Set de Papelería de The Cheetah Girls 2"
+        }
+    },
+    {
+        src: IMAGE_PATH + "321b062475a0adb0cd72680bd66e8423.jpg",
+        title: {
+            en: "Cheetah Girls 2 Cheetah-licious Fashion Kit",
+            es: "Kit de Moda Cheetah-licious de The Cheetah Girls 2"
+        },
+        description: {
+            en: "14-piece fashion kit.",
+            es: "Kit de moda de 14 piezas."
+        }
+    },
+    {
+        src: IMAGE_PATH + "4adae0ac93996a5a89ad8c13557c8342-Photoroom.png",
+        title: {
+            en: "Cheetah Girls 2 Black and Purple Bag",
+            es: "Bolso Negro y Morado de The Cheetah Girls 2"
+        }
+    },
+    {
+        src: IMAGE_PATH + "Screenshot_20220918-230337_eBay-Photoroom.png",
+        title: {
+            en: "Cheetah Girls 2 Valentine's Cards and Tattoos",
+            es: "Tarjetas de San Valentín y Tatuajes de The Cheetah Girls 2"
+        },
+        description: {
+            en: "32 Valentine's cards and tattoos.",
+            es: "32 tarjetas de San Valentín y tatuajes."
+        }
+    },
+    {
+        src: IMAGE_PATH + "Screenshot_20260714_180830_Chrome-Photoroom.png",
+        title: {
+            en: "Cheetah Girls 2 Full Sheet Set",
+            es: "Juego de Sábanas de The Cheetah Girls 2"
+        }
+    },
+    {
+        src: IMAGE_PATH + "Screenshot_20260714_181613_Chrome-Photoroom.png",
+        title: {
+            en: "Cheetah Girls 2 Toothbrush Tooth Toons",
+            es: "Cepillo de Dientes Tooth Toons de The Cheetah Girls 2"
+        },
+        description: {
+            en: "Plays 2 minutes of The Party's Just Begun.",
+            es: "Reproduce 2 minutos de The Party's Just Begun."
+        }
+    },
+    {
+        src: IMAGE_PATH + "Screenshot_20260714_182224_Chrome-Photoroom.png",
+        title: {
+            en: "Cheetah Girls 2 Toy Guitar",
+            es: "Guitarra de Juguete de The Cheetah Girls 2"
+        }
+    },
+    {
+        src: IMAGE_PATH + "Screenshot_20260714_182425_Chrome-Photoroom.png",
+        title: {
+            en: "Cheetah Girls 2 Electronic Toy Game",
+            es: "Juego Electrónico de The Cheetah Girls 2"
+        }
+    },
+    {
+        src: IMAGE_PATH + "Screenshot_20260714_182828_Chrome-Photoroom.png",
+        title: {
+            en: "Cheetah Girls Passport To Game Plug In Game",
+            es: "Videojuego Plug In Passport To de The Cheetah Girls"
+        }
+    },
+    {
+        src: IMAGE_PATH + "f611d736a774ef8540ca29d9c97ab09b.jpg",
+        title: {
+            en: "Cheetah Girls 2 Window Panels",
+            es: "Cortinas de The Cheetah Girls 2"
+        }
+    },
+    {
+        src: IMAGE_PATH + "da912ff2-b2e7-42d6-bc0a-5732940e2eec-Photoroom.png",
+        title: {
+            en: "Cheetah Girls 1 Lip Gloss",
+            es: "Brillo Labial de The Cheetah Girls 1"
+        }
+    },
+    {
+        src: IMAGE_PATH + "images%20(22)-Photoroom.png",
+        title: {
+            en: "Cheetah Girls 2 Cheetah-licious Card Game",
+            es: "Juego de Cartas Cheetah-licious de The Cheetah Girls 2"
+        }
+    },
+    {
+        src: IMAGE_PATH + "images%20(29)-Photoroom.png",
+        title: {
+            en: "Cheetah Girls 2 Rocking Tour Bus",
+            es: "Autobús de Gira Rocking de The Cheetah Girls 2"
+        }
+    }
 ];
 
-document.getElementById("collectionGallery").innerHTML=renderGallery(ITEMS);
-document.getElementById("itemCount").textContent=ITEMS.length+" "+getT().itemCount;
-document.getElementById("homeButton").href="https://disneyrocklover.itch.io/disneychannelhomeexparchive";
-</script>
-</body>
-</html>ries": "SERIES DE TELEVISIÓN", "movies": "PELÍCULAS", "collectionSearch": "Buscar en esta colección...", "emptyTitle": "COLECCIÓN EN CONSTRUCCIÓN", "emptyText": "Todavía no se han agregado productos a esta colección.", "emptyAds": "Todavía no se han agregado anuncios digitalizados.", "noResults": "No se encontraron artículos.", "itemCount": "ARTÍCULOS ARCHIVADOS"}};
-let english = true;
-function getT(){ return english ? translations.en : translations.es; }
-function toggleLanguage(){
- english = !english;
- const t=getT(); document.documentElement.lang=english?'en':'es';
- document.getElementById('languageButton').textContent=english?'ESPAÑOL':'ENGLISH';
- document.getElementById('pageTitle').textContent=PAGE_NAME[english?'en':'es'];
- document.getElementById('collectionTitle').textContent=PAGE_NAME[english?'en':'es'];
- document.title=PAGE_NAME[english?'en':'es']+' Merchandise Archive';
- const desc=document.getElementById('description'); if(desc) desc.textContent=t.merchDescription;
- document.getElementById('homeButton').textContent=t.home;
- document.getElementById('homeButton').href=english?'https://disneyrocklover.itch.io/disneychannelhomeexparchive':'https://disneyrocklover.itch.io/lacasaexpdisneychannelarchivo';
- const back=document.getElementById('backButton'); if(back) back.textContent='← '+t.back;
- const search=document.getElementById('collectionSearch'); if(search) search.placeholder=t.collectionSearch;
- const emptyTitle=document.getElementById('emptyTitle'); if(emptyTitle) emptyTitle.textContent=t.emptyTitle;
- const emptyText=document.getElementById('emptyText'); if(emptyText) emptyText.textContent=t.emptyText;
- const count=document.getElementById('itemCount'); if(count) count.textContent=ITEMS.length+' '+t.itemCount;
- document.querySelectorAll('.gallery-card').forEach((card,i)=>{
-  const item=ITEMS[i]; const title=typeof item.title==='object'?item.title[english?'en':'es']:item.title||'';
-  const desc=typeof item.description==='object'?item.description[english?'en':'es']:item.description||'';
-  card.querySelector('.gallery-caption').textContent=title;
-  const d=card.querySelector('.gallery-description'); if(d) d.textContent=desc;
-  card.dataset.search=(title+' '+desc).toLowerCase();
-  card.querySelector('img').alt=title||'Archived item';
- });
- filterCollection();
-}
-function escapeHTML(value){return String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));}
-function renderGallery(items){
- const t=getT();
- if(!items.length) return `<div class="gallery-empty"><strong id="emptyTitle">${t.emptyTitle}</strong><span id="emptyText">${t.emptyText}</span></div>`;
- return `<div class="gallery-grid" id="galleryGrid">${items.map(item=>{const title=item.title?(typeof item.title==='object'?item.title.en:item.title):'';const desc=item.description?(typeof item.description==='object'?item.description.en:item.description):'';return `<div class="gallery-card" data-search="${escapeHTML((title+' '+desc).toLowerCase())}"><img src="${escapeHTML(item.src)}" alt="${escapeHTML(title||'Archived item')}" loading="lazy" draggable="false" oncontextmenu="return false"><div class="gallery-caption">${escapeHTML(title)}</div>${desc?`<div class="gallery-description">${escapeHTML(desc)}</div>`:''}</div>`;}).join('')}</div>`;
-}
-function filterCollection(){
- const searchInput=document.getElementById('collectionSearch'); if(!searchInput) return;
- const q=searchInput.value.toLowerCase().trim(); const cards=[...document.querySelectorAll('.gallery-card')]; let visible=0;
- cards.forEach(c=>{const match=c.dataset.search.includes(q);c.classList.toggle('hidden',!match);if(match)visible++;});
- let no=document.getElementById('noResults'); if(!no&&cards.length){no=document.createElement('div');no.id='noResults';no.className='gallery-empty';document.getElementById('galleryGrid').after(no);} if(no){no.textContent=getT().noResults;no.style.display=visible===0?'block':'none';}
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    }[char]));
 }
 
-const PAGE_NAME = {"en": "The Cheetah Girls", "es": "Las Cheetah Girls"};
-const ITEMS = [];
-document.getElementById("collectionGallery").innerHTML=renderGallery(ITEMS);
-document.getElementById("itemCount").textContent=ITEMS.length+" "+getT().itemCount;
-document.getElementById("homeButton").href="https://disneyrocklover.itch.io/disneychannelhomeexparchive";
+function renderGallery(items) {
+    const language = english ? "en" : "es";
+
+    if (!items.length) {
+        return '<div class="gallery-empty">No merchandise has been added yet.</div>';
+    }
+
+    return `
+        <div class="gallery-grid" id="galleryGrid">
+            ${items.map(item => {
+                const title = item.title[language] || item.title.en;
+                const description = item.description
+                    ? (item.description[language] || item.description.en)
+                    : "";
+
+                return `
+                    <div class="gallery-card"
+                         data-search="${escapeHTML((title + " " + description).toLowerCase())}">
+                        <img
+                            src="${escapeHTML(item.src)}"
+                            alt="${escapeHTML(title)}"
+                            loading="lazy"
+                            draggable="false"
+                            oncontextmenu="return false"
+                        >
+                        <div class="gallery-caption">${escapeHTML(title)}</div>
+                        ${description
+                            ? `<div class="gallery-description">${escapeHTML(description)}</div>`
+                            : ""}
+                    </div>
+                `;
+            }).join("")}
+        </div>
+    `;
+}
+
+function filterCollection() {
+    const searchInput = document.getElementById("collectionSearch");
+    const query = searchInput.value.toLowerCase().trim();
+    const cards = [...document.querySelectorAll(".gallery-card")];
+
+    let visible = 0;
+
+    cards.forEach(card => {
+        const match = card.dataset.search.includes(query);
+        card.classList.toggle("hidden", !match);
+        if (match) visible++;
+    });
+
+    let noResults = document.getElementById("noResults");
+
+    if (!noResults && cards.length) {
+        noResults = document.createElement("div");
+        noResults.id = "noResults";
+        noResults.className = "gallery-empty";
+        document.getElementById("galleryGrid").after(noResults);
+    }
+
+    if (noResults) {
+        noResults.textContent = getT().noResults;
+        noResults.style.display = visible === 0 ? "block" : "none";
+    }
+}
+
+function toggleLanguage() {
+    english = !english;
+
+    const language = english ? "en" : "es";
+    const t = getT();
+
+    document.documentElement.lang = language;
+
+    document.getElementById("languageButton").textContent =
+        english ? "ESPAÑOL" : "ENGLISH";
+
+    document.getElementById("pageTitle").textContent = PAGE_NAME[language];
+    document.getElementById("collectionTitle").textContent = PAGE_NAME[language];
+
+    document.title = PAGE_NAME[language] + " Merchandise Archive";
+
+    document.getElementById("description").textContent = t.description;
+    document.getElementById("homeButton").textContent = t.home;
+    document.getElementById("homeButton").href = english
+        ? "https://disneyrocklover.itch.io/disneychannelhomeexparchive"
+        : "https://disneyrocklover.itch.io/lacasaexpdisneychannelarchivo";
+
+    document.getElementById("backButton").textContent = "← " + t.back;
+    document.getElementById("collectionSearch").placeholder = t.search;
+
+    document.getElementById("collectionGallery").innerHTML = renderGallery(ITEMS);
+    document.getElementById("itemCount").textContent =
+        ITEMS.length + " " + t.itemCount;
+
+    filterCollection();
+}
+
+document.getElementById("collectionGallery").innerHTML = renderGallery(ITEMS);
+document.getElementById("itemCount").textContent =
+    ITEMS.length + " " + getT().itemCount;
 </script>
+
 </body>
 </html>
