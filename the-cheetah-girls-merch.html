@@ -364,7 +364,303 @@ body { overflow-x: hidden; }
 <div class="modal-footer"><button class="back-button" id="backButton" onclick="window.location.href='merchandise.html'">← BACK</button><span class="archive-count" id="itemCount">0 ARCHIVED ITEMS</span></div></div>
 <footer class="main-footer"><a class="back-home" id="homeButton" href="https://disneyrocklover.itch.io/disneychannelhomeexparchive">BACK TO THE LIVING ROOM</a></footer></div>
 <script>
-const translations = {"en": {"title": "Disney Channel Merchandise Archive", "search": "Search the merchandise archive...", "home": "BACK TO THE LIVING ROOM", "close": "CLOSE ✕", "back": "BACK", "adsTitle": "ADVERTISING ARCHIVE", "adsDescription": "Explore the advertising and promotional materials preserved in the archive.", "physical": "PHYSICAL ADS", "physicalDescription": "Scanned printed advertisements, magazines, catalogs and promotional materials.", "lost": "LOST MEDIA", "lostDescription": "Explore the recovered and archived Disney Channel commercials and promotional recordings.", "physicalTitle": "PHYSICAL ADVERTISEMENTS", "merchTitle": "MERCHANDISE COLLECTIONS", "merchDescription": "Explore the archived merchandise collections.", "series": "TELEVISION SERIES", "movies": "MOVIES", "collectionSearch": "Search this collection...", "emptyTitle": "COLLECTION UNDER CONSTRUCTION", "emptyText": "No merchandise has been added to this collection yet.", "emptyAds": "No scanned advertisements have been added yet.", "noResults": "No matching items were found.", "itemCount": "ARCHIVED ITEMS"}, "es": {"title": "Archivo de Merchandising de Disney Channel", "search": "Buscar en el archivo de merchandising...", "home": "VOLVER AL LIVING", "close": "CERRAR ✕", "back": "VOLVER", "adsTitle": "ARCHIVO DE PUBLICIDAD", "adsDescription": "Explora los materiales publicitarios y promocionales preservados en el archivo.", "physical": "ANUNCIOS FÍSICOS", "physicalDescription": "Anuncios impresos digitalizados, revistas, catálogos y materiales promocionales.", "lost": "LOST MEDIA", "lostDescription": "Explora los comerciales y las grabaciones promocionales recuperadas y archivadas de Disney Channel.", "physicalTitle": "ANUNCIOS FÍSICOS", "merchTitle": "COLECCIONES DE MERCHANDISING", "merchDescription": "Explora las colecciones de productos archivados.", "series": "SERIES DE TELEVISIÓN", "movies": "PELÍCULAS", "collectionSearch": "Buscar en esta colección...", "emptyTitle": "COLECCIÓN EN CONSTRUCCIÓN", "emptyText": "Todavía no se han agregado productos a esta colección.", "emptyAds": "Todavía no se han agregado anuncios digitalizados.", "noResults": "No se encontraron artículos.", "itemCount": "ARTÍCULOS ARCHIVADOS"}};
+const translations = {
+ "en": {
+  "title": "Disney Channel Merchandise Archive",
+  "search": "Search the merchandise archive...",
+  "home": "BACK TO THE LIVING ROOM",
+  "close": "CLOSE ✕",
+  "back": "BACK",
+  "adsTitle": "ADVERTISING ARCHIVE",
+  "adsDescription": "Explore the advertising and promotional materials preserved in the archive.",
+  "physical": "PHYSICAL ADS",
+  "physicalDescription": "Scanned printed advertisements, magazines, catalogs and promotional materials.",
+  "lost": "LOST MEDIA",
+  "lostDescription": "Explore the recovered and archived Disney Channel commercials and promotional recordings.",
+  "physicalTitle": "PHYSICAL ADVERTISEMENTS",
+  "merchTitle": "MERCHANDISE COLLECTIONS",
+  "merchDescription": "Explore the archived merchandise collection.",
+  "series": "TELEVISION SERIES",
+  "movies": "MOVIES",
+  "collectionSearch": "Search this collection...",
+  "emptyTitle": "COLLECTION UNDER CONSTRUCTION",
+  "emptyText": "No merchandise has been added to this collection yet.",
+  "emptyAds": "No scanned advertisements have been added yet.",
+  "noResults": "No matching items were found.",
+  "itemCount": "ARCHIVED ITEMS"
+ },
+ "es": {
+  "title": "Archivo de Merchandising de Disney Channel",
+  "search": "Buscar en el archivo de merchandising...",
+  "home": "VOLVER AL LIVING",
+  "close": "CERRAR ✕",
+  "back": "VOLVER",
+  "adsTitle": "ARCHIVO DE PUBLICIDAD",
+  "adsDescription": "Explora los materiales publicitarios y promocionales preservados en el archivo.",
+  "physical": "ANUNCIOS FÍSICOS",
+  "physicalDescription": "Anuncios impresos digitalizados, revistas, catálogos y materiales promocionales.",
+  "lost": "LOST MEDIA",
+  "lostDescription": "Explora los comerciales y las grabaciones promocionales recuperadas y archivadas de Disney Channel.",
+  "physicalTitle": "ANUNCIOS FÍSICOS",
+  "merchTitle": "COLECCIONES DE MERCHANDISING",
+  "merchDescription": "Explora la colección de merchandising archivada.",
+  "series": "SERIES DE TELEVISIÓN",
+  "movies": "PELÍCULAS",
+  "collectionSearch": "Buscar en esta colección...",
+  "emptyTitle": "COLECCIÓN EN CONSTRUCCIÓN",
+  "emptyText": "Todavía no se han agregado productos a esta colección.",
+  "emptyAds": "Todavía no se han agregado anuncios digitalizados.",
+  "noResults": "No se encontraron artículos.",
+  "itemCount": "ARTÍCULOS ARCHIVADOS"
+ }
+};
+
+let english = true;
+
+function getT(){ return english ? translations.en : translations.es; }
+
+function toggleLanguage(){
+ english = !english;
+ const t=getT();
+ document.documentElement.lang=english?'en':'es';
+ document.getElementById('languageButton').textContent=english?'ESPAÑOL':'ENGLISH';
+ document.getElementById('pageTitle').textContent=PAGE_NAME[english?'en':'es'];
+ document.getElementById('collectionTitle').textContent=PAGE_NAME[english?'en':'es'];
+ document.title=PAGE_NAME[english?'en':'es']+' Merchandise Archive';
+
+ const desc=document.getElementById('description');
+ if(desc) desc.textContent=t.merchDescription;
+
+ document.getElementById('homeButton').textContent=t.home;
+ document.getElementById('homeButton').href=english
+  ? 'https://disneyrocklover.itch.io/disneychannelhomeexparchive'
+  : 'https://disneyrocklover.itch.io/lacasaexpdisneychannelarchivo';
+
+ const back=document.getElementById('backButton');
+ if(back) back.textContent='← '+t.back;
+
+ const search=document.getElementById('collectionSearch');
+ if(search) search.placeholder=t.collectionSearch;
+
+ const emptyTitle=document.getElementById('emptyTitle');
+ if(emptyTitle) emptyTitle.textContent=t.emptyTitle;
+
+ const emptyText=document.getElementById('emptyText');
+ if(emptyText) emptyText.textContent=t.emptyText;
+
+ const count=document.getElementById('itemCount');
+ if(count) count.textContent=ITEMS.length+' '+t.itemCount;
+
+ document.querySelectorAll('.gallery-card').forEach((card,i)=>{
+  const item=ITEMS[i];
+  const title=typeof item.title==='object'
+   ? item.title[english?'en':'es']
+   : item.title||'';
+
+  const desc=typeof item.description==='object'
+   ? item.description[english?'en':'es']
+   : item.description||'';
+
+  card.querySelector('.gallery-caption').textContent=title;
+
+  const d=card.querySelector('.gallery-description');
+  if(d) d.textContent=desc;
+
+  card.dataset.search=(title+' '+desc).toLowerCase();
+  card.querySelector('img').alt=title||'Archived item';
+ });
+
+ filterCollection();
+}
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,char=>({
+  '&':'&amp;',
+  '<':'&lt;',
+  '>':'&gt;',
+  '"':'&quot;',
+  "'":'&#39;'
+ }[char]));
+}
+
+function renderGallery(items){
+ const t=getT();
+
+ if(!items.length) return `<div class="gallery-empty"><strong id="emptyTitle">${t.emptyTitle}</strong><span id="emptyText">${t.emptyText}</span></div>`;
+
+ return `<div class="gallery-grid" id="galleryGrid">${items.map(item=>{
+  const title=item.title
+   ? (typeof item.title==='object'?item.title.en:item.title)
+   : '';
+
+  const desc=item.description
+   ? (typeof item.description==='object'?item.description.en:item.description)
+   : '';
+
+  return `<div class="gallery-card" data-search="${escapeHTML((title+' '+desc).toLowerCase())}">
+   <img src="${escapeHTML(item.src)}" alt="${escapeHTML(title||'Archived item')}" loading="lazy" draggable="false" oncontextmenu="return false">
+   <div class="gallery-caption">${escapeHTML(title)}</div>
+   ${desc?`<div class="gallery-description">${escapeHTML(desc)}</div>`:''}
+  </div>`;
+ }).join('')}</div>`;
+}
+
+function filterCollection(){
+ const searchInput=document.getElementById('collectionSearch');
+ if(!searchInput) return;
+
+ const q=searchInput.value.toLowerCase().trim();
+ const cards=[...document.querySelectorAll('.gallery-card')];
+ let visible=0;
+
+ cards.forEach(c=>{
+  const match=c.dataset.search.includes(q);
+  c.classList.toggle('hidden',!match);
+  if(match) visible++;
+ });
+
+ let no=document.getElementById('noResults');
+
+ if(!no&&cards.length){
+  no=document.createElement('div');
+  no.id='noResults';
+  no.className='gallery-empty';
+  document.getElementById('galleryGrid').after(no);
+ }
+
+ if(no){
+  no.textContent=getT().noResults;
+  no.style.display=visible===0?'block':'none';
+ }
+}
+
+const PAGE_NAME = {
+ "en": "The Cheetah Girls",
+ "es": "Las Cheetah Girls"
+};
+
+const ITEMS = [
+ {
+  src: "Movies/Cheetah%20Girls/2000s%20Nostalgic%20Cheetah%20Girls%20Glam%20Trunk%20Merch-Photoroom.png",
+  title: {
+   en: "Cheetah Girls 2 Girls Glam Trunk",
+   es: "Baúl Girls Glam de Cheetah Girls 2"
+  }
+ },
+ {
+  src: "Movies/Cheetah%20Girls/20260715_171411-Photoroom.png",
+  title: {
+   en: "Cheetah Girls 1 Stationery Set",
+   es: "Set de Papelería de Cheetah Girls"
+  },
+  description: {
+   en: "Includes 2 pencils, 1 pencil pouch, 1 sharpener and 1 eraser.",
+   es: "Incluye 2 lápices, 1 estuche, 1 sacapuntas y 1 goma de borrar."
+  }
+ },
+ {
+  src: "Movies/Cheetah%20Girls/Screenshot_20221012-165326_eBay-Photoroom.png",
+  title: {
+   en: "Cheetah Girls 2 Stationery Set",
+   es: "Set de Papelería de Cheetah Girls 2"
+  }
+ },
+ {
+  src: "Movies/Cheetah%20Girls/321b062475a0adb0cd72680bd66e8423.jpg",
+  title: {
+   en: "Cheetah Girls 2 Cheetah-licious Fashion Kit (14 Pieces)",
+   es: "Kit de Moda Cheetah-licious de Cheetah Girls 2 (14 piezas)"
+  }
+ },
+ {
+  src: "Movies/Cheetah%20Girls/4adae0ac93996a5a89ad8c13557c8342-Photoroom.png",
+  title: {
+   en: "Cheetah Girls 2 Black and Purple Bag",
+   es: "Bolso Negro y Morado de Cheetah Girls 2"
+  }
+ },
+ {
+  src: "Movies/Cheetah%20Girls/Screenshot_20220918-230337_eBay-Photoroom.png",
+  title: {
+   en: "Cheetah Girls 2 Valentine's Cards and Tattoos (32 Pieces)",
+   es: "Tarjetas de San Valentín y Tatuajes de Cheetah Girls 2 (32 piezas)"
+  }
+ },
+ {
+  src: "Movies/Cheetah%20Girls/Screenshot_20260714_180830_Chrome-Photoroom.png",
+  title: {
+   en: "Cheetah Girls 2 Full Sheet Set",
+   es: "Juego de Sábanas Completo de Cheetah Girls 2"
+  }
+ },
+ {
+  src: "Movies/Cheetah%20Girls/Screenshot_20260714_181613_Chrome-Photoroom.png",
+  title: {
+   en: "Cheetah Girls 2 Toothbrush Tooth Toons",
+   es: "Cepillo de Dientes Tooth Toons de Cheetah Girls 2"
+  },
+  description: {
+   en: "Plays 2 minutes of “The Party's Just Begun.”",
+   es: "Reproduce 2 minutos de “The Party's Just Begun”."
+  }
+ },
+ {
+  src: "Movies/Cheetah%20Girls/Screenshot_20260714_182224_Chrome-Photoroom.png",
+  title: {
+   en: "Cheetah Girls 2 Toy Guitar",
+   es: "Guitarra de Juguete de Cheetah Girls 2"
+  }
+ },
+ {
+  src: "Movies/Cheetah%20Girls/Screenshot_20260714_182425_Chrome-Photoroom.png",
+  title: {
+   en: "Cheetah Girls 2 Electronic Toy Game",
+   es: "Juego Electrónico de Cheetah Girls 2"
+  }
+ },
+ {
+  src: "Movies/Cheetah%20Girls/Screenshot_20260714_182828_Chrome-Photoroom.png",
+  title: {
+   en: "Cheetah Girls Passport To Game Plug In Game",
+   es: "Videojuego Plug-In Passport To de Cheetah Girls"
+  }
+ },
+ {
+  src: "Movies/Cheetah%20Girls/f611d736a774ef8540ca29d9c97ab09b.jpg",
+  title: {
+   en: "Cheetah Girls 2 Window Panels",
+   es: "Cortinas de Ventana de Cheetah Girls 2"
+  }
+ },
+ {
+  src: "Movies/Cheetah%20Girls/da912ff2-b2e7-42d6-bc0a-5732940e2eec-Photoroom.png",
+  title: {
+   en: "Cheetah Girls 1 Lip Gloss",
+   es: "Brillo Labial de Cheetah Girls"
+  }
+ },
+ {
+  src: "Movies/Cheetah%20Girls/images%20(22)-Photoroom.png",
+  title: {
+   en: "Cheetah Girls 2 Cheetah-licious Card Game",
+   es: "Juego de Cartas Cheetah-licious de Cheetah Girls 2"
+  }
+ },
+ {
+  src: "Movies/Cheetah%20Girls/images%20(29)-Photoroom.png",
+  title: {
+   en: "Cheetah Girls 2 Rocking Tour Bus",
+   es: "Autobús Musical de Gira de Cheetah Girls 2"
+  }
+ }
+];
+
+document.getElementById("collectionGallery").innerHTML=renderGallery(ITEMS);
+document.getElementById("itemCount").textContent=ITEMS.length+" "+getT().itemCount;
+document.getElementById("homeButton").href="https://disneyrocklover.itch.io/disneychannelhomeexparchive";
+</script>
+</body>
+</html>ries": "SERIES DE TELEVISIÓN", "movies": "PELÍCULAS", "collectionSearch": "Buscar en esta colección...", "emptyTitle": "COLECCIÓN EN CONSTRUCCIÓN", "emptyText": "Todavía no se han agregado productos a esta colección.", "emptyAds": "Todavía no se han agregado anuncios digitalizados.", "noResults": "No se encontraron artículos.", "itemCount": "ARTÍCULOS ARCHIVADOS"}};
 let english = true;
 function getT(){ return english ? translations.en : translations.es; }
 function toggleLanguage(){
