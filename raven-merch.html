@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,7 +7,6 @@
 <title>That's So Raven Merchandise Archive</title>
 <style>
 * { box-sizing: border-box; }
-
 html, body {
     margin: 0;
     padding: 0;
@@ -15,15 +15,12 @@ html, body {
     font-family: Arial, Helvetica, sans-serif;
     color: white;
 }
-
 body { overflow-x: hidden; }
-
 .page {
     width: 100%;
     min-height: 100vh;
     padding: 25px 12px 35px;
 }
-
 .archive-header {
     width: min(1450px, 100%);
     margin: 0 auto 22px;
@@ -31,7 +28,6 @@ body { overflow-x: hidden; }
     text-align: center;
     padding: 0 100px;
 }
-
 .archive-header h1 {
     margin: 0;
     color: #e8f0d9;
@@ -39,7 +35,6 @@ body { overflow-x: hidden; }
     letter-spacing: 2px;
     text-transform: uppercase;
 }
-
 .language-button {
     position: absolute;
     top: 0;
@@ -52,7 +47,6 @@ body { overflow-x: hidden; }
     font-size: 10px;
     cursor: pointer;
 }
-
 .language-button:hover,
 .back-home:hover,
 .archive-button:hover,
@@ -61,12 +55,10 @@ body { overflow-x: hidden; }
 .back-button:hover {
     background: #496541;
 }
-
 .search-container {
     width: min(650px, 100%);
     margin: 17px auto 0;
 }
-
 .search-bar, .collection-search {
     width: 100%;
     padding: 12px 15px;
@@ -78,15 +70,12 @@ body { overflow-x: hidden; }
     font-size: 12px;
     outline: none;
 }
-
 .search-bar:focus, .collection-search:focus {
     border-color: #a3bb89;
 }
-
 .search-bar::placeholder, .collection-search::placeholder {
     color: #9ba591;
 }
-
 /* CABINET BACKGROUND */
 .cabinet-stage {
     position: relative;
@@ -97,7 +86,6 @@ body { overflow-x: hidden; }
     background-size: 100% 100%;
     background-repeat: no-repeat;
 }
-
 .shelf-hotspot {
     position: absolute;
     top: 2%;
@@ -107,30 +95,25 @@ body { overflow-x: hidden; }
     cursor: pointer;
     transition: background .2s, border .2s;
 }
-
 .shelf-hotspot:hover,
 .shelf-hotspot:focus-visible {
     background: rgba(120,144,95,.13);
     border: 2px solid rgba(180,205,145,.65);
     outline: none;
 }
-
 .ads-hotspot {
     left: 12%;
     width: 22%;
 }
-
 .merch-hotspot {
     left: 65%;
     width: 22%;
 }
-
 .main-footer {
     max-width: 1400px;
     margin: 28px auto 0;
     text-align: center;
 }
-
 .back-home {
     display: inline-block;
     padding: 10px 15px;
@@ -142,7 +125,6 @@ body { overflow-x: hidden; }
     font-size: 10px;
     font-weight: bold;
 }
-
 /* MODAL */
 .modal {
     display: none;
@@ -154,9 +136,7 @@ body { overflow-x: hidden; }
     justify-content: center;
     background: rgba(0,0,0,.90);
 }
-
 .modal.active { display: flex; }
-
 .modal-window {
     position: relative;
     width: min(1000px, 100%);
@@ -168,7 +148,6 @@ body { overflow-x: hidden; }
     border-top: 4px solid #78905f;
     box-shadow: 0 0 35px rgba(0,0,0,.8);
 }
-
 .modal-header {
     display: flex;
     align-items: center;
@@ -178,7 +157,6 @@ body { overflow-x: hidden; }
     margin-bottom: 20px;
     border-bottom: 1px solid rgba(255,255,255,.15);
 }
-
 .modal-header h2 {
     margin: 0;
     color: #e8f0d9;
@@ -186,7 +164,6 @@ body { overflow-x: hidden; }
     letter-spacing: 1px;
     text-transform: uppercase;
 }
-
 .close-button, .back-button {
     padding: 8px 11px;
     background: #30452c;
@@ -196,20 +173,17 @@ body { overflow-x: hidden; }
     font-size: 10px;
     cursor: pointer;
 }
-
 .modal-description {
     margin: 0 0 18px;
     color: #b9c3ae;
     font-size: 12px;
     line-height: 1.7;
 }
-
 .archive-buttons {
     display: grid;
     grid-template-columns: repeat(2, minmax(0,1fr));
     gap: 12px;
 }
-
 .archive-button {
     display: block;
     padding: 22px 15px;
@@ -224,7 +198,6 @@ body { overflow-x: hidden; }
     text-decoration: none;
     transition: background .2s;
 }
-
 .archive-button small {
     display: block;
     margin-top: 8px;
@@ -233,9 +206,7 @@ body { overflow-x: hidden; }
     font-weight: normal;
     line-height: 1.5;
 }
-
 .category-section { margin-bottom: 25px; }
-
 .category-title {
     margin: 0 0 12px;
     padding-bottom: 7px;
@@ -244,13 +215,11 @@ body { overflow-x: hidden; }
     letter-spacing: 2px;
     border-bottom: 1px solid #596e49;
 }
-
 .show-buttons {
     display: grid;
     grid-template-columns: repeat(3, minmax(0,1fr));
     gap: 10px;
 }
-
 .show-button {
     min-height: 48px;
     padding: 12px 8px;
@@ -263,26 +232,21 @@ body { overflow-x: hidden; }
     cursor: pointer;
     transition: background .2s;
 }
-
 .show-button.hidden { display: none; }
 .show-button[href] { display: block; text-align: center; text-decoration: none; }
 .show-button.hidden[href] { display: none; }
-
 .collection-search { margin: 0 0 18px; }
-
 /* GALLERY */
 .gallery-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0,1fr));
     gap: 14px;
 }
-
 .gallery-card {
     overflow: hidden;
     background: #202020;
     border: 1px solid rgba(255,255,255,.12);
 }
-
 .gallery-card img {
     display: block;
     width: 100%;
@@ -292,7 +256,6 @@ body { overflow-x: hidden; }
     user-select: none;
     -webkit-user-drag: none;
 }
-
 .gallery-caption {
     padding: 10px;
     color: #e8f0d9;
@@ -300,7 +263,6 @@ body { overflow-x: hidden; }
     font-weight: bold;
     text-align: center;
 }
-
 .gallery-description {
     padding: 0 12px 13px;
     color: #b9c3ae;
@@ -308,9 +270,7 @@ body { overflow-x: hidden; }
     line-height: 1.6;
     text-align: center;
 }
-
 .gallery-card.hidden { display: none; }
-
 .gallery-empty {
     padding: 30px 15px;
     color: #b9c3ae;
@@ -320,13 +280,11 @@ body { overflow-x: hidden; }
     font-size: 12px;
     line-height: 1.7;
 }
-
 .gallery-empty strong {
     display: block;
     margin-bottom: 8px;
     color: #a3bb89;
 }
-
 .modal-footer {
     display: flex;
     justify-content: space-between;
@@ -336,12 +294,10 @@ body { overflow-x: hidden; }
     padding-top: 12px;
     border-top: 1px solid rgba(255,255,255,.12);
 }
-
 .archive-count {
     color: #849078;
     font-size: 9px;
 }
-
 @media (max-width: 650px) {
     .page { padding: 18px 8px 25px; }
     .archive-header { padding: 42px 0 0; }
@@ -351,7 +307,6 @@ body { overflow-x: hidden; }
     .show-buttons { grid-template-columns: repeat(2, minmax(0,1fr)); }
     .gallery-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
 }
-
 @media (max-width: 380px) {
     .archive-buttons, .gallery-grid { grid-template-columns: 1fr; }
 }
@@ -404,7 +359,6 @@ function filterCollection(){
  cards.forEach(c=>{const match=c.dataset.search.includes(q);c.classList.toggle('hidden',!match);if(match)visible++;});
  let no=document.getElementById('noResults'); if(!no&&cards.length){no=document.createElement('div');no.id='noResults';no.className='gallery-empty';document.getElementById('galleryGrid').after(no);} if(no){no.textContent=getT().noResults;no.style.display=visible===0?'block':'none';}
 }
-
 const PAGE_NAME = {"en": "That's So Raven", "es": "Es Tan Raven"};
 const ITEMS = [
  {
@@ -456,6 +410,23 @@ const ITEMS = [
   src: "merch/series/raven/Vintage🥳HP🥳That’s so Raven Cosmetic Gift Bag-Photoroom.png",
   title: {en: "That's So Raven — Cosmetic Gift Bag", es: "Es Tan Raven — Bolsa de regalo de cosméticos"},
   description: {en: "Vintage That's So Raven cosmetic gift bag.", es: "Bolsa de regalo vintage para cosméticos de Es Tan Raven."}
+ },
+ {
+  src: "merch/series/raven/53a0d591-95b5-4236-a201-cafdc09a283b.jpeg",
+  title: {en: "That's So Raven Cosmetic Gift Set", es: "Set de Cosméticos de That's So Raven"}
+ },
+ {
+  src: "merch/series/raven/s-l400 (3)_084837.jpg",
+  title: {en: "That's So Raven Cologne Spray and Fragrance Shimmer Touch Stick", es: "Colonia en Spray y Barra de Brillo Perfumado de That's So Raven"}
+ },
+ {
+  src: "merch/series/raven/m95918318981_1_084829.jpg",
+  title: {en: "That's So Raven Stickers", es: "Calcomanías de That's So Raven"},
+  description: {en: "Two sheets of stickers released by Hallmark.", es: "Dos hojas de calcomanías lanzadas por Hallmark."}
+ },
+ {
+  src: "merch/series/raven/13a0dca4-75a3-54f2-8fdb-a4d3f41fd928__69010_084942.jpg",
+  title: {en: "That's So Raven Stylin' Hair Doll", es: "Muñeca Stylin' Hair de That's So Raven"}
  }
 ];
 document.getElementById("collectionGallery").innerHTML=renderGallery(ITEMS);
